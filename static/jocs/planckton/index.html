@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ca" data-font="publicada">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Planckton · Club de Física UAB</title>
+  <meta name="description" content="Set preguntes de física cada dia. Com més rara és la resposta, més avall baixes, de la mida d'una persona fins a la longitud de Planck.">
+  <meta name="theme-color" content="#0b1538">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <canvas id="fons" aria-hidden="true"></canvas>
+  <div class="vel" aria-hidden="true"></div>
+
+  <header class="barra">
+    <a class="marca" href="./">Planckton</a>
+    <dl class="lectures">
+      <div id="b-ronda-c" hidden><dt>Pregunta</dt><dd id="b-ronda">1/7</dd></div>
+      <div><dt>Punts</dt><dd id="b-punts">0</dd></div>
+      <div><dt>Mida</dt><dd id="b-mida" class="groc">1 m</dd></div>
+    </dl>
+  </header>
+
+  <aside class="regle" aria-hidden="true">
+    <div class="regle-pista" id="regle-pista">
+      <div class="desert"><span>aquí no ha mirat ningú</span></div>
+      <div class="marcador" id="marcador"><span>tu</span></div>
+    </div>
+  </aside>
+
+  <div class="barra-escala" aria-hidden="true">
+    <span class="barreta" id="barreta"></span>
+    <span class="barra-text" id="barra-text"></span>
+  </div>
+
+  <main class="pantalla">
+    <p class="salta" id="salta" hidden>Baixant des de l'univers observable. Prem qualsevol tecla per saltar-ho.</p>
+
+    <!-- Portada -->
+    <section id="portada" class="portada">
+      <p class="dia" id="p-dia">&nbsp;</p>
+      <h1 class="titol">Planckton</h1>
+      <p class="lema">Set preguntes de física. Com més rara és la resposta, més avall baixes, de la mida d'una persona fins a la longitud de Planck.</p>
+
+      <div class="marc fitxa">
+        <ol class="regles">
+          <li><span>Cada dia, set preguntes iguals per a tothom. Només es pot jugar un cop.</span></li>
+          <li><span><span id="p-temps">25</span> segons per escriure una resposta. Si no és a la llista, pots tornar-hi mentre quedi temps.</span></li>
+          <li><span>Cada 20 punts baixes un ordre de magnitud. Amb 700 arribes a 10⁻³⁵ m.</span></li>
+        </ol>
+        <table class="nivells">
+          <caption>Punts per resposta</caption>
+          <tbody>
+            <tr class="n10"><td class="glif"><i style="--h:22%"></i></td><td>Soroll de fons</td><td class="sigma">1σ</td><td class="pts">10</td></tr>
+            <tr class="n30"><td class="glif"><i style="--h:40%"></i></td><td>Fluctuació</td><td class="sigma">2σ</td><td class="pts">30</td></tr>
+            <tr class="n60"><td class="glif"><i style="--h:62%"></i></td><td>Evidència</td><td class="sigma">3σ</td><td class="pts">60</td></tr>
+            <tr class="n85"><td class="glif"><i style="--h:82%"></i></td><td>Anomalia</td><td class="sigma">4σ</td><td class="pts">85</td></tr>
+            <tr class="n100"><td class="glif"><i style="--h:100%"></i></td><td>Descobriment (la resposta del dia)</td><td class="sigma">5σ</td><td class="pts">100</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="portada-accions">
+        <button class="boto" id="p-comenca" type="button" disabled>Carregant</button>
+        <label class="opcio" id="p-relax-etq"><input type="checkbox" id="p-relax"> Sense rellotge</label>
+      </div>
+      <p class="p-estat" id="p-estat" hidden></p>
+      <p class="p-peu"><span id="p-stats"></span><button class="enllac" id="p-arxiu" type="button" hidden>Arxiu de dies passats</button></p>
+      <div class="errors" id="p-errors" hidden></div>
+    </section>
+
+    <!-- Arxiu -->
+    <section id="arxiu" class="arxiu" hidden>
+      <p class="dia">Planckton</p>
+      <h2 class="titol-seccio">Arxiu</h2>
+      <p class="lema">Els dies passats es poden jugar, però no compten per a la ratxa ni per a les estadístiques.</p>
+      <ol class="llista-dies" id="a-dies"></ol>
+      <button class="boto secundari" id="a-torna" type="button">Torna</button>
+    </section>
+
+    <!-- Una pregunta -->
+    <section id="ronda" class="ronda" hidden>
+      <p class="ronda-num" id="r-num"></p>
+      <h2 class="enunciat" id="r-enunciat"></h2>
+
+      <form id="r-form" class="resposta" autocomplete="off">
+        <input id="r-input" type="text" inputmode="text" enterkeyhint="send" autocapitalize="off"
+               autocorrect="off" spellcheck="false" autocomplete="off" placeholder="Escriu una resposta"
+               aria-label="Resposta">
+        <button class="boto petit" type="submit">Envia</button>
+        <div class="rellotge" id="r-rellotge" role="timer" aria-label="Segons que queden">
+          <div class="rellotge-pista"><span id="r-pista"></span></div>
+          <span class="rellotge-segons" id="r-segons">25 s</span>
+        </div>
+      </form>
+      <div class="ronda-peu">
+        <p class="avis" id="r-avis" aria-live="polite"></p>
+        <button class="enllac" id="r-passa" type="button">Passa</button>
+      </div>
+
+      <div class="revelacio" id="r-revelacio" hidden>
+        <p class="nivell"><b id="rv-nivell"></b><span id="rv-sigma"></span></p>
+        <p class="dita" id="rv-dita"></p>
+        <p class="guany" id="rv-guany"></p>
+        <p class="frase" id="rv-frase"></p>
+        <p class="fita" id="rv-fita"></p>
+        <button class="boto" id="rv-seguent" type="button">Baixa</button>
+      </div>
+    </section>
+
+    <!-- Resum -->
+    <section id="resum" class="resum" hidden>
+      <p class="dia" id="s-eyebrow"></p>
+      <p class="mida-final" id="s-mida"></p>
+      <p class="banda" id="s-banda"></p>
+      <p class="total"><b id="s-total">0</b> de 700 punts</p>
+
+      <div class="distribucio" id="s-distribucio" hidden></div>
+      <div class="grafic" id="s-grafic"></div>
+
+      <pre class="compartir" id="s-text"></pre>
+      <div class="accions">
+        <button class="boto" id="s-copia" type="button">Copia el resultat</button>
+        <button class="boto secundari" id="s-arxiu" type="button" hidden>Arxiu</button>
+        <button class="boto secundari" id="s-torna" type="button">Torna a l'inici</button>
+      </div>
+      <p class="propera" id="s-propera" hidden></p>
+
+      <div class="stats" id="s-stats" hidden></div>
+
+      <h3 class="seccio-titol">Totes les respostes</h3>
+      <div id="s-rondes" class="rondes-resum"></div>
+    </section>
+  </main>
+</body>
+</html>
