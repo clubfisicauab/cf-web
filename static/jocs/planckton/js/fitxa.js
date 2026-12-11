@@ -3,6 +3,7 @@
 // Pur (sense DOM): el fan servir el joc, els tests i les eines.
 
 import { clau, suau } from './valida.js';
+import { ampliaPrefixos } from './idiomes.js';
 
 export const NIVELLS_ESCRITS = [10, 30, 60, 85, 100];
 
@@ -21,7 +22,8 @@ export function llegeixFitxa(text, id = '') {
   const f = {
     id,
     enunciat: '',
-    prefixos: [],
+    prefixos: [], // els escrits a la fitxa i les traduccions (idiomes.js)
+    sufixos: [], // en anglès, darrere de la resposta: «Doppler effect»
     generiques: [],
     respostes: [],
     diaria: null,
@@ -87,6 +89,7 @@ export function llegeixFitxa(text, id = '') {
   if (!f.enunciat) f.errors.push('falta l\'enunciat (# Digues …)');
   if (!f.diaria) f.errors.push('falta la resposta del dia (## 100)');
   else if (!f.diaria.fet) f.errors.push('la resposta del dia no té «Sabies que…» (línia amb >)');
+  Object.assign(f, ampliaPrefixos(f.prefixos));
   indexa(f);
   return f;
 }
@@ -111,18 +114,19 @@ function indexa(f) {
 
   for (const r of f.respostes) {
     for (const a of r.alies) {
-      const k = clau(a, f.prefixos);
+      const k = clau(a, f.prefixos, f.sufixos);
       if (apunta(k, `la resposta «${r.nom}»`, a)) respostes.set(k, r);
     }
   }
   for (const g of f.generiques) {
-    const k = clau(g, f.prefixos);
+    const k = clau(g, f.prefixos, f.sufixos);
     if (apunta(k, `la genèrica «${g}»`, g)) generiques.add(k);
   }
   for (const nv of f.noValen) {
     for (const t of nv.textos) {
-      const k = clau(t, f.prefixos);
-      if (apunta(k, `«${t}» de No valen`, t)) noValen.set(k, nv.missatge);
+      const k = clau(t, f.prefixos, f.sufixos);
+      // Dins d'una mateixa línia es pot repetir la clau (Júpiter, Jupiter): el missatge és el mateix.
+      if (apunta(k, `«${nv.textos[0]}» de No valen`, t)) noValen.set(k, nv.missatge);
     }
   }
   f.index = { respostes, generiques, noValen };

@@ -8,7 +8,8 @@ const GREGUES = {
   'φ': 'fi', 'χ': 'khi', 'ψ': 'psi', 'ω': 'omega', 'ħ': 'h barra',
 };
 
-const ARTICLES = ['el ', 'la ', 'els ', 'les ', 'un ', 'una ', "l'"];
+// Articles en català, castellà i anglès.
+const ARTICLES = ['el ', 'la ', 'els ', 'les ', 'un ', 'una ', "l'", 'los ', 'las ', 'lo ', 'unos ', 'unas ', 'the ', 'a ', 'an '];
 
 // Forma «suau»: minúscules, sense accents ni signes, però amb espais i apòstrofs,
 // per poder treure articles i prefixos per paraules senceres.
@@ -35,22 +36,74 @@ function treuArticles(s) {
   return s;
 }
 
-// La clau amb què es compara: sense articles, sense el prefix de la pregunta,
-// sense un «de/del/dels/d'» inicial i només lletres i xifres.
-// «L'efecte Doppler» i «doppler» donen «doppler»; «làser de CO2» i «de CO2», «co2».
-export function clau(text, prefixos = []) {
+// La forma que es compara, encara amb espais: sense articles, sense el prefix de la pregunta
+// (en qualsevol dels tres idiomes), sense el sufix anglès («Doppler effect», «Ohm's law»)
+// i sense un «de/del/dels/d'/of» inicial.
+export function forma(text, prefixos = [], sufixos = []) {
   let s = treuArticles(suau(text));
   const ps = prefixos.map(suau).filter(Boolean).sort((a, b) => b.length - a.length);
+  let treta = false;
   for (const p of ps) {
     const ambEspai = p.endsWith("'") ? p : `${p} `;
     if (s.startsWith(ambEspai) && s.length > ambEspai.length) {
       s = treuArticles(s.slice(ambEspai.length).trimStart());
+      treta = true;
       break;
     }
   }
-  const sensePreposicio = s.replace(/^(?:dels |del |de |d')/, '');
+  if (!treta) {
+    const ss = sufixos.map(suau).filter(Boolean)
+      .flatMap((x) => [`'s ${x}`, `s' ${x}`, ` ${x}`])
+      .sort((a, b) => b.length - a.length);
+    for (const x of ss) {
+      if (s.endsWith(x) && s.length > x.length) {
+        s = s.slice(0, -x.length).trimEnd();
+        break;
+      }
+    }
+  }
+  if (s.length > 2) s = s.replace(/'s$/, '');
+  const sensePreposicio = s.replace(/^(?:dels |del |de |d'|of )/, '');
   if (sensePreposicio) s = treuArticles(sensePreposicio);
-  return s.replace(/[^a-z0-9]/g, '');
+  return s;
+}
+
+const nomesLletres = (s) => s.replace(/[^a-z0-9]/g, '');
+
+// La clau amb què es compara: la forma anterior, només amb lletres i xifres.
+// «L'efecte Doppler», «doppler» i «Doppler effect» donen «doppler»; «làser de CO2» i «de CO2», «co2».
+export function clau(text, prefixos = [], sufixos = []) {
+  return nomesLletres(forma(text, prefixos, sufixos));
+}
+
+// Terminacions del castellà i de l'anglès que tenen una equivalent catalana regular.
+// N'hi ha prou amb la primera que encaixi a cada paraula.
+const TERMINACIONS = [
+  [/meter$/, 'metre'], [/metro$/, 'metre'], [/scope$/, 'scopi'], [/scopio$/, 'scopi'],
+  [/graph$/, 'graf'], [/grafo$/, 'graf'],
+  [/ity$/, 'itat'], [/idad$/, 'itat'],
+  [/ismo$/, 'isme'], [/ism$/, 'isme'],
+  [/ical$/, 'ic'], [/ico$/, 'ic'],
+  [/ance$/, 'ancia'], [/ence$/, 'encia'],
+  [/tion$/, 'cio'], [/on$/, 'o'],
+  [/ium$/, 'i'], [/io$/, 'i'], [/ino$/, 'i'],
+  [/nte$/, 'nt'],
+  [/ure$/, 'ura'], [/y$/, 'ia'],
+];
+const GRAFIES = [[/ph/g, 'f'], [/th/g, 't'], [/y/g, 'i'], [/cu(?=[ao])/g, 'qu']];
+
+function terminacio(paraula) {
+  for (const [re, nou] of TERMINACIONS) if (re.test(paraula) && paraula.length > 3) return paraula.replace(re, nou);
+  return paraula;
+}
+
+// Les claus que podria voler dir algú que escriu en castellà o en anglès:
+// «fotón», «photon» → fotó; «entropy» → entropia; «cuántico» → quàntic; «densidad» → densitat.
+export function variants(s) {
+  const termina = s.split(' ').map(terminacio).join(' ');
+  const grafia = (x) => GRAFIES.reduce((acc, [re, nou]) => acc.replace(re, nou), x);
+  const k = nomesLletres(s);
+  return [...new Set([termina, grafia(s), grafia(termina)].map(nomesLletres))].filter((v) => v && v !== k);
 }
 
 // Distància de Damerau–Levenshtein (versió d'alineament òptim de cadenes).
@@ -99,16 +152,32 @@ function suggereix(k, respostes) {
   return null;
 }
 
-// Què passa amb el que ha escrit el jugador.
-// tipus: buit · novalen · generica · encert · suggeriment · res
-export function avalua(fitxa, text) {
-  const k = clau(text, fitxa.prefixos);
-  if (!k) return { tipus: 'buit' };
-  const { respostes, generiques, noValen } = fitxa.index;
+function busca(k, index) {
+  const { respostes, generiques, noValen } = index;
   if (noValen.has(k)) return { tipus: 'novalen', missatge: noValen.get(k) };
   if (generiques.has(k)) return { tipus: 'generica' };
   if (respostes.has(k)) return { tipus: 'encert', resposta: respostes.get(k) };
-  const s = suggereix(k, respostes);
-  if (s) return { tipus: 'suggeriment', resposta: s };
+  return null;
+}
+
+// Què passa amb el que ha escrit el jugador.
+// tipus: buit · novalen · generica · encert · suggeriment · res
+// Primer es busca tal com està escrit; després, les formes castellanes i angleses (variants);
+// i al final, la més semblant, que s'ha de confirmar.
+export function avalua(fitxa, text) {
+  const s = forma(text, fitxa.prefixos, fitxa.sufixos);
+  const k = nomesLletres(s);
+  if (!k) return { tipus: 'buit' };
+  const exacta = busca(k, fitxa.index);
+  if (exacta) return exacta;
+  const vs = variants(s);
+  for (const v of vs) {
+    const r = busca(v, fitxa.index);
+    if (r) return r;
+  }
+  for (const v of [k, ...vs]) {
+    const r = suggereix(v, fitxa.index.respostes);
+    if (r) return { tipus: 'suggeriment', resposta: r };
+  }
   return { tipus: 'res' };
 }

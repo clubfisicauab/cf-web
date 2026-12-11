@@ -621,10 +621,11 @@ function svgDistribucio(estad, total) {
 }
 
 // Gràfica de tiges: els punts de cada pregunta, amb les línies dels nivells.
+// Cada tija porta els punts escrits a sobre, perquè no calgui distingir els colors (daltonisme).
 function svgRondes(jugades) {
   const W = 600;
-  const H = 190;
-  const m = { e: 34, d: 8, a: 10, b: 26 };
+  const H = 200;
+  const m = { e: 34, d: 8, a: 22, b: 26 };
   const n = jugades.length;
   const x = (i) => m.e + ((i + 0.5) / n) * (W - m.e - m.d);
   const y = (v) => H - m.b - (v / 100) * (H - m.a - m.b);
@@ -634,6 +635,7 @@ function svgRondes(jugades) {
   const tiges = jugades
     .map((j, i) => `<line x1="${x(i)}" x2="${x(i)}" y1="${y(0)}" y2="${y(j.punts)}" stroke="var(--n${j.punts})" stroke-width="3"/>`
       + `<rect x="${x(i) - 5}" y="${y(j.punts) - 5}" width="10" height="10" fill="var(--n${j.punts})"/>`
+      + `<text x="${x(i)}" y="${y(j.punts) - 10}" fill="var(--tinta)" font-size="12" font-weight="600" text-anchor="middle">${j.punts}</text>`
       + `<text x="${x(i)}" y="${H - 6}" fill="var(--suau)" font-size="11" text-anchor="middle">${i + 1}</text>`)
     .join('');
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Punts de cada pregunta">

@@ -13,13 +13,16 @@
   --vermell: #ef6b5b;
   --panell: rgba(6, 10, 26, 0.88);
 
-  /* nivells: com més significatiu, més clar */
-  --n0: #5b627b;
-  --n10: #8c93aa;
-  --n15: #a98a62;
-  --n30: #5f8bcc;
-  --n60: #a3c4f2;
-  --n85: #f1ecdf;
+  /* nivells: com més significatiu, més clar. Gris → blau → blanc, i el groc per a la resposta del dia.
+     Triats perquè cada parell es distingeixi també amb daltonisme (protanopia, deuteranopia i tritanopia):
+     la lluminositat puja sempre (OKLab L ≈ 44, 56, 64, 80, 96; el groc, 80) i el to va per l'
+     eix blau–groc, que és el que es conserva més. A més del color, el nivell sempre surt escrit. */
+  --n0: #4a5068;
+  --n10: #6c7590;
+  --n15: #c0773d;
+  --n30: #4f8fe0;
+  --n60: #86c8f4;
+  --n85: #f4f1e8;
   --n100: #eab308;
 
   --display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
