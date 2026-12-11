@@ -1,19 +1,36 @@
-{{- /* Portada: bàner del joc del Club, sota el hero.
-       Agafa el primer joc de la llista «jocs» de content/jocs/_index.md, així no cal escriure'l dues vegades. */ -}}
+{{- /* Portada: franja fosca amb el joc del Club, com la del projecte destacat.
+       Agafa el primer joc de la llista «jocs» de content/jocs/_index.md.
+       Si el joc té «banner» (un mòdul JS amb animaBaixada), la finestra de la dreta mostra la baixada del joc. */ -}}
 {{- with site.GetPage "/jocs" -}}
 {{- with .Params.jocs -}}
 {{- $j := index . 0 -}}
-<section class="cf-banner-joc-seccio" aria-labelledby="titol-banner-joc">
-  <a class="cf-banner-joc" href="{{ $j.url | relURL }}">
-    <div class="cf-banner-joc-text">
-      <p class="cf-etiqueta">{{ $j.tipus | default "Joc" }} del Club</p>
-      <h2 class="cf-banner-joc-titol" id="titol-banner-joc">{{ $j.titol }}</h2>
+<section class="cf-destacat cf-destacat--joc" aria-labelledby="titol-joc-destacat">
+  <div class="cf-destacat-contingut cf-destacat-contingut--imatge">
+    <div class="cf-destacat-text">
+      <p class="cf-etiqueta">Jocs{{ with $j.tipus }} · {{ . }}{{ end }}</p>
+      <h2 class="cf-destacat-titol" id="titol-joc-destacat">{{ $j.titol }}</h2>
       {{- with $j.descripcio }}
-      <p class="cf-banner-joc-desc">{{ . }}</p>
+      <p class="cf-destacat-desc">{{ . }}</p>
       {{- end }}
+      {{ partial "dades-projecte.html" (dict "dades" $j.dades "fosc" true) }}
+      <div class="cf-destacat-accions">
+        <a class="cf-boto cf-boto--or" href="{{ $j.url | relURL }}">{{ $j.crida | default "Juga-hi" }} {{ partial "icona.html" "arrow-right" }}</a>
+        <a class="cf-boto cf-boto--fantasma" href="{{ "jocs/" | relURL }}">Tots els jocs</a>
+      </div>
     </div>
-    <span class="cf-boto cf-boto--or">{{ $j.crida | default "Juga-hi" }} {{ partial "icona.html" "arrow-right" }}</span>
-  </a>
+    {{- with $j.banner }}
+    <a class="cf-destacat-imatge cf-joc-finestra" href="{{ $j.url | relURL }}" tabindex="-1" aria-hidden="true">
+      <canvas class="cf-joc-canvas"></canvas>
+      <span class="cf-joc-lectura"><small>mida</small> <b>1 m</b></span>
+      <span class="cf-joc-regle"><span class="cf-joc-extrem">1 m</span><i></i><span class="cf-joc-extrem">10⁻³⁵ m</span></span>
+    </a>
+    <script type="module">
+      import { animaBaixada } from '{{ . | relURL }}';
+      const f = document.querySelector('.cf-joc-finestra');
+      animaBaixada(f.querySelector('canvas'), { lectura: f.querySelector('.cf-joc-lectura b'), marcador: f.querySelector('.cf-joc-regle') });
+    </script>
+    {{- end }}
+  </div>
 </section>
 {{- end -}}
 {{- end -}}

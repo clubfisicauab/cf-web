@@ -3729,77 +3729,81 @@ a.cf-paginacio-fletxa:hover {
 }
 
 /* ---------------------------------------------------------------------
-   Bàner del joc a la portada (shortcode joc_destacat)
-   Un rectangle fosc amb el regle del joc a la dreta i les òrbites del Club.
+   Franja del joc a la portada (shortcode joc_destacat)
+   Com la del projecte destacat, però a la dreta hi ha la baixada del joc
+   (un canvas que dibuixa static/jocs/planctometre/js/banner.js) amb el regle.
    --------------------------------------------------------------------- */
-.cf-banner-joc-seccio {
-  max-width: var(--cf-contenidor);
-  margin: clamp(2rem, 5vw, 3rem) auto 0;
-}
-
-.cf-banner-joc {
+.cf-joc-finestra {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem 2.5rem;
-  padding: clamp(1.6rem, 4vw, 2.4rem) clamp(1.5rem, 4vw, 2.75rem);
-  border-radius: var(--cf-radi);
-  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #0b1538;
   color: #fff;
   text-decoration: none !important;
-  background-color: var(--cf-blau-nit);
-  background-image:
-    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.28) 0 1px, transparent 1px 12px),
-    var(--cf-orbites),
-    radial-gradient(circle at 85% 30%, rgba(234, 179, 8, 0.16), transparent 45%),
-    linear-gradient(135deg, var(--cf-blau-nit) 0%, var(--cf-blau-nit-2) 100%);
-  background-repeat: no-repeat;
-  background-position: right 1.5rem top 0, right -129px center, 0 0, 0 0; /* el nucli groc cau damunt del regle, com el «TU» del joc */
-  background-size: 14px 100%, 320px 320px, auto, auto;
-  box-shadow: var(--cf-ombra);
-  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.cf-banner-joc:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--cf-ombra-hover);
+.cf-joc-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
-.cf-banner-joc .cf-etiqueta {
+.cf-joc-lectura {
+  position: absolute;
+  left: 1rem;
+  bottom: 0.85rem;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(6, 10, 26, 0.75);
+  font-family: ui-monospace, "IBM Plex Mono", monospace;
+  font-size: 0.85rem;
+}
+
+.cf-joc-lectura small {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.cf-joc-lectura b {
   color: var(--cf-or);
+  font-weight: 600;
 }
 
-.cf-banner-joc-titol {
-  margin: 0;
-  font-size: clamp(1.9rem, 4vw, 2.6rem);
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  color: #fff;
+/* El regle de la dreta: d'1 m (a dalt) a 10⁻³⁵ m (a baix), amb el marcador groc que baixa. */
+.cf-joc-regle {
+  position: absolute;
+  top: 0.85rem;
+  bottom: 0.85rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 3.4rem;
+  font-family: ui-monospace, "IBM Plex Mono", monospace;
+  font-size: 0.62rem;
+  color: rgba(255, 255, 255, 0.6);
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.35) 0 1px, transparent 1px 10px) right 0 top 1.1rem / 10px calc(100% - 2.2rem) no-repeat;
 }
 
-.cf-banner-joc-desc {
-  max-width: 36rem;
-  margin: 0.6rem 0 0;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.85);
+.cf-joc-regle i {
+  position: absolute;
+  right: -3px;
+  top: calc(1.1rem + var(--p, 0) * (100% - 2.2rem));
+  width: 16px;
+  height: 3px;
+  margin-top: -1px;
+  background: var(--cf-or);
+  box-shadow: 0 0 10px rgba(234, 179, 8, 0.8);
 }
 
-.cf-banner-joc .cf-boto {
-  flex-shrink: 0;
-  margin-right: 2.25rem; /* deixa lloc al regle */
-}
-
-@media (max-width: 767px) {
-  .cf-banner-joc {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .cf-banner-joc .cf-boto {
-    margin-right: 0;
-  }
-  .cf-banner-joc-text {
-    padding-right: 1.75rem; /* que el text no toqui el regle */
-  }
+.cf-joc-extrem {
+  padding-right: 16px;
+  white-space: nowrap;
 }
