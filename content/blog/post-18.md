@@ -11,10 +11,10 @@ tags: ["clubdefisica","presentacions"]
 draft: false
 ---
 
-Aquest dimecres inaugurem el cicle de sessions setmanals que s'allargarà fins a finals de març. El tret de sortida l'ha donat en Joan Ricart, estudiant de 2n del doble grau de Física i Química, plantejant un debat fascinant: és compatible la teoria del Big Bang amb l'existència de Déu? Durant la xerrada, ha aportat els matisos necessaris per començar a dibuixar-hi respostes.
+Aquest dimecres hem començat el cicle de sessions setmanals, que durarà fins a finals de març. L'ha obert en Joan Ricart, de 2n del doble grau de Física i Química, amb una pregunta que ha donat molt de joc: és compatible la teoria del Big Bang amb l'existència de Déu? A la xerrada ha anat posant els matisos que calen per començar a respondre-la.
 
-És fantàstic veure com tant l'alumnat com el professorat de la universitat s'impliquen i gaudeixen d'aquestes iniciatives organitzades pels mateixos estudiants!
+Ens ha agradat molt veure-hi tant alumnat com professorat, en una activitat que organitzem els mateixos estudiants.
 
 {{< figure src="/images/gallery/post18-1.jpeg" caption="Assistents a la xerrada" >}}
 
-Us esperem a la pròxima sessió. Fins aviat! 👋✨
+Us esperem a la pròxima sessió.

@@ -6,13 +6,13 @@ etiqueta: "Parlem-ne"
 ---
 
 {{< lead >}}
-Tens algun dubte, alguna proposta o vols unir-te al Club? Parlem-ne!
+Si tens un dubte, una proposta o vols venir al Club, escriu-nos.
 {{< /lead >}}
 
-La millor manera de contactar amb nosaltres per a col·laboracions, dubtes sobre els projectes o per venir d'oient a una reunió és a través del nostre correu oficial. També pots seguir-nos a les xarxes per estar al dia de les últimes novetats, reunions i esdeveniments que organitzem a la universitat.
+Per a col·laboracions, dubtes sobre els projectes o per venir d'oient a una reunió, el millor és el correu. A les xarxes hi anunciem les reunions i les activitats que fem a la universitat.
 
 {{< contacte >}}
 
 ### On som?
 
-Ens reunim habitualment a les instal·lacions de la **Facultat de Ciències de la UAB**. Contacta amb nosaltres per confirmar l'aula i l'hora de la propera reunió. T'hi esperem!
+Ens reunim a la Facultat de Ciències de la UAB. L'aula i l'hora de cada reunió surten a l'[agenda](/agenda/), i si tens cap dubte, escriu-nos.

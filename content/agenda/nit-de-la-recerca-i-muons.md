@@ -14,6 +14,6 @@ Sessió dedicada a la Nit de la Recerca i als muons. Parlem de la paradeta del C
 
 ### Què farem?
 
-* Posarem en comú la **Nit de la Recerca**: què hem fet, què ha funcionat i què podem millorar.
-* Jugarem i comentarem [**Muon Sidequest**](/projectes/muon-sidequest/), el joc de taula que hem preparat per explicar per què els muons arriben a terra.
-* Parlarem de la física dels **muons**: d'on surten, per què viuen "més" del que haurien i com es detecten.
+* Posarem en comú la Nit de la Recerca: què hem fet, què ha funcionat i què podem millorar.
+* Jugarem i comentarem [Muon Sidequest](/projectes/muon-sidequest/), el joc de taula que hem preparat per explicar per què els muons arriben a terra.
+* Parlarem de la física dels muons: d'on surten, per què viuen "més" del que haurien i com es detecten.

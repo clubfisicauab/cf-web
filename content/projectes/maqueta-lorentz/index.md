@@ -43,12 +43,12 @@ draft: false
 ---
 
 {{< lead >}}
-Cansat que l'espai hiperbòlic on viuen les transformades de Lorentz sigui només numèric? **Porta'l a la realitat.**
+Una maqueta impresa en 3D per tocar amb les mans les transformades de Lorentz, que normalment només veiem en fórmules.
 {{< /lead >}}
 
 <!--more-->
 
-De part del Club de Física us portem un material 3D per als fans més enginyerils: amb una impressora 3D i quatre coses que ja tens a casa pots muntar-te la teva pròpia màquina de transformades de Lorentz, deformar l'espaitemps amb les mans i explicar la paradoxa de les bessones com ho faria el mateix Einstein.
+És per als més enginyerils: amb una impressora 3D i quatre coses que ja tens a casa et pots muntar una màquina de transformades de Lorentz, deformar l'espaitemps amb les mans i explicar la paradoxa de les bessones.
 
 La maqueta surt del paperillo **[Maqueta Relativitat Especial](/paperillos/maqueta-rela/)**, on l'Hector explica tota la física i tot el procés de disseny i impressió.
 
@@ -62,7 +62,7 @@ Si ens quedem només amb una dimensió d'espai i el temps, tots els punts que co
 
 $$c^2t^2 - x^2 = s^2$$
 
-I això és exactament el que hi ha gravat a la base: un feix d'hipèrboles dins del con de llum, amb les diagonals a 45° fent de velocitat de la llum. Posant la maqueta en forma de diamant, les juntes es mouen per les guies i pots llegir-hi directament el que passa quan canvies de sistema de referència.
+Això és el que hi ha gravat a la base: un feix d'hipèrboles dins del con de llum, amb les diagonals a 45° fent de velocitat de la llum. Posant la maqueta en forma de diamant, les juntes es mouen per les guies i pots llegir-hi directament el que passa quan canvies de sistema de referència.
 
 {{< figure src="maqueta-muntada.jpg" alt="La maqueta muntada i girada 45°, amb les juntes negres col·locades a les guies" caption="La maqueta muntada i girada 45°: les diagonals són la velocitat de la llum i les juntes marquen successos de l'espaitemps." >}}
 
@@ -94,8 +94,6 @@ Gira la maqueta 45°, en forma de diamant: la diagonal passa a ser la velocitat 
 - **Explica les bessones.** La maqueta dona per molt més: el problema de les bessones és l'activitat natural per acompanyar-la.
 
 {{< figure src="simultaneitat.jpg" alt="La maqueta amb els eixos d'un sistema de referència marcats i dos successos etiquetats" caption="Els eixos del sistema de referència d'una persona en moviment: els dos successos que abans eren simultanis, ara ja no ho són." >}}
-
-Torna't el rei de la relativitat especial. A què esperes?
 
 {{< llicencia
       codi="by-nc-sa"

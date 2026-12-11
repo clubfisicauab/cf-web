@@ -91,7 +91,7 @@ Un muó viu, de mitjana, 2,2 microsegons. Encara que anés a la velocitat de la 
 {{< xifra valor="20 km" >}}el que recorre de mitjana un muó típic, gràcies a la relativitat{{< /xifra >}}
 {{< /xifres >}}
 
-La clau és la relativitat especial. Vist des de la Terra, el rellotge d'un muó molt energètic va molt més lent: és la dilatació del temps. Un muó típic viu unes 30 vegades més i recorre, de mitjana, uns 20 km, més que els 15 que el separen de terra. Vist des del muó, és l'atmosfera la que s'encongeix. Són dues maneres d'explicar el mateix.
+Ho explica la relativitat especial. Vist des de la Terra, el rellotge d'un muó molt energètic va molt més lent: és la dilatació del temps. Un muó típic viu unes 30 vegades més i recorre, de mitjana, uns 20 km, més que els 15 que el separen de terra. Vist des del muó, és l'atmosfera la que s'encongeix. Són dues maneres d'explicar el mateix.
 
 Al joc passa igual: com més energia tens, més lent va el teu rellotge i menys et costa cada torn. Hem simulat 20.000 partides: amb relativitat arriben a terra uns 80 muons de cada 100, i sense, només 1 de cada 100.
 

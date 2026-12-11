@@ -3,7 +3,7 @@ title: "{{ replace .File.ContentBaseName "-" " " | title }}"
 description: ""                  # Subtítol o resum d'una frase
 date: {{ .Date }}
 lastmod: {{ .Date }}             # Actualitza-ho cada vegada que revisis el document
-icon: "🚧 No acabat"             # o "📄 Acabat"
+icon: "No acabat"               # o "Acabat"
 color: "black"
 boxcolor: "#f7837a"              # "#e2e2e2" quan estigui acabat
 author: ""

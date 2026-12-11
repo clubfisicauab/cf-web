@@ -10,7 +10,7 @@ image: ""
 post: "/blog/post-24/"
 ---
 
-I si l'espai no fos continu, sinó una xarxa de petits "àtoms d'espai"? Descobrim la gravetat quàntica de llaços, una de les propostes per fer encaixar la relativitat general amb la mecànica quàntica.
+Segons la gravetat quàntica de llaços, l'espai potser no és continu i està fet d'una xarxa de petits "àtoms d'espai". És una de les propostes per fer encaixar la relativitat general amb la mecànica quàntica.
 
 ### Què farem?
 

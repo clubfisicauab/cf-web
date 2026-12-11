@@ -10,7 +10,7 @@ image: ""
 post: "/blog/post-26/"
 ---
 
-Objectes tan densos que ni la llum en pot escapar. Parlem de forats negres: què són, com es formen i per què continuen sent un dels grans laboratoris de la física.
+Una sessió sobre forats negres, els objectes tan densos que ni la llum no en pot sortir: què són, com es formen i per què se n'aprèn tanta física.
 
 ### Què farem?
 

@@ -54,7 +54,7 @@ titleCaseStyle = "none"
 
 [params]
   logo = "logo.png"
-  description = "Club de Física de la Universitat Autònoma de Barcelona: un espai per aprendre, explorar i compartir la física."
+  description = "Club de Física de la Universitat Autònoma de Barcelona: estudiants que fan física fora de classe."
   copyright = "© { year } Club de Física UAB"
   defaultAppearance = "light"
   autoSwitchAppearance = false

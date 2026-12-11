@@ -11,9 +11,8 @@ tags: ["clubdefisica","fira","taller"]
 draft: false
 ---
 
+El 26 de setembre, a l'Eix Central de la UAB, l'IFAE ens va deixar una part del seu espai (mil gràcies!). Hi vam tornar a portar un projecte de la 1a Fira del Club i vam muntar un taller amb LEGO, on la gent tocava temes de quàntica, de partícules i de cosmologia i jugava a reconstruir l'origen de l'univers.
 
-El 26 de setembre, a l’Eix Central (UAB), l’IFAE ens va cedir el seu espai (mil gràcies!) i hi vam tornar a mostrar un projecte de la 1a Fira del Club mentre muntàvem un taller amb LEGO. Entre peces i curiositat, les persones participants van experimentar la quàntica, partícules i cosmologia i van jugar a reconstruir els orígens de l’Univers.
+Ens ho vam passar molt bé i tenim ganes de repetir-ho aviat.
 
-Ens quedem amb l’energia i les ganes de repetir ben aviat. 
-
-Si t’hi vols afegir, el Club de Física és obert: vine a construir, preguntar i descobrir! ✨🧱🔬🌌
+Si t'hi vols afegir, el Club de Física és obert a tothom.

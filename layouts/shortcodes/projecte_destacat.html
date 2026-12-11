@@ -14,7 +14,7 @@
       {{- end }}
       {{ partial "dades-projecte.html" (dict "dades" $p.Params.dades "fosc" true) }}
       <div class="cf-destacat-accions">
-        <a class="cf-boto cf-boto--or" href="{{ $p.RelPermalink }}">Descobreix el projecte {{ partial "icona.html" "arrow-right" }}</a>
+        <a class="cf-boto cf-boto--or" href="{{ $p.RelPermalink }}">Mira el projecte {{ partial "icona.html" "arrow-right" }}</a>
         <a class="cf-boto cf-boto--fantasma" href="{{ "projectes/" | relURL }}">Tots els projectes</a>
       </div>
     </div>

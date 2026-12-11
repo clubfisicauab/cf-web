@@ -6,35 +6,30 @@ etiqueta: "El Club"
 ---
 
 {{< lead >}}
-**Benvinguts al Club de Física de la UAB!** 
-
-El nostre objectiu és fomentar l'interès per la física i crear un espai dinàmic on els estudiants puguin aprendre, explorar i compartir la seva passió per la ciència. Construïm una comunitat on es barregen la teoria, la pràctica i l’entusiasme per descobrir els secrets de l’univers.
+El Club de Física de la UAB és un grup d'estudiants que es reuneix per fer física fora de classe: presentacions, debats, projectes en grup i fires. Hi trobaràs gent de primer i gent que fa el TFG, el màster o el doctorat, i la idea és aprendre els uns dels altres.
 {{< /lead >}}
 
 ---
 
 ### La nostra història
 
-El projecte va néixer el curs **2024-2025** amb un objectiu clar: fer física de la forma més pura possible, compartint coneixements entre persones amb diferents nivells d'experiència.
+El Club va començar el curs 2024-2025. La idea era fer física entre persones de nivells diferents i que cadascú compartís el que sabia.
 
-Vam arrencar les nostres activitats aprofitant que el 2025 és l'**Any Internacional de la Ciència i Tecnologia Quàntiques**. Els estudiants de primer curs es van agrupar per investigar de forma col·laborativa temes relacionats amb la física quàntica. Per tirar-ho endavant, vam comptar amb la mentorització d'estudiants de TFG, TFM i doctorat. 
+Com que el 2025 era l'Any Internacional de la Ciència i la Tecnologia Quàntiques, vam començar per la quàntica. Els estudiants de primer es van fer grups per investigar-ne algun tema, i estudiants de TFG, TFM i doctorat els feien de mentors.
 
-Tot el grup inicial va ser impulsat i coordinat gràcies al professor Pere Masjuan i a la Júlia López, estudiant de TFG, assentant les bases d'allò que avui és el Club.
+Ho van posar en marxa i ho coordinaven el professor Pere Masjuan i la Júlia López, que llavors feia el TFG.
 
 ### Què fem al Club?
 
-* 🧪 **Projectes en grup:** Investiguem temes concrets, analitzem articles i debatem notícies científiques.
-* 🎤 **Presentacions:** Fem exposicions sobre els temes que treballem per aprendre els uns dels altres.
-* 💬 **Reunions i tertúlies:** Generem converses de valor científic, posem idees en comú i resolem dubtes.
-* ⚙️ **Tallers i experiments:** Organitzem activitats pràctiques per connectar els conceptes teòrics amb el món real.
+Fem projectes en grup: triem un tema, llegim articles i en preparem alguna cosa per explicar-lo. Fem presentacions sobre el que hem treballat, perquè cadascú aprengui del que han fet els altres. A les tertúlies discutim preguntes obertes i resolem dubtes. I de tant en tant muntem tallers i experiments, com la [maqueta de Lorentz](/projectes/maqueta-lorentz/), per tocar amb les mans el que veiem a la pissarra.
 
 ### A qui ens dirigim?
 
-Som un grup divers en edats i recorreguts personals. El club està obert a tothom que comparteixi la passió per la física, independentment del seu nivell d'experiència:
+Hi ha gent de cursos i edats molt diferents, i hi pot venir qualsevol persona a qui li agradi la física, en sàpiga molta o poca.
 
-* **Ets de 1r?** Pots participar de ple en els projectes d'investigació.
-* **Curses TFG, TFM o doctorat?** Ens pots ajudar a mentoritzar projectes i guiar els estudiants nous.
-* **Vols ajudar d'una altra manera?** També busquem gent per gestionar xarxes socials, organitzar esdeveniments o portar idees noves.
+* Si ets de primer, pots entrar de ple als projectes.
+* Si fas el TFG, el TFM o el doctorat, pots fer de mentor dels projectes i guiar la gent nova.
+* Si vols ajudar d'una altra manera, també ens cal gent per portar les xarxes socials, organitzar activitats o proposar idees.
 
 Vols saber-ne més? Consulta les [preguntes freqüents](/preguntes-frequents/).
 
@@ -42,6 +37,6 @@ Vols saber-ne més? Consulta les [preguntes freqüents](/preguntes-frequents/).
 
 ### Uneix-te al Club!
 
-Encara no estàs segur/a de si el Club de Física és un lloc per a tu? Cap problema! T'animem a venir d'oient a alguna de les nostres reunions per veure com treballem. Si tens curiositat, propostes o ganes d’aprendre, t'estem esperant.
+Si no saps si el Club és per a tu, vine d'oient a una reunió i mira com treballem.
 
-📩 **Contacta'ns a:** [clubdefisicauab@gmail.com](mailto:clubdefisicauab@gmail.com)
+Ens pots escriure a [clubdefisicauab@gmail.com](mailto:clubdefisicauab@gmail.com).

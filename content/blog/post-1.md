@@ -15,7 +15,7 @@ Avui hem pogut gaudir d’una presentació d’alguns dels integrants del Club s
 
 {{< figure src="/images/gallery/IMG_7894.jpg" caption="Assistents a la primera reunió del club" >}}
 
-## Teoria de la Supersimetria
+## La supersimetria
 
 La supersimetria és una teoria de la física que suggereix que cada partícula coneguda té una “superparella” amb propietats diferents d’espín. Això significa que els fermions (amb espín semi-enter) tindrien bosons associats (amb espín enter) i viceversa. 
 
@@ -23,7 +23,7 @@ Aquesta simetria podria explicar fenòmens com la matèria fosca o el problema d
 
 A més, la supersimetria s’aplica en camps com la teoria quàntica de camps, la cosmologia i l’astrofísica, i es considera una possible ampliació del model estàndard de física de partícules. 
 
-Tot i això, aquestes extensions no han estat verificades experimentalment. Encara que la teoria sigui prometedora, la seva validesa continua sent una incògnita.
+Tot i això, cap d'aquestes extensions no s'ha pogut verificar experimentalment, i encara no sabem si la teoria és correcta.
 
 Moltes gràcies a tots per venir, ens veiem a la pròxima!
 

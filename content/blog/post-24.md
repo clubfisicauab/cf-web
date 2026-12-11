@@ -11,16 +11,16 @@ tags: ["clubdefisica", "presentacions", "velocitat-de-la-llum", "univers"]
 draft: false
 ---
 
-Aquest dimecres 30 de setembre hem fet una nova sessió de 1r curs, aquesta vegada a càrrec de la Martina! 🚀
+Aquest dimecres 30 de setembre hem fet una altra sessió de 1r, aquesta vegada a càrrec de la Martina.
 
 {{< figure src="/images/gallery/post24-1.jpeg" caption="L'aula plena per a la sessió de 1r curs." >}}
 
-Hem parlat de **què és la velocitat de la llum** i de **com es mesura**, i d'aquí hem saltat a una pregunta que sembla senzilla però que no ho és gens: **té centre, l'univers?** 💡
+Hem parlat de què és la velocitat de la llum i de com es mesura, i d'aquí hem saltat a una pregunta que sembla senzilla però que no ho és gens: té centre, l'univers?
 
-Com sempre, el millor ha estat el debat. Han sortit aportacions brutals sobre els **límits** del que podem conèixer i sobre què entenem per **realitat**. 🤯
+Com sempre, el millor ha estat el debat. Han sortit aportacions brutals sobre els límits del que podem conèixer i sobre què entenem per realitat.
 
 {{< figure src="/images/gallery/post24-2.jpeg" caption="Un moment de la presentació de la Martina." >}}
 
-I ens n'hem endut una idea de fons: en realitat no sabem res... i no passa res! 😌
+I ens n'hem endut una idea de fons: en realitat no sabem res... i no passa res.
 
-Gràcies, Martina, i ens veiem a la propera sessió! 💪⚛️
+Gràcies, Martina, i ens veiem a la propera sessió!

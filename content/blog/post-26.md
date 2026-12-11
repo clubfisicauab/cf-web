@@ -11,11 +11,11 @@ tags: ["clubdefisica", "presentacions", "forats-negres", "relativitat-general"]
 draft: false
 ---
 
-Aquest dimecres 7 d'octubre, la sessió de 1r curs ha estat dedicada als forats negres, a càrrec de l'Emerson! 🕳️
+Aquest dimecres 7 d'octubre, la sessió de 1r ha estat dedicada als forats negres, a càrrec de l'Emerson.
 
 {{< figure src="/images/gallery/post26-1.jpeg" caption="L'aula durant la sessió de forats negres." >}}
 
-La sessió ha estat un recorregut per la història dels forats negres, que ha anat omplint la pissarra:
+Ha fet un repàs de la història dels forats negres, que ha anat omplint la pissarra:
 
 * **1915, Albert Einstein**: les equacions de camp de la relativitat general, el punt de partida de tot plegat.
 * **1916, Karl Schwarzschild**: la primera solució d'aquestes equacions, la d'un forat negre sense rotació, que es pot visualitzar amb el paraboloide de Flamm.
@@ -25,4 +25,4 @@ La sessió ha estat un recorregut per la història dels forats negres, que ha an
 
 {{< figure src="/images/gallery/post26-2.jpeg" caption="La pissarra de la sessió: de les equacions d'Einstein a la mètrica de Kerr." >}}
 
-Gràcies, Emerson, i ens veiem a la propera sessió! 💪⚛️
+Gràcies, Emerson, i ens veiem a la propera sessió!
