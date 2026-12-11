@@ -1,0 +1,19 @@
+{{- /* Portada: bàner del joc del Club, sota el hero.
+       Agafa el primer joc de la llista «jocs» de content/jocs/_index.md, així no cal escriure'l dues vegades. */ -}}
+{{- with site.GetPage "/jocs" -}}
+{{- with .Params.jocs -}}
+{{- $j := index . 0 -}}
+<section class="cf-banner-joc-seccio" aria-labelledby="titol-banner-joc">
+  <a class="cf-banner-joc" href="{{ $j.url | relURL }}">
+    <div class="cf-banner-joc-text">
+      <p class="cf-etiqueta">{{ $j.tipus | default "Joc" }} del Club</p>
+      <h2 class="cf-banner-joc-titol" id="titol-banner-joc">{{ $j.titol }}</h2>
+      {{- with $j.descripcio }}
+      <p class="cf-banner-joc-desc">{{ . }}</p>
+      {{- end }}
+    </div>
+    <span class="cf-boto cf-boto--or">{{ $j.crida | default "Juga-hi" }} {{ partial "icona.html" "arrow-right" }}</span>
+  </a>
+</section>
+{{- end -}}
+{{- end -}}

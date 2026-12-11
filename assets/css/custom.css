@@ -3727,3 +3727,79 @@ a.cf-paginacio-fletxa:hover {
     transform: none !important;
   }
 }
+
+/* ---------------------------------------------------------------------
+   Bàner del joc a la portada (shortcode joc_destacat)
+   Un rectangle fosc amb el regle del joc a la dreta i les òrbites del Club.
+   --------------------------------------------------------------------- */
+.cf-banner-joc-seccio {
+  max-width: var(--cf-contenidor);
+  margin: clamp(2rem, 5vw, 3rem) auto 0;
+}
+
+.cf-banner-joc {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  padding: clamp(1.6rem, 4vw, 2.4rem) clamp(1.5rem, 4vw, 2.75rem);
+  border-radius: var(--cf-radi);
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none !important;
+  background-color: var(--cf-blau-nit);
+  background-image:
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.28) 0 1px, transparent 1px 12px),
+    var(--cf-orbites),
+    radial-gradient(circle at 85% 30%, rgba(234, 179, 8, 0.16), transparent 45%),
+    linear-gradient(135deg, var(--cf-blau-nit) 0%, var(--cf-blau-nit-2) 100%);
+  background-repeat: no-repeat;
+  background-position: right 1.5rem top 0, right -129px center, 0 0, 0 0; /* el nucli groc cau damunt del regle, com el «TU» del joc */
+  background-size: 14px 100%, 320px 320px, auto, auto;
+  box-shadow: var(--cf-ombra);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cf-banner-joc:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--cf-ombra-hover);
+}
+
+.cf-banner-joc .cf-etiqueta {
+  color: var(--cf-or);
+}
+
+.cf-banner-joc-titol {
+  margin: 0;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.cf-banner-joc-desc {
+  max-width: 36rem;
+  margin: 0.6rem 0 0;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cf-banner-joc .cf-boto {
+  flex-shrink: 0;
+  margin-right: 2.25rem; /* deixa lloc al regle */
+}
+
+@media (max-width: 767px) {
+  .cf-banner-joc {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cf-banner-joc .cf-boto {
+    margin-right: 0;
+  }
+  .cf-banner-joc-text {
+    padding-right: 1.75rem; /* que el text no toqui el regle */
+  }
+}

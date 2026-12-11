@@ -17,6 +17,8 @@ carrusel:
 
 {{< hero etiqueta="Universitat Autònoma de Barcelona" titol="Club de Física" destacat="UAB" text="Un lloc on fem allò que les classes de pissarra no poden fer: pensar sense que ens diguin abans què hem de pensar, fer preguntes que no tenen una resposta de llibre i, sobretot, aprendre física fent física." >}}
 
+{{< joc_destacat >}}
+
 <section class="cf-seccio">
   <div class="cf-contenidor cf-intro">
     <div class="cf-intro-text">
