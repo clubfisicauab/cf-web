@@ -1,4 +1,4 @@
-// Planckton: resultats de tothom, per a la gràfica del final i el «ho ha dit el X %».
+// Planctometre: resultats de tothom, per a la gràfica del final i el «ho ha dit el X %».
 // Opcional: sense servidor configurat (js/config.js), el joc va igual.
 //
 // El servidor (servidor/apps-script.gs, o tools/servidor-prova.mjs en local) rep un resultat per
@@ -11,6 +11,7 @@ const ES_ID = /^[A-Za-z0-9-]{8,40}$/;
 // Un identificador aleatori per navegador, perquè el servidor no compti dues vegades la mateixa partida.
 // No diu res de qui juga.
 export function identificador(magatzem) {
+  // Ve del primer nom del joc (Planckton). Si canviés, cada jugador comptaria com un de nou.
   const CLAU = 'planckton.id';
   let id = null;
   try {

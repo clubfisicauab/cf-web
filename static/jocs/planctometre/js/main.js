@@ -1,4 +1,4 @@
-// Planckton: interfície. Les regles i les dades són als altres mòduls (sense DOM).
+// Planctometre: interfície. Les regles i les dades són als altres mòduls (sense DOM).
 //
 // D'on surten les preguntes:
 // - a la carpeta del joc (codi font): dades/calendari.json i preguntes/*.md;
@@ -233,7 +233,7 @@ function jugables(llegides) {
       .flatMap((f) => f.errors.map((e) => `<li><b>${esc(f.id)}</b>: ${esc(e)}</li>`))
       .join('')}</ul>`;
     caixa.hidden = false;
-    console.warn('Planckton: errors a les fitxes', ambErrors);
+    console.warn('Planctometre: errors a les fitxes', ambErrors);
   }
   return llegides.filter((f) => f.index && f.enunciat && f.diaria);
 }
@@ -290,7 +290,7 @@ function pintaPortada() {
     boto.textContent = 'Avui no hi ha partida';
     etqRellotge.hidden = true;
     const passats = diesPassats().length ? 'Mentrestant, pots jugar els dies passats.' : '';
-    estat.textContent = `Avui no hi ha Planckton. ${textPropera()} ${passats}`.replace(/\s+/g, ' ').trim();
+    estat.textContent = `Avui no hi ha Planctometre. ${textPropera()} ${passats}`.replace(/\s+/g, ' ').trim();
     estat.hidden = false;
   }
 
@@ -574,7 +574,7 @@ function enviaSiCal() {
       d.enviada = true;
       desa();
     })
-    .catch((e) => console.warn('Planckton: no s\'ha pogut enviar el resultat', e));
+    .catch((e) => console.warn('Planctometre: no s\'ha pogut enviar el resultat', e));
 }
 
 async function estadistiquesDelDia() {
@@ -588,7 +588,7 @@ async function estadistiquesDelDia() {
     await enviament;
     return await servidor.estadistiques(dataPartida);
   } catch (e) {
-    console.warn('Planckton: no s\'han pogut llegir els resultats de tothom', e);
+    console.warn('Planctometre: no s\'han pogut llegir els resultats de tothom', e);
     return null;
   }
 }
@@ -713,7 +713,7 @@ function mostraResum() {
   const punts = partida.jugades.map((j) => j.punts);
   const total = puntsTotals(partida);
   if (mode === 'prova') $('#s-eyebrow').textContent = `Partida de prova${senseRellotge ? ' · sense rellotge' : ''}`;
-  else $('#s-eyebrow').textContent = `Planckton #${desada.numero} · ${dataLlarga(dataPartida)}${desada.arxiu ? ' · arxiu' : ''}`;
+  else $('#s-eyebrow').textContent = `Planctometre #${desada.numero} · ${dataLlarga(dataPartida)}${desada.arxiu ? ' · arxiu' : ''}`;
   $('#s-mida').textContent = formataMida(total);
   $('#s-banda').textContent = banda(total).titol;
   $('#s-total').textContent = total;
@@ -820,7 +820,7 @@ inicia().catch((e) => {
 });
 
 if (params.has('debug')) {
-  window.planckton = {
+  window.planctometre = {
     get partida() { return partida; },
     get fitxes() { return fitxes; },
     get registre() { return registre; },

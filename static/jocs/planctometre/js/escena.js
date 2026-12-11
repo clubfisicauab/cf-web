@@ -1,4 +1,4 @@
-// Planckton: el fons. Un viatge d'escales com a «Powers of Ten», amb dibuixos de línia.
+// Planctometre: el fons. Un viatge d'escales com a «Powers of Ten», amb dibuixos de línia.
 // Cada capa és un objecte d'una mida coneguda. Es dibuixa al centre de la pantalla a la mida que li
 // toca segons la profunditat, i apareix i desapareix per transparència: quan una capa omple la
 // pantalla, la següent ja és visible a dins seu.

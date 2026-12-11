@@ -1,4 +1,4 @@
-// Planckton: dates, número del dia i comprovació del calendari. Pur (sense DOM).
+// Planctometre: dates, número del dia i comprovació del calendari. Pur (sense DOM).
 // Totes les dates són cadenes «AAAA-MM-DD» a l'hora de Barcelona.
 
 export const ZONA = 'Europe/Madrid';

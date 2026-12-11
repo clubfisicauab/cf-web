@@ -1,4 +1,4 @@
-// Planckton: normalització i comprovació de respostes.
+// Planctometre: normalització i comprovació de respostes.
 // Pur (sense DOM): el fan servir el joc, els tests i les eines.
 
 const GREGUES = {

@@ -1,7 +1,8 @@
-// Planckton: codificació dels fitxers de cada dia a la web publicada.
+// Planctometre: codificació dels fitxers de cada dia a la web publicada.
 // No és xifratge: només evita que les respostes es puguin llegir d'un cop d'ull
 // o trobar amb el cercador de GitHub. Qui llegeixi aquest codi les pot descodificar.
 
+// «planckton» és el primer nom del joc; es pot deixar així.
 const clauDe = (data) => new TextEncoder().encode(`planckton:${data}`);
 
 function barreja(bytes, clau) {

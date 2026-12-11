@@ -1,4 +1,4 @@
-// Planckton: respostes en castellà i en anglès. Pur (sense DOM).
+// Planctometre: respostes en castellà i en anglès. Pur (sense DOM).
 //
 // Les fitxes s'escriuen en català. Perquè qui ho prefereixi pugui respondre en castellà o en anglès:
 // - els prefixos de cada fitxa es tradueixen sols amb el diccionari de sota: «efecte» també accepta

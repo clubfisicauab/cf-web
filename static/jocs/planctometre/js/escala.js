@@ -1,4 +1,4 @@
-// Planckton: dels punts a la mida. Amb s punts ets a L = 10^(−s/20) m:
+// Planctometre: dels punts a la mida. Amb s punts ets a L = 10^(−s/20) m:
 // cada 20 punts, un ordre de magnitud; 700 punts, 10⁻³⁵ m (la longitud de Planck és 1,6 × 10⁻³⁵ m).
 
 export const MAX_PUNTS = 700;

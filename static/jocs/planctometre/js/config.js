@@ -1,4 +1,4 @@
-// Planckton: configuració.
+// Planctometre: configuració.
 //
 // URL_SERVIDOR: l'adreça de l'aplicació web de Google Apps Script que recull els resultats
 // (vegeu servidor/README.md). Buida, el joc no envia res i no mostra la gràfica dels altres.

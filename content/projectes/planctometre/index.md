@@ -1,8 +1,8 @@
 ---
 # Esborrany de la pàgina del projecte per a la web del club.
-# Va a content/projectes/planckton/index.md, amb una imatge portada.jpg (16:10) a la mateixa carpeta.
+# Va a content/projectes/planctometre/index.md, amb una imatge portada.jpg (16:10) a la mateixa carpeta.
 # Amb draft: true no es publica: canvia-ho quan el joc ja tingui preguntes per a uns quants dies.
-title: "Planckton"
+title: "Planctometre"
 description: "Set preguntes de física cada dia. Com més rara la resposta, més avall baixes: d'un metre a la longitud de Planck."
 date: 2026-12-10
 tipus: "Joc diari"
@@ -11,7 +11,7 @@ equip: "David Galán"
 tags: ["Joc", "Divulgació"]
 destacat: false
 draft: true
-aliases: ["/planckton/"]
+aliases: ["/planckton/", "/planctometre/", "/projectes/planckton/"]
 
 dades:
   - valor: "7"
@@ -23,7 +23,7 @@ dades:
 
 enllacos:
   - text: "Juga la partida d'avui"
-    url: "/jocs/planckton/"
+    url: "/jocs/planctometre/"
 ---
 
 Cada dia, set preguntes iguals per a tothom: «digues una partícula elemental», «digues un efecte amb nom de persona»… Tens 25 segons per escriure una resposta, i com més rara sigui, més punts fa.

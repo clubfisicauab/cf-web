@@ -1,4 +1,4 @@
-// Planckton: lector de les fitxes de pregunta (preguntes/*.md).
+// Planctometre: lector de les fitxes de pregunta (preguntes/*.md).
 // El format està explicat a DISSENY.md («Com s'escriu una pregunta») i a preguntes/_plantilla.md.
 // Pur (sense DOM): el fan servir el joc, els tests i les eines.
 

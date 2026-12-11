@@ -1,4 +1,4 @@
-/* Planckton: estil.
+/* Planctometre: estil.
    Colors del Club de Física UAB: blau marí #0B1538, groc #EAB308, blau #5F8BCC, i un blanc trencat.
    Aspecte d'instrument de mesura: cantonades rectes, línies primes, xifres en monoespaiada,
    panells amb marques de registre a les cantonades. Res d'ombres, vidre ni cantonades arrodonides. */
@@ -141,7 +141,8 @@ h1, h2, h3, p { margin: 0; }
   margin-bottom: 0.6rem;
 }
 .titol {
-  font: 900 clamp(4.4rem, 14vw, 8.8rem)/0.8 var(--display);
+  /* «Planctometre» fa unes 5,7 vegades la mida de la lletra: així cap a la columna (600 px) i al mòbil. */
+  font: 900 clamp(2.8rem, 14vw, 6.5rem)/0.8 var(--display);
   text-transform: uppercase; letter-spacing: -0.005em; margin-left: -0.04em;
 }
 .titol-seccio { font: 900 clamp(3rem, 9vw, 5rem)/0.85 var(--display); text-transform: uppercase; }

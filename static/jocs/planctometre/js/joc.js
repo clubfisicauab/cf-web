@@ -1,4 +1,4 @@
-// Planckton: nivells de raresa i regles de la partida. Pur (sense DOM).
+// Planctometre: nivells de raresa i regles de la partida. Pur (sense DOM).
 
 export const RONDES = 7;
 export const TEMPS_PER_DEFECTE = 25;

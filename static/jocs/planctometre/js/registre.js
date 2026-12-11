@@ -1,6 +1,7 @@
-// Planckton: el registre de partides que es guarda al navegador i les estadístiques.
+// Planctometre: el registre de partides que es guarda al navegador i les estadístiques.
 // Pur: el magatzem (localStorage) es passa de fora, així es pot provar amb Node.
 
+// La clau es diu així pel primer nom del joc (Planckton). No la canviïs: els jugadors perdrien les partides.
 export const CLAU = 'planckton.registre.v1';
 
 // Una partida desada, per data:
