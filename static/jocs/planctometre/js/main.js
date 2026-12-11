@@ -749,6 +749,8 @@ async function copia() {
     await navigator.clipboard.writeText(text);
     boto.textContent = 'Copiat';
   } catch {
+    // Sense permís per copiar: ensenyem el text i el deixem seleccionat.
+    $('#s-text').hidden = false;
     const sel = getSelection();
     const rang = document.createRange();
     rang.selectNodeContents($('#s-text'));
