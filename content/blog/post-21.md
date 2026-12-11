@@ -13,10 +13,10 @@ draft: false
 
 Avui hem parlat del principi hologràfic i de la termodinàmica dels forats negres.
 
-La idea és ben estranya: tota la informació d'un volum d'espai podria estar escrita a la seva frontera, que té una dimensió menys, com passa en un holograma.
+La idea és ben estranya: tota la informació d'un volum d'espai podria estar escrita a la seva frontera, que té una dimensió menys, com passa en un holograma. 👀
 
 I després, com sempre, el debat ha obert més preguntes de les que ha tancat.
 
 {{< figure src="/images/gallery/post21.jpeg" caption="En Roger explicant el principi hologràfic a la pissarra" >}}
 
-Ens veiem a la pròxima sessió.
+Ens veiem a la pròxima sessió. 🌌⚛️

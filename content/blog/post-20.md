@@ -25,4 +25,4 @@ Entre xerrada i xerrada hi ha hagut berenar, i per acabar hem fet una taula rodo
 
 Moltíssimes gràcies als ponents per la feina de preparar-ho, i a tothom qui ha vingut tot i les dates d'estudi.
 
-Molta sort amb els exàmens finals, i ens veiem a la pròxima!
+Molta sort amb els exàmens finals, i ens veiem a la pròxima! 🌌🚀

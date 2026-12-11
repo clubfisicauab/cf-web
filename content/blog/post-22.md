@@ -11,10 +11,10 @@ tags: ["clubdefisica","ifae","susskind","principi-holografic"]
 draft: false
 ---
 
-Aquesta setmana uns quants membres del Club hem anat a l'IFAE a escoltar en directe el físic teòric Leonard Susskind.
+Aquesta setmana uns quants membres del Club hem anat a l'IFAE a escoltar en directe el físic teòric Leonard Susskind. 🚀
 
-Ens ha explicat el principi hologràfic: què és, com va néixer i de quines teories surt. També ha parlat dels famosos debats sobre si la informació es conserva dins dels forats negres.
+Ens ha explicat el principi hologràfic: què és, com va néixer i de quines teories surt. També ha parlat dels famosos debats sobre si la informació es conserva dins dels forats negres. 🕳️✨
 
 {{< figure src="/images/gallery/post22-1.jpeg" caption="Leonard Susskind explicant el principi hologràfic davant de tot el *Seminar Room* de l'IFAE" >}}
 
-Al final hi hem pogut parlar una estona i fer-nos la foto de grup que hi ha a dalt de tot. Va ser brutal poder escoltar en persona un dels grans noms de la física d'avui.
+Al final hi hem pogut parlar una estona i fer-nos la foto de grup que hi ha a dalt de tot. 📸 Va ser brutal poder escoltar en persona un dels grans noms de la física d'avui. ⚛️

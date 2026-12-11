@@ -19,4 +19,4 @@ I ho van resoldre amb mecànica analítica i hamiltonians, com si les caixes fos
 
 El codi és a GitHub, per si hi voleu fer un cop d'ull: <https://github.com/Anty48/Warehouse-Optimizer>
 
-Us esperem a la pròxima sessió.
+Us esperem a la pròxima sessió. 📦⚛️

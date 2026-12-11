@@ -15,4 +15,4 @@ El 26 de setembre, a l'Eix Central de la UAB, l'IFAE ens va deixar una part del 
 
 Ens ho vam passar molt bé i tenim ganes de repetir-ho aviat.
 
-Si t'hi vols afegir, el Club de Física és obert a tothom.
+Si t'hi vols afegir, el Club de Física és obert a tothom. ✨🧱🔬🌌

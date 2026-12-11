@@ -17,4 +17,4 @@ Aquest divendres vam fer la trobada 0 del Club de Física. Vam explicar a la gen
 
 Van ser gairebé dues hores, amb un munt de preguntes. Amb aquesta sessió comencem el Club per a una nova generació, i hi és benvingut també l'alumnat de cursos superiors que tingui ganes de fer física.
 
-Esperem que us agradés. Ens veiem aviat!
+Esperem que us agradés. Ens veiem aviat! 💪

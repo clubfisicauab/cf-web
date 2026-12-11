@@ -17,4 +17,4 @@ Ens ha agradat molt veure-hi tant alumnat com professorat, en una activitat que 
 
 {{< figure src="/images/gallery/post18-1.jpeg" caption="Assistents a la xerrada" >}}
 
-Us esperem a la pròxima sessió.
+Us esperem a la pròxima sessió. 👋✨

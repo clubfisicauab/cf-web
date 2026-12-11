@@ -11,14 +11,14 @@ tags: ["clubdefisica", "nit-de-la-recerca", "muons", "muon-sidequest"]
 draft: false
 ---
 
-Aquest dimecres 30 de setembre, la sessió de 3r ha estat dedicada a la Nit de la Recerca i als muons.
+Aquest dimecres 30 de setembre, la sessió de 3r ha estat dedicada a la Nit de la Recerca i als muons. 🌌
 
 {{< figure src="/images/gallery/post25-1.jpeg" caption="El tauler de Muon Sidequest projectat a la pissarra durant la sessió." >}}
 
-Hem jugat a [Muon Sidequest](/projectes/muon-sidequest/), el joc de taula que vam preparar per a la paradeta del Club a la Nit de la Recerca. Ets un muó que acaba de néixer a 15 km d'altura: arribaràs a terra abans de desintegrar-te?
+Hem jugat a [Muon Sidequest](/projectes/muon-sidequest/), el joc de taula que vam preparar per a la paradeta del Club a la Nit de la Recerca. Ets un muó que acaba de néixer a 15 km d'altura: arribaràs a terra abans de desintegrar-te? 🎲
 
 Hem projectat el tauler a la pissarra per jugar-hi i comentar-lo entre tots.
 
 {{< figure src="/images/gallery/post25-2.jpeg" caption="El tauler del joc: del raig còsmic a 15 km d'altura fins al detector de l'Eix Central." >}}
 
-Si encara no el coneixeu, a la [pàgina del projecte](/projectes/muon-sidequest/) hi ha les regles i tot el material per imprimir-lo.
+Si encara no el coneixeu, a la [pàgina del projecte](/projectes/muon-sidequest/) hi ha les regles i tot el material per imprimir-lo. ⚛️💪

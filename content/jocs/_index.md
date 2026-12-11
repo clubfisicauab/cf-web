@@ -13,11 +13,4 @@ jocs:
     url: "/jocs/planctometre/"
     crida: "Juga la partida d'avui"   # text del botó de la franja de la portada
     banner: "/jocs/planctometre/js/banner.js"   # la baixada que surt a la franja de la portada
-    dades:
-      - valor: "7"
-        text: "preguntes al dia"
-      - valor: "25 s"
-        text: "per pregunta"
-      - valor: "10⁻³⁵ m"
-        text: "fins on pots baixar"
 ---

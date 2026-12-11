@@ -11,7 +11,7 @@ tags: ["clubdefisica", "presentacions", "forats-negres", "relativitat-general"]
 draft: false
 ---
 
-Aquest dimecres 7 d'octubre, la sessió de 1r ha estat dedicada als forats negres, a càrrec de l'Emerson.
+Aquest dimecres 7 d'octubre, la sessió de 1r ha estat dedicada als forats negres, a càrrec de l'Emerson. 🕳️
 
 {{< figure src="/images/gallery/post26-1.jpeg" caption="L'aula durant la sessió de forats negres." >}}
 
@@ -25,4 +25,4 @@ Ha fet un repàs de la història dels forats negres, que ha anat omplint la piss
 
 {{< figure src="/images/gallery/post26-2.jpeg" caption="La pissarra de la sessió: de les equacions d'Einstein a la mètrica de Kerr." >}}
 
-Gràcies, Emerson, i ens veiem a la propera sessió!
+Gràcies, Emerson, i ens veiem a la propera sessió! 💪⚛️
