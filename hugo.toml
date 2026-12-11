@@ -150,6 +150,12 @@ titleCaseStyle = "none"
   weight = 30
 
 [[menu.main]]
+  identifier = "jocs"
+  name = "Jocs"
+  url = "/jocs/"
+  weight = 33
+
+[[menu.main]]
   identifier = "projectes"
   name = "Projectes"
   url = "/projectes/"

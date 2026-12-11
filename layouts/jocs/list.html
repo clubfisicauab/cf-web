@@ -1,0 +1,39 @@
+{{ define "main" }}
+
+{{ partial "capcalera-pagina.html" (dict "etiqueta" "Per jugar" "titol" .Title "subtitol" .Params.subtitol) }}
+
+<div class="cf-contenidor cf-pagina-cos">
+  {{- with .Content }}
+  <div class="cf-intro-llistat">{{ . }}</div>
+  {{- end }}
+
+  {{- /* Els jocs són a la llista «jocs» de content/jocs/_index.md, i enllacen directament al joc (static/jocs/...). */ -}}
+  {{- with .Params.jocs }}
+  <div class="cf-projectes">
+    {{- range . }}
+    <article class="cf-projecte-targeta">
+      <div class="cf-projecte-targeta-imatge cf-targeta-imatge--buida">
+        {{ partial "icona.html" "atom" }}
+      </div>
+      <div class="cf-projecte-targeta-cos">
+        {{- with .tipus }}
+        <p class="cf-targeta-categoria">{{ . }}</p>
+        {{- end }}
+        <h2 class="cf-projecte-targeta-titol"><a href="{{ .url | relURL }}">{{ .titol }}</a></h2>
+        {{- with .descripcio }}
+        <p class="cf-projecte-targeta-desc">{{ . }}</p>
+        {{- end }}
+        <p class="cf-targeta-meta">
+          <span>{{ partial "icona.html" "user" }}{{ .autor | default site.Title }}</span>
+        </p>
+        <span class="cf-enllac-fletxa cf-targeta-peu" aria-hidden="true">Juga-hi {{ partial "icona.html" "arrow-right" }}</span>
+      </div>
+    </article>
+    {{- end }}
+  </div>
+  {{- else }}
+  <p class="cf-buit">Encara no hi ha cap joc publicat.</p>
+  {{- end }}
+</div>
+
+{{ end }}
