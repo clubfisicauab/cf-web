@@ -118,6 +118,15 @@ const DICCIONARI = {
   superficie: { es: ['superficie'], en: ['surface'] },
   transformacio: { es: ['transformacion'], en: ['transformation'] },
   pseudotensor: { es: ['pseudotensor'], en: ['pseudotensor'] },
+  galaxia: { es: ['galaxia'], en: ['galaxy'] },
+  nebulosa: { es: ['nebulosa'], en: ['nebula'] },
+  cumul: { es: ['cumulo'], en: ['cluster'] },
+  objecte: { es: ['objeto'], en: ['object'] },
+  interpretacio: { es: ['interpretacion'], en: ['interpretation'] },
+  teoria: { es: ['teoria'], en: ['theory'] },
+  mecanica: { es: ['mecanica'], en: ['mechanics'] },
+  allotrop: { es: ['alotropo'], en: ['allotrope'] },
+  carboni: { es: ['carbono'], en: ['carbon'] },
 };
 
 const PREPOSICIO_FINAL = / (?:de les|de la|dels|del|de|d')$/;
