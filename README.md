@@ -43,8 +43,14 @@ Per fer proves al teu ordinador, necessites tenir [Hugo instal·lat](https://goh
 | `hugo.toml` | Configuració: menú, xarxes, correu, galetes, comentaris... |
 | `layouts/` | Plantilles HTML (disseny de cada tipus de pàgina) |
 | `assets/css/custom.css` | Estils de la web |
+| `assets/css/portada.css` | Estils de la portada |
 | `archetypes/` | Plantilles per crear contingut nou amb tots els camps |
 | `scripts/` | Eines: portades dels paperillos i comprovació d'enllaços |
+
+## 🏠 La portada
+És a `content/_index.md`. Els últims posts, els paperillos i les activitats hi surten sols.
+- **Fotos del carrusel:** són a la llista `carrusel`, en l'ordre en què surten. De cada una, `imatge` (la ruta), `alt` (què s'hi veu) i `y` (quina alçada de la foto no s'ha de retallar: 0 és la part de dalt i 100, la de baix).
+- **Foto de «Vine d'oient»:** és a l'última línia, a `foto` i `y`.
 
 ## ✍️ Com afegir contingut
 
@@ -95,9 +101,10 @@ hugo new content projectes/nom-del-projecte
 - `enllacos`: botons de la capçalera. Poden anar a un fitxer de la carpeta, a una ruta de la web o a una adreça externa.
 - `baixades`: fitxers de la carpeta per descarregar (PDF, SVG...), amb un títol i una frase. La mida es calcula sola.
 - `relacionats`: posts del blog relacionats, p. ex. `["/blog/post-23/"]`.
-- `destacat: true` perquè surti a la portada de la web. Si cap projecte ho és, hi surt el més recent.
 - `weight`: ordre a la llista de projectes (com més petit, més amunt). Si no en poses, el projecte va al final.
 - El paràgraf d'abans de `<!--more-->` és el resum que surt a les pàgines d'etiquetes.
+
+La taula de la portada (el Muon Sidequest i la maqueta de Lorentz) està feta a mà a `layouts/shortcodes/taula_projectes.html`: un projecte nou no hi surt sol.
 
 Dins del text pots fer servir aquests blocs:
 ```

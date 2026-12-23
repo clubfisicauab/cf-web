@@ -1050,8 +1050,8 @@ function colorFons(p) {
 
 // Dibuixa el fons sencer. Torna la capa principal (la que s'etiqueta) per si es vol mostrar a fora.
 // centre: on va el centre del zoom (per defecte, el de la pantalla).
-// limit: fins on pot arribar l'etiqueta per la dreta (per no tapar el regle).
-export function dibuixaEscena(ctx, w, h, p, t, centre = { x: w / 2, y: h / 2 }, limit = w) {
+// limit, limitEsquerra i limitBaix: fins on pot arribar l'etiqueta (per no tapar el regle ni el text).
+export function dibuixaEscena(ctx, w, h, p, t, centre = { x: w / 2, y: h / 2 }, limit = w, limitEsquerra = 8, limitBaix = h - 70) {
   const [r, g, b] = colorFons(p);
   ctx.fillStyle = `rgb(${r},${g},${b})`;
   ctx.fillRect(0, 0, w, h);
@@ -1100,7 +1100,7 @@ export function dibuixaEscena(ctx, w, h, p, t, centre = { x: w / 2, y: h / 2 }, 
     ctx.textBaseline = 'middle';
     // A la dreta i amunt; si no hi cap, a l'esquerra; si tampoc, centrada a sota.
     const dreta = cx + d + 54 + ample <= limit;
-    const esquerra = cx - d - 54 - ample >= 8;
+    const esquerra = cx - d - 54 - ample >= limitEsquerra;
     let xt;
     let yt;
     if (dreta || esquerra) {
@@ -1119,7 +1119,7 @@ export function dibuixaEscena(ctx, w, h, p, t, centre = { x: w / 2, y: h / 2 }, 
     } else {
       ctx.textAlign = 'center';
       xt = Math.min(Math.max(cx, 8 + ample / 2), limit - ample / 2);
-      yt = Math.min(cy + Math.min(P * 0.62, W * 0.5) + 18, h - 70);
+      yt = Math.min(cy + Math.min(P * 0.62, W * 0.5) + 18, limitBaix);
     }
     ctx.fillStyle = `rgba(${TINTA},0.9)`;
     ctx.fillText(titol, xt, yt);

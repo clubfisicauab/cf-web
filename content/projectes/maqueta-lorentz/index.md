@@ -7,7 +7,6 @@ tipus: "Maqueta imprimible en 3D"
 estat: "Acabat"
 equip: "Hector Solé Martínez"
 tags: ["Relativitat", "Espaitemps", "Impressió 3D", "Maqueta"]
-destacat: false                   # El projecte destacat de la portada continua sent el Muon Sidequest
 weight: 2                         # Ordre a la llista de projectes (el Muon Sidequest té weight 1)
 
 dades:

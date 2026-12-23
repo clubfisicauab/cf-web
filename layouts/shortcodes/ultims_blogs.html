@@ -1,19 +1,30 @@
-{{- /* Portada: els 3 últims posts del blog */ -}}
+{{- /* Portada: l'últim post del blog en gran i els tres anteriors al costat */ -}}
 {{- $posts := (where site.RegularPages "Section" "blog").ByDate.Reverse -}}
-<section class="cf-seccio cf-seccio--suau">
-  <div class="cf-contenidor">
-    <div class="cf-seccio-cap cf-seccio-cap--fila">
-      <div>
-        <p class="cf-etiqueta">Blog</p>
-        <h2 class="cf-seccio-titol">Últimes notícies</h2>
-        <p class="cf-seccio-subtitol">Reunions, xerrades, fires i sortides explicades pels membres del Club.</p>
-      </div>
-      <a class="cf-boto cf-boto--contorn" href="{{ "blog/" | relURL }}">Veure tots els posts {{ partial "icona.html" "arrow-right" }}</a>
-    </div>
-    <div class="cf-graella-posts cf-graella-posts--3">
-      {{- range first 3 $posts }}
-      {{ partial "targeta-post.html" (dict "pagina" . "nivell" 3) }}
+{{- with $posts }}
+<section class="blog" aria-labelledby="titol-blog">
+  <div class="ample">
+    <div class="titol"><h2 id="titol-blog">Blog</h2><a class="enllac" href="{{ "blog/" | relURL }}">Tots els posts</a></div>
+    <div class="blog-dins">
+      {{- with index . 0 }}
+      <article class="post-gran">
+        {{ partial "imatge.html" (dict "src" .Params.image "amplades" (slice 640 1100 1400) "proporcio" "3:2" "mida" "(min-width: 1200px) 630px, (min-width: 1021px) 55vw, 100vw" "classe" "nozoom") }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "data-llarga.html" .Date }}</time>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p>{{ .Description | default (.Summary | plainify | truncate 200) }}</p>
+      </article>
       {{- end }}
+      <div class="posts">
+        {{- range first 3 (after 1 .) }}
+        <article>
+          <div>{{ partial "imatge.html" (dict "src" .Params.image "amplades" (slice 240 480) "proporcio" "4:3" "mida" "168px" "classe" "nozoom") }}</div>
+          <div>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ partial "data-llarga.html" .Date }}</time>
+            <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          </div>
+        </article>
+        {{- end }}
+      </div>
     </div>
   </div>
 </section>
+{{- end }}

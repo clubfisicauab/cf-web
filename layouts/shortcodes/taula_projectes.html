@@ -1,0 +1,52 @@
+{{- /* Portada: els projectes, posats sobre la taula de la fira amb les peces per tocar (assets/js/taula.js).
+       Aquesta secció està feta a mà per al Muon Sidequest i la maqueta de Lorentz: les imatges són a
+       static/images/portada/ i les posicions, a cada peça, en centèsimes de l'amplada de la taula:
+       --x --y --w --r (esquerra, dalt, amplada i gir) i --mx --my --mw --mr per al mòbil. */ -}}
+{{- $img := "images/portada/" | relURL -}}
+<section class="projectes taula" data-imatges="{{ $img }}" aria-labelledby="titol-projectes">
+  <div class="ample">
+    <div class="titol"><h2 id="titol-projectes">Projectes</h2><a class="enllac" href="{{ "projectes/" | relURL }}">Tots els projectes</a></div>
+    <div class="taula-dins">
+      <i class="peca espagueti" style="--x:60.5;--y:30.5;--w:21;--r:45;--mx:2;--my:321;--mw:30;--mr:45"></i>
+      <i class="peca espagueti" style="--x:59.5;--y:32.5;--w:21;--r:48.5;--mx:-1;--my:324;--mw:30;--mr:49"></i>
+      <i class="peca espagueti" style="--x:62;--y:29.5;--w:21;--r:42.5;--mx:5;--my:319;--mw:30;--mr:41"></i>
+      <img loading="lazy" class="nozoom peca gran tauler" src="{{ $img }}tauler.webp" width="1100" height="1100" style="--x:0;--y:0;--w:41;--r:-4;--mx:1;--my:1;--mw:97;--mr:-2" alt="" draggable="false">
+      <button type="button" class="peca pila-cartes" data-pila="f" style="--x:44.6;--y:1.2;--w:7;--r:-4;--mx:1;--my:129;--mw:20;--mr:-4" aria-label="Agafa una pregunta fàcil"><img loading="lazy" class="nozoom" src="{{ $img }}cartes/rf.webp" width="696" height="990" alt="" draggable="false"></button>
+      <button type="button" class="peca pila-cartes" data-pila="m" style="--x:52.4;--y:2;--w:7;--r:2;--mx:26;--my:130;--mw:20;--mr:2" aria-label="Agafa una pregunta mitjana"><img loading="lazy" class="nozoom" src="{{ $img }}cartes/rm.webp" width="696" height="990" alt="" draggable="false"></button>
+      <button type="button" class="peca pila-cartes" data-pila="d" style="--x:60.2;--y:1;--w:7;--r:-2;--mx:51;--my:129;--mw:20;--mr:-2" aria-label="Agafa una pregunta difícil"><img loading="lazy" class="nozoom" src="{{ $img }}cartes/rd.webp" width="696" height="990" alt="" draggable="false"></button>
+      <button type="button" class="peca pila-cartes" data-pila="e" style="--x:44.4;--y:14.6;--w:7;--r:3;--mx:77;--my:130.5;--mw:20;--mr:3" aria-label="Agafa una carta d'esdeveniment"><img loading="lazy" class="nozoom" src="{{ $img }}cartes/re.webp" width="696" height="990" alt="" draggable="false"></button>
+      <button type="button" class="peca carta" data-tipus="e" data-titol="Partícula Oh-My-God" style="--x:53.6;--y:15;--w:10.4;--r:-5;--mx:3;--my:163;--mw:33;--mr:-4"><span class="cares"><img loading="lazy" class="nozoom" src="{{ $img }}cartes/e1.webp" width="696" height="990" alt="" draggable="false"><img loading="lazy" class="nozoom" src="{{ $img }}cartes/re.webp" width="696" height="990" alt="" draggable="false"></span></button>
+      <article class="peca gran retol" style="--x:8;--y:43.6;--w:37;--r:1.2;--mx:4;--my:211;--mw:92;--mr:-1">
+        <h3><a href="{{ "projectes/muon-sidequest/" | relURL }}">Muon Sidequest</a></h3>
+        <p>Ets un muó que acaba de néixer a 15 km d'altura. Arribaràs a terra abans de desintegrar-te?</p>
+        <p class="dada">Amb relativitat hi arriben 80 muons de cada 100. Sense, només 1.</p>
+        <a class="enllac" href="{{ "projectes/muon-sidequest/" | relURL }}">Com s'hi juga</a>
+      </article>
+      <p class="peca gran nota nota-joc" aria-live="polite" style="--x:46.4;--y:38.6;--w:15;--r:-2;--mx:39;--my:101;--mw:58;--mr:2">Tira els daus i el Michi baixarà cap al detector.</p>
+      <img loading="lazy" class="nozoom peca fitxa" src="{{ $img }}f-macarra.webp" width="360" height="360" style="--x:-1.8;--y:45.5;--w:9;--r:-10;--mx:46;--my:166;--mw:19;--mr:-10" alt="" draggable="false">
+      <img loading="lazy" class="nozoom peca fitxa" src="{{ $img }}f-malicios.webp" width="360" height="360" style="--x:49.5;--y:52.5;--w:8.4;--r:7;--mx:72;--my:175;--mw:19;--mr:7" alt="" draggable="false">
+      <img loading="lazy" class="nozoom peca fitxa" src="{{ $img }}f-mestre.webp" width="360" height="360" style="--x:0;--y:0;--w:5.8;--r:-6;--mx:0;--my:0;--mw:14;--mr:-6" data-casella="13" alt="" draggable="false">
+      <img loading="lazy" class="nozoom peca fitxa" src="{{ $img }}f-minyo.webp" width="360" height="360" style="--x:0;--y:0;--w:5.8;--r:8;--mx:0;--my:0;--mw:14;--mr:8" data-casella="24" alt="" draggable="false">
+      <img loading="lazy" class="nozoom peca fitxa" src="{{ $img }}f-michi.webp" width="360" height="360" style="--x:0;--y:0;--w:6.4;--r:5;--mx:0;--my:0;--mw:15;--mr:5" data-michi data-casella="0" alt="" draggable="false">
+      <button type="button" class="peca dau" style="--x:46.6;--y:32;--w:4.2;--r:12;--mx:4;--my:103;--mw:10.5;--mr:12" aria-label="Tira els daus"><span class="cub"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></span></button>
+      <button type="button" class="peca dau" style="--x:53.2;--y:33.4;--w:4.2;--r:-14;--mx:20;--my:102;--mw:10.5;--mr:-14" tabindex="-1" aria-hidden="true"><span class="cub"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></span></button>
+      <div class="peca gran lorentz" style="--x:65.5;--y:0.5;--w:34.5;--r:0;--mx:0;--my:289;--mw:100;--mr:0"><img loading="lazy" class="nozoom" src="{{ $img }}lorentz-base.webp" width="1200" height="1200" alt="" draggable="false"><svg viewBox="0 0 160 160" role="slider" tabindex="0" aria-label="Maqueta de Lorentz: velocitat de qui s'ho mira" aria-valuemin="-0.5" aria-valuemax="0.5" aria-valuenow="0"><path class="agafa" d="M80 3 157 80 80 157 3 80Z"/></svg></div>
+      <p class="peca gran nota nota-maq" style="--x:88.4;--y:28.4;--w:13;--r:2.5;--mx:58;--my:371;--mw:40;--mr:2">Estira una junta negra.</p>
+      <article class="peca gran retol" style="--x:63.6;--y:38.4;--w:35.5;--r:-1.2;--mx:3;--my:398;--mw:92;--mr:1">
+        <h3><a href="{{ "projectes/maqueta-lorentz/" | relURL }}">Maqueta de Lorentz</a></h3>
+        <p>Les transformades de Lorentz per tocar amb les mans: estires una junta i totes les altres la segueixen.</p>
+        <p class="dada">22 peces, unes 7 hores d'impressora i 1 € de spaghetti cru.</p>
+        <a class="enllac" href="{{ "projectes/maqueta-lorentz/" | relURL }}">Imprimeix-te-la</a>
+      </article>
+    </div>
+    <button type="button" class="endreca" hidden>Endreça la taula</button>
+  </div>
+  <dialog class="lectura" aria-label="Carta del Muon Sidequest">
+    <button type="button" class="carta-gran"><img class="nozoom" width="696" height="990" alt="" draggable="false"></button>
+    <p>Toca la carta per girar-la i llegir la resposta.</p>
+    <button type="button" class="boto boto-blanc" data-torna>Torna-la a la taula</button>
+  </dialog>
+</section>
+{{- with resources.Get "js/taula.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}

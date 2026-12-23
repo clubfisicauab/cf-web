@@ -1,0 +1,3 @@
+{{- /* Foto responsiva dins del contingut de la portada.
+       Ús: {{< foto src="/images/gallery/post4.jpeg" alt="..." >}} */ -}}
+{{- partial "imatge.html" (dict "src" (.Get "src") "alt" (.Get "alt") "amplades" (slice 640 1100 1600) "mida" "(min-width: 1200px) 640px, (min-width: 1021px) 55vw, 100vw" "classe" "nozoom") -}}

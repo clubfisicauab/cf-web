@@ -1,0 +1,3 @@
+{{- /* Data en text: "25 de novembre" (amb l'any si no és el d'ara). Ús: {{ partial "data-llarga.html" .Date }} */ -}}
+{{- $mesos := slice "de gener" "de febrer" "de març" "d'abril" "de maig" "de juny" "de juliol" "d'agost" "de setembre" "d'octubre" "de novembre" "de desembre" -}}
+{{- .Day }} {{ index $mesos (sub (int .Month) 1) }}{{ if ne .Year now.Year }} de {{ .Year }}{{ end -}}

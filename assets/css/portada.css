@@ -1,0 +1,1386 @@
+/* =====================================================================
+   PORTADA · Només es carrega a la pàgina d'inici (partials/extend-head-uncached.html)
+   ---------------------------------------------------------------------
+   Totes les regles van dins de .cf-inici, i per això les classes no porten
+   el prefix cf-. Els colors, les fonts i les mides comunes són a custom.css.
+   ===================================================================== */
+body {
+  max-width: none;
+  padding-inline: 0 !important;
+}
+
+.cf-inici {
+  --tinta: #0f1836;
+  --text: #434b66;
+  --boira: #edf0f7;
+  --linia: rgba(15, 24, 54, 0.14);
+  --blau-2: #15224f;
+  --negre: #04060e;
+  --aire: clamp(88px, 10vw, 136px);
+  --corba: cubic-bezier(0.2, 0.7, 0.2, 1);
+  background: #fff;
+  color: var(--text);
+  font: 400 18px/1.6 var(--cf-lletra-text);
+}
+
+.cf-inici h1,
+.cf-inici h2,
+.cf-inici h3,
+.cf-inici p,
+.cf-inici figure,
+.cf-inici dl,
+.cf-inici dd,
+.cf-inici ul,
+.cf-inici ol {
+  margin: 0;
+  padding: 0;
+}
+
+.cf-inici ul,
+.cf-inici ol {
+  list-style: none;
+}
+
+.cf-inici p {
+  text-wrap: pretty;
+}
+
+.cf-inici img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.cf-inici a {
+  color: inherit;
+}
+
+.cf-inici :focus-visible {
+  outline: 2px solid var(--cf-or);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.cf-inici h1,
+.cf-inici h2,
+.cf-inici h3 {
+  font-family: var(--cf-lletra-titols);
+  color: var(--tinta);
+  text-wrap: balance;
+}
+
+.cf-inici h1 {
+  font-weight: 600;
+  font-size: clamp(46px, 7vw, 100px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  word-spacing: 0.08em;
+}
+
+.cf-inici h2 {
+  font-weight: 600;
+  font-size: clamp(34px, 4.2vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  word-spacing: 0.08em;
+}
+
+.cf-inici h3 {
+  font-weight: 600;
+  word-spacing: 0.05em;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.cf-inici h3 a {
+  text-decoration: none;
+}
+
+.cf-inici h3 a:hover,
+.cf-inici .llista a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--cf-or);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.cf-inici .ample {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: calc(var(--cf-contenidor) + 2 * var(--cf-marge));
+  margin-inline: auto;
+  padding-inline: var(--cf-marge);
+}
+
+.cf-inici section {
+  padding-block: var(--aire);
+}
+
+.cf-inici .boto {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.cf-inici .boto-or {
+  background: var(--cf-or);
+  color: var(--cf-blau-nit);
+}
+
+.cf-inici .boto-or:hover {
+  background: var(--cf-or-hover);
+}
+
+.cf-inici .boto-fosc {
+  background: var(--cf-blau-nit);
+  color: #fff;
+}
+
+.cf-inici .boto-fosc:hover {
+  background: var(--blau-2);
+}
+
+.cf-inici .boto-blanc {
+  background: #fff;
+  color: var(--cf-blau-nit);
+}
+
+.cf-inici .boto-blanc:hover {
+  background: #e3e8f4;
+}
+
+.cf-inici .boto-gran {
+  min-height: 56px;
+  padding: 0 28px;
+  font-size: 18px;
+  gap: 10px;
+}
+
+.cf-inici .boto-joc {
+  min-height: 72px;
+  padding: 0 36px;
+  font-size: 22px;
+}
+
+.cf-inici button.boto {
+  border: 0;
+  font-family: var(--cf-lletra-text);
+  cursor: pointer;
+}
+
+.cf-inici .accions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.cf-inici .enllac {
+  color: var(--tinta);
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-color: var(--cf-or);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.cf-inici .enllac:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Qui som (content/_index.md) */
+.cf-inici .qui-dins {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 56px 64px;
+  align-items: center;
+}
+
+.cf-inici .qui figure img {
+  width: 100%;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+
+.cf-inici .qui-text p {
+  margin: 20px 0 24px;
+}
+
+.cf-inici .fem {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.cf-inici .fem dt {
+  font: 600 22px/1.2 var(--cf-lletra-titols);
+  color: var(--tinta);
+  margin-bottom: 8px;
+}
+
+.cf-inici .fem dd {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Blog (shortcode ultims_blogs) */
+.cf-inici .blog {
+  background: var(--boira);
+}
+
+.cf-inici .titol {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.cf-inici .blog-dins {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 64px;
+}
+
+.cf-inici time {
+  display: block;
+  font-size: 15px;
+  color: #59617c;
+}
+
+.cf-inici .post-gran img {
+  width: 100%;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  margin-bottom: 20px;
+}
+
+.cf-inici .post-gran h3 {
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.12;
+  margin: 6px 0 12px;
+}
+
+.cf-inici .posts {
+  display: grid;
+  align-content: start;
+  gap: 32px;
+}
+
+.cf-inici .posts article {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.cf-inici .posts img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+
+.cf-inici .posts h3 {
+  margin-top: 4px;
+  font-size: 22px;
+}
+
+/* Paperillos (shortcode ultims_paperillos) */
+.cf-inici .paperillos {
+  background: var(--boira);
+}
+
+.cf-inici .paperillos-dins {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.cf-inici .pila {
+  position: relative;
+  aspect-ratio: 1/1.12;
+}
+
+.cf-inici .pila img {
+  position: absolute;
+  width: 62%;
+  box-shadow: 0 1px 2px rgba(11, 21, 56, 0.12), 0 14px 28px -16px rgba(11, 21, 56, 0.4);
+}
+
+.cf-inici .pila img:nth-child(1) {
+  right: 0;
+  top: 0;
+  transform: rotate(5deg);
+}
+
+.cf-inici .pila img:nth-child(2) {
+  left: 19%;
+  top: 6%;
+  transform: rotate(1deg);
+}
+
+.cf-inici .pila img:nth-child(3) {
+  left: 0;
+  top: 12%;
+  transform: rotate(-4deg);
+}
+
+.cf-inici .entrada {
+  margin: 16px 0 32px;
+}
+
+.cf-inici .llista {
+  margin-bottom: 32px;
+}
+
+.cf-inici .llista li {
+  padding: 20px 0;
+  border-top: 1px solid var(--linia);
+}
+
+.cf-inici .llista a {
+  display: block;
+  font: 600 24px/1.2 var(--cf-lletra-titols);
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.cf-inici .llista span {
+  font-size: 16px;
+}
+
+/* Agenda (shortcode agenda) */
+.cf-inici .agenda-dins {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 24px 56px;
+  align-items: center;
+}
+
+.cf-inici .agenda--plena {
+  grid-template-columns: 1fr auto;
+}
+
+.cf-inici .agenda--plena .cf-llista-events,
+.cf-inici .agenda--plena [data-properes-buit] {
+  grid-column: 1/-1;
+}
+
+.cf-inici .agenda p {
+  max-width: 32em;
+}
+
+.cf-inici .agenda p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cf-inici .icona {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  flex: none;
+}
+
+/* Presentació amb el carrusel de fotos (shortcode hero) */
+.cf-inici .portada {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0;
+  height: clamp(500px, calc(100svh - var(--cf-capcalera-h)), 780px);
+  background: var(--cf-blau-nit);
+  color: #fff;
+}
+
+.cf-inici .fotos {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.cf-inici .fotos img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% var(--y, 50%);
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1.2s ease, transform 8s ease-out;
+}
+
+.cf-inici .fotos img.activa {
+  opacity: 1;
+  transform: none;
+}
+
+.cf-inici .portada::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(11, 21, 56, 0.92) 0, rgba(11, 21, 56, 0.74) 36%, rgba(11, 21, 56, 0.14) 72%, rgba(11, 21, 56, 0) 100%), linear-gradient(0deg, rgba(11, 21, 56, 0.6) 0, rgba(11, 21, 56, 0) 30%);
+}
+
+.cf-inici .portada-dins {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-bottom: 64px;
+}
+
+.cf-inici .universitat {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--cf-or-hover);
+}
+
+.cf-inici .portada h1 {
+  color: #fff;
+  font-size: clamp(46px, 6.6vw, 96px);
+  margin-top: 12px;
+}
+
+.cf-inici .portada h1 span {
+  color: var(--cf-or-hover);
+}
+
+/* Lloc per a les fletxes, que van als costats */
+@media (min-width: 721px) {
+  .cf-inici .portada .ample {
+    padding-inline: max(var(--cf-marge), calc(68px - max(0px, (100vw - var(--cf-contenidor)) / 2 - var(--cf-marge))));
+  }
+}
+
+.cf-inici .portada-text {
+  max-width: 33em;
+  margin-top: 24px;
+  font-size: 19px;
+  color: #e9edf8;
+}
+
+.cf-inici .portada-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+}
+
+.cf-inici .barres {
+  display: flex;
+  margin-left: -3px;
+}
+
+.cf-inici .barres button {
+  width: 28px;
+  height: 28px;
+  padding: 13px 3px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.3) content-box;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.cf-inici .barres button:hover,
+.cf-inici .barres button[aria-current] {
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+.cf-inici .fletxa {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 112px;
+  margin-top: -56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  opacity: 0.4;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.cf-inici .fletxa:hover,
+.cf-inici .fletxa:focus-visible {
+  opacity: 1;
+}
+
+.cf-inici .fletxa .icona {
+  width: 44px;
+  height: 44px;
+}
+
+.cf-inici .anterior {
+  left: 10px;
+}
+
+.cf-inici .seguent {
+  right: 10px;
+}
+
+.cf-inici .una .fletxa,
+.cf-inici .una .barres {
+  display: none;
+}
+
+/* Planctometre (shortcode joc_destacat): conserva l'estil del joc */
+.cf-inici .joc {
+  background: var(--negre);
+  color: #b9bfd2;
+  --ivori: #f1ecdf;
+  --mono: "IBM Plex Mono",ui-monospace,monospace;
+}
+
+.cf-inici .joc h2 {
+  font: 800 clamp(72px,10vw,156px)/0.8 "Big Shoulders Display","Arial Narrow",sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  word-spacing: 0;
+  color: var(--ivori);
+}
+
+.cf-inici .joc p {
+  margin-bottom: 24px;
+}
+
+.cf-inici .joc canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cf-inici .baixada {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  height: clamp(640px, calc(100svh - var(--cf-capcalera-h)), 780px);
+}
+
+.cf-inici .baixada::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  --regle: calc(max(28px, (100% - var(--cf-contenidor)) / 2) + 130px);
+  background: linear-gradient(90deg, rgba(4, 6, 14, 0.97) 0, rgba(4, 6, 14, 0.94) 38%, rgba(4, 6, 14, 0) 53%), linear-gradient(270deg, rgba(4, 6, 14, 0.85) 0, rgba(4, 6, 14, 0.72) var(--regle), rgba(4, 6, 14, 0) calc(var(--regle) + 60px));
+}
+
+.cf-inici .baixada-dins {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 56px 48px;
+  pointer-events: none;
+}
+
+.cf-inici .baixada-dins a {
+  pointer-events: auto;
+}
+
+.cf-inici .baixada h2 {
+  font-size: clamp(64px, 7.4vw, 112px);
+}
+
+.cf-inici .baixada-dalt p {
+  max-width: 22em;
+  margin: 24px 0 28px;
+  color: #c9cedd;
+}
+
+.cf-inici .mida {
+  font: 800 clamp(64px,9vw,136px)/0.85 "Big Shoulders Display",sans-serif;
+  color: var(--cf-or);
+  margin: 0!important;
+  white-space: nowrap;
+}
+
+.cf-inici .frase {
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--ivori);
+  margin: 14px 0 0!important;
+  height: 2.8em;
+  max-width: 23em;
+}
+
+.cf-inici .pou {
+  position: absolute;
+  z-index: 2;
+  right: max(28px, calc((100% - var(--cf-contenidor)) / 2));
+  top: 56px;
+  bottom: 112px;
+  width: 12px;
+  background: repeating-linear-gradient(180deg, rgba(241, 236, 223, 0.45) 0 1px, transparent 1px calc(100%/61));
+  border-right: 1px solid rgba(241, 236, 223, 0.45);
+}
+
+.cf-inici .pou i {
+  position: absolute;
+  right: -6px;
+  top: calc(var(--p, 0)*100%);
+  width: 28px;
+  height: 4px;
+  margin-top: -2px;
+  background: var(--cf-or);
+}
+
+.cf-inici .pou button {
+  position: absolute;
+  right: 20px;
+  top: calc(var(--k) * 100%);
+  transform: translateY(-50%);
+  min-height: 28px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: #aab1c8;
+  font: 400 14px var(--mono);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.cf-inici .pou button:hover {
+  color: var(--ivori);
+}
+
+.cf-inici .pou button.ara {
+  color: var(--cf-or);
+}
+
+/* Projectes: la taula de la fira (shortcode taula_projectes). Mides en centèsimes de l'amplada (cqw) */
+.cf-inici .taula {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #b5372a;
+  color: #fff;
+}
+
+.cf-inici .taula::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(90% 80% at 28% 6%,rgba(255,214,170,0.2),rgba(255,214,170,0) 70%),linear-gradient(200deg,rgba(60,6,0,0) 45%,rgba(60,6,0,0.34)),url(/images/portada/tela.webp) 0 0/256px;
+}
+
+.cf-inici .taula h2,
+.cf-inici .taula .titol a {
+  color: #fff;
+}
+
+.cf-inici .taula .titol {
+  margin-bottom: 32px;
+}
+
+.cf-inici .taula-dins {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 100/61;
+  --X: 0;
+}
+
+.cf-inici .peca {
+  --X: var(--x);
+  --Y: var(--y);
+  --W: var(--w);
+  --R: var(--r);
+  position: absolute;
+  left: calc(var(--X)*1cqw);
+  top: calc(var(--Y)*1cqw);
+  width: calc(var(--W)*1cqw);
+  max-width: none;
+  margin: 0;
+  transform: translate(calc(var(--dx, 0)*1cqw), calc(var(--dy, 0)*1cqw)) rotate(calc((var(--R) + var(--dr, 0))*1deg)) scale(var(--s, 1));
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.cf-inici .peca.gran {
+  touch-action: auto;
+}
+
+.cf-inici .peca.vola {
+  transition: transform 0.6s var(--corba);
+}
+
+.cf-inici .fitxa.vola {
+  transition-duration: 0.19s;
+}
+
+.cf-inici .peca.agafada {
+  cursor: grabbing;
+  scale: 1.03;
+  z-index: 9;
+}
+
+.cf-inici button.peca {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+}
+
+.cf-inici .tauler {
+  border-radius: 4.4%;
+  box-shadow: 0 0.28cqw 0 #120a20, 0 0.6cqw 0.7cqw rgba(50, 4, 0, 0.45), 0 1.6cqw 2.6cqw rgba(50, 4, 0, 0.4);
+}
+
+.cf-inici .fitxa {
+  filter: drop-shadow(0 0.18cqw 0 #d9d0c4) drop-shadow(0 0.35cqw 0.35cqw rgba(30, 4, 10, 0.5));
+}
+
+.cf-inici .pila-cartes {
+  aspect-ratio: 696/990;
+  border-radius: calc(var(--W)*0.058cqw);
+  box-shadow: 0.08cqw 0.14cqw 0 #efe6ef, 0.12cqw 0.28cqw 0 #b9a5bd, 0.18cqw 0.42cqw 0 #efe6ef, 0.24cqw 0.56cqw 0 #b9a5bd, 0.3cqw 0.7cqw 0 #efe6ef, 0.4cqw 0.95cqw 0.5cqw rgba(50, 4, 0, 0.5), 0.6cqw 1.5cqw 1.6cqw rgba(50, 4, 0, 0.35);
+}
+
+.cf-inici .pila-cartes img {
+  width: 100%;
+  transition: translate 0.15s;
+}
+
+.cf-inici .pila-cartes:hover img {
+  translate: -0.15cqw -0.35cqw;
+}
+
+.cf-inici .carta {
+  aspect-ratio: 696/990;
+  perspective: 80cqw;
+}
+
+.cf-inici .cares {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.55s var(--corba);
+}
+
+.cf-inici .tapada .cares {
+  transform: rotateY(180deg);
+}
+
+.cf-inici .cares img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: calc(var(--W)*0.058cqw);
+  box-shadow: 0 0.1cqw 0.2cqw rgba(50, 4, 0, 0.4), 0 0.6cqw 1.1cqw rgba(50, 4, 0, 0.32);
+}
+
+.cf-inici .cares img+img {
+  transform: rotateY(180deg);
+}
+
+.cf-inici .dau {
+  aspect-ratio: 1;
+  perspective: 30cqw;
+  --h: calc(var(--W)*0.5cqw);
+}
+
+.cf-inici .dau::before {
+  content: "";
+  position: absolute;
+  inset: 14% -14% -22% 6%;
+  border-radius: 30%;
+  background: rgba(50, 4, 0, 0.5);
+  filter: blur(0.5cqw);
+}
+
+.cf-inici .cub {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.2, 0.6, 0.25, 1);
+}
+
+.cf-inici .cub i {
+  --p: radial-gradient(circle closest-side, #2a1450 86%, transparent);
+  position: absolute;
+  inset: 0;
+  border-radius: 17%;
+  background: #fffcf2 no-repeat;
+  background-size: 25% 25%;
+  box-shadow: inset 0 0 calc(var(--W)*0.12cqw) rgba(90, 50, 90, 0.3);
+}
+
+.cf-inici .f1 {
+  transform: translateZ(var(--h));
+}
+
+.cf-inici .f6 {
+  transform: rotateY(180deg) translateZ(var(--h));
+}
+
+.cf-inici .f2 {
+  transform: rotateY(90deg) translateZ(var(--h));
+}
+
+.cf-inici .f5 {
+  transform: rotateY(-90deg) translateZ(var(--h));
+}
+
+.cf-inici .f3 {
+  transform: rotateX(90deg) translateZ(var(--h));
+}
+
+.cf-inici .f4 {
+  transform: rotateX(-90deg) translateZ(var(--h));
+}
+
+.cf-inici .cub .f1 {
+  background-image: var(--p);
+  background-position: 50% 50%;
+}
+
+.cf-inici .cub .f2 {
+  background-image: var(--p), var(--p);
+  background-position: 16% 16%, 84% 84%;
+}
+
+.cf-inici .cub .f3 {
+  background-image: var(--p), var(--p), var(--p);
+  background-position: 16% 16%, 50% 50%, 84% 84%;
+}
+
+.cf-inici .cub .f4 {
+  background-image: var(--p), var(--p), var(--p), var(--p);
+  background-position: 16% 16%, 84% 16%, 16% 84%, 84% 84%;
+}
+
+.cf-inici .cub .f5 {
+  background-image: var(--p), var(--p), var(--p), var(--p), var(--p);
+  background-position: 16% 16%, 84% 16%, 50% 50%, 16% 84%, 84% 84%;
+}
+
+.cf-inici .cub .f6 {
+  background-image: var(--p), var(--p), var(--p), var(--p), var(--p), var(--p);
+  background-position: 16% 14%, 84% 14%, 16% 50%, 84% 50%, 16% 86%, 84% 86%;
+}
+
+.cf-inici .retol {
+  padding: 22px 28px 24px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #f1ede4 0, #fffdf8 14px);
+  color: #3f3a45;
+  box-shadow: 0 1px 1px rgba(50, 4, 0, 0.35), 0 8px 18px -4px rgba(50, 4, 0, 0.45);
+}
+
+.cf-inici .retol h3 {
+  font-size: clamp(24px, 2.3vw, 32px);
+  line-height: 1.1;
+}
+
+.cf-inici .retol p {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.cf-inici .retol .dada {
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.cf-inici .retol .enllac {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 16px;
+}
+
+.cf-inici .nota {
+  z-index: 2;
+  padding: 10px 14px 12px;
+  background: #ffe9a6;
+  color: #3b2a05;
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 500;
+  box-shadow: 0 1px 1px rgba(50, 4, 0, 0.3), 0 5px 10px -2px rgba(50, 4, 0, 0.4);
+}
+
+.cf-inici .espagueti {
+  height: max(3px, 0.32cqw);
+  border-radius: 9px;
+  background: linear-gradient(180deg, #ffeeb8, #dcb766);
+  box-shadow: 0 0.25cqw 0.3cqw rgba(50, 4, 0, 0.45);
+}
+
+.cf-inici .lorentz {
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.cf-inici .lorentz::before {
+  content: "";
+  position: absolute;
+  inset: 16% 14% 12.5%;
+  rotate: 45deg;
+  border-radius: 4%;
+  background: rgba(50, 4, 0, 0.6);
+  filter: blur(1cqw);
+}
+
+.cf-inici .lorentz img,
+.cf-inici .lorentz svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cf-inici .lorentz svg:focus-visible {
+  outline: 0;
+}
+
+.cf-inici .lorentz svg:focus-visible .agafa {
+  stroke: #fff;
+  stroke-width: 1.4;
+}
+
+.cf-inici .agafa {
+  fill: transparent;
+  pointer-events: all;
+}
+
+.cf-inici .estira {
+  pointer-events: all;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.cf-inici .estirant,
+.cf-inici .estirant .estira {
+  cursor: grabbing;
+}
+
+.cf-inici line.estira {
+  stroke: transparent;
+  stroke-width: 7;
+}
+
+.cf-inici .spaghetti {
+  stroke: #f7e2a4;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.cf-inici .ombres {
+  transform: translate(0.7px, 1.1px);
+}
+
+.cf-inici .ombra {
+  stroke: rgba(120, 62, 0, 0.5);
+  stroke-width: 1.6;
+}
+
+.cf-inici .endreca {
+  position: absolute;
+  right: var(--cf-marge);
+  bottom: -64px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 6px;
+  background: none;
+  color: #fff;
+  font: 600 16px var(--cf-lletra-text);
+  cursor: pointer;
+}
+
+.cf-inici .endreca:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.cf-inici .taula :focus-visible {
+  outline-color: #fff;
+}
+
+.cf-inici .lectura {
+  width: min(380px, 86vw);
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  overflow: visible;
+  text-align: center;
+  margin: auto;
+}
+
+.cf-inici .lectura::backdrop {
+  background: rgba(38, 6, 2, 0.72);
+}
+
+.cf-inici .carta-gran {
+  display: block;
+  width: min(100%, 52svh);
+  margin: 0 auto 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: rotate 0.5s var(--corba);
+}
+
+.cf-inici .carta-gran img {
+  width: 100%;
+  border-radius: 5.8%;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+}
+
+.cf-inici .lectura p {
+  margin-bottom: 16px;
+  font-size: 17px;
+}
+
+/* Vine d'oient (shortcode crida) */
+.cf-inici .crida {
+  position: relative;
+  padding: 0;
+}
+
+.cf-inici .crida-foto {
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% var(--y, 55%);
+}
+
+.cf-inici .crida-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cf-inici .crida h2 {
+  font-size: clamp(38px, 3.7vw, 56px);
+}
+
+.cf-inici .crida p {
+  margin-top: 18px;
+  font-size: 20px;
+  line-height: 1.5;
+  max-width: 24em;
+}
+
+.cf-inici .crida .boto {
+  justify-content: center;
+}
+
+.cf-inici .crida .accions {
+  align-items: stretch;
+  align-self: flex-start;
+}
+
+.cf-inici .crida .crida-foto {
+  height: clamp(600px, 50vw, 760px);
+}
+
+.cf-inici .crida .crida-text {
+  position: absolute;
+  left: max(var(--cf-marge), calc((100% - var(--cf-contenidor)) / 2));
+  bottom: 56px;
+  width: min(464px, 100% - 2*var(--cf-marge));
+  padding: 40px 40px 44px;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.cf-inici .crida .principal {
+  background: var(--cf-blau-nit);
+  color: #fff;
+}
+
+.cf-inici .crida .principal:hover {
+  background: var(--blau-2);
+}
+
+.cf-inici .crida .segon {
+  color: var(--cf-blau-nit);
+  box-shadow: inset 0 0 0 1px rgba(11, 21, 56, 0.45);
+}
+
+.cf-inici .crida .segon:hover {
+  box-shadow: inset 0 0 0 1px var(--cf-blau-nit);
+}
+
+@media (max-width: 1020px) {
+  .cf-inici .qui-dins,
+  .cf-inici .blog-dins,
+  .cf-inici .paperillos-dins,
+  .cf-inici .agenda-dins {
+    grid-template-columns: 1fr;
+  }
+
+  .cf-inici .fem {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cf-inici .pila {
+    max-width: 380px;
+    width: 100%;
+  }
+
+  .cf-inici .agenda-dins {
+    justify-items: start;
+  }
+
+  .cf-inici .portada::before {
+    background: linear-gradient(90deg, rgba(11, 21, 56, 0.9) 0, rgba(11, 21, 56, 0.78) 56%, rgba(11, 21, 56, 0.3) 100%);
+  }
+
+  .cf-inici .fletxa {
+    width: 44px;
+  }
+
+  .cf-inici .anterior {
+    left: 2px;
+  }
+
+  .cf-inici .seguent {
+    right: 2px;
+  }
+
+  .cf-inici .fletxa .icona {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cf-inici .baixada::before {
+    background: linear-gradient(90deg, rgba(4, 6, 14, 0.97) 0, rgba(4, 6, 14, 0.9) 36%, rgba(4, 6, 14, 0) 54%), linear-gradient(270deg, rgba(4, 6, 14, 0.85) 0, rgba(4, 6, 14, 0.72) var(--regle), rgba(4, 6, 14, 0) calc(var(--regle) + 60px));
+  }
+
+  .cf-inici .taula-dins {
+    aspect-ratio: auto;
+    height: calc((100vw - 2*var(--cf-marge))*0.61 + 120px);
+  }
+
+  .cf-inici .retol {
+    padding: 16px 20px 18px;
+  }
+
+  .cf-inici .retol p,
+  .cf-inici .retol .enllac {
+    font-size: 15px;
+  }
+
+  .cf-inici .nota {
+    padding: 7px 9px 8px;
+    font-size: 13px;
+  }
+
+  .cf-inici .crida {
+    padding-bottom: 64px;
+  }
+
+  .cf-inici .crida .crida-foto {
+    height: auto;
+    aspect-ratio: 16/9;
+  }
+
+  .cf-inici .crida .crida-text {
+    position: relative;
+    left: 0;
+    bottom: 0;
+    width: auto;
+    margin: -72px var(--cf-marge) 0;
+    padding: 36px;
+    transform: translateY(-1px);
+  }
+}
+
+@media (max-width: 720px) {
+  .cf-inici .portada {
+    height: clamp(600px, calc(100svh - var(--cf-capcalera-h)), 720px);
+  }
+
+  .cf-inici .fotos {
+    bottom: 56%;
+  }
+
+  .cf-inici .portada::before {
+    background: linear-gradient(0deg, var(--cf-blau-nit) 56%, rgba(11, 21, 56, 0.82) 66%, rgba(11, 21, 56, 0) 82%);
+  }
+
+  .cf-inici .portada-dins {
+    justify-content: flex-end;
+    padding-bottom: 72px;
+  }
+
+  .cf-inici .portada-text {
+    font-size: 17px;
+    line-height: 1.5;
+    margin-top: 16px;
+  }
+
+  .cf-inici .universitat {
+    font-size: 16px;
+  }
+
+  .cf-inici .portada .accions {
+    margin-top: 24px;
+  }
+
+  .cf-inici .portada .boto {
+    padding: 0 20px;
+    font-size: 17px;
+    flex: 1;
+    justify-content: center;
+    white-space: nowrap;
+  }
+
+  .cf-inici .fletxa {
+    top: 20%;
+    height: 88px;
+    margin-top: -44px;
+    opacity: 0.6;
+  }
+
+  .cf-inici .fem {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .cf-inici .posts article {
+    grid-template-columns: 112px 1fr;
+    gap: 16px;
+  }
+
+  .cf-inici .posts h3 {
+    font-size: 19px;
+  }
+
+  .cf-inici .baixada {
+    height: clamp(660px, calc(100svh - var(--cf-capcalera-h)), 760px);
+  }
+
+  .cf-inici .baixada-dins {
+    padding-block: 40px 32px;
+  }
+
+  .cf-inici .baixada h2 {
+    font-size: 16vw;
+  }
+
+  .cf-inici .baixada::before {
+    background: linear-gradient(180deg, rgba(4, 6, 14, 0.9) 0, rgba(4, 6, 14, 0.78) 38%, rgba(4, 6, 14, 0) 52%, rgba(4, 6, 14, 0) 72%, rgba(4, 6, 14, 0.8) 86%);
+  }
+
+  .cf-inici .baixada-dalt p {
+    margin: 16px 0 20px;
+  }
+
+  .cf-inici .boto-joc {
+    min-height: 64px;
+    padding: 0 28px;
+    font-size: 20px;
+  }
+
+  .cf-inici .pou {
+    top: 336px;
+    bottom: 64px;
+  }
+
+  .cf-inici .pou button {
+    display: none;
+  }
+
+  .cf-inici .mida {
+    font-size: 18vw;
+  }
+
+  .cf-inici .frase {
+    font-size: 17px;
+    padding-right: 32px;
+  }
+
+  .cf-inici .taula-dins {
+    height: auto;
+    aspect-ratio: 100/478;
+  }
+
+  .cf-inici .peca {
+    --X: var(--mx);
+    --Y: var(--my);
+    --W: var(--mw);
+    --R: var(--mr);
+  }
+
+  .cf-inici .nota {
+    font-size: 15px;
+    padding: 9px 12px 10px;
+  }
+
+  .cf-inici .retol p,
+  .cf-inici .retol .enllac {
+    font-size: 16px;
+  }
+
+  .cf-inici .cares img,
+  .cf-inici .pila-cartes {
+    box-shadow: 0 0.3cqw 0.6cqw rgba(50, 4, 0, 0.4), 0 2cqw 3cqw rgba(50, 4, 0, 0.32);
+  }
+
+  .cf-inici .dau::before {
+    filter: blur(1.2cqw);
+  }
+
+  .cf-inici .tauler {
+    box-shadow: 0 0.7cqw 0 #120a20, 0 2.4cqw 4cqw rgba(50, 4, 0, 0.45);
+  }
+
+  .cf-inici .endreca {
+    bottom: -60px;
+  }
+
+  .cf-inici .crida .accions {
+    flex-direction: column;
+    align-self: stretch;
+  }
+}
+
+@media (max-width: 350px) {
+  .cf-inici .retol {
+    padding: 14px 16px 16px;
+  }
+
+  .cf-inici .retol p,
+  .cf-inici .retol .enllac {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  .cf-inici .nota {
+    font-size: 13px;
+  }
+}

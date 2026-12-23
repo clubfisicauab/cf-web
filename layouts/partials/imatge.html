@@ -2,6 +2,7 @@
        Origen: "src" (ruta dins de static/ o assets/, o URL externa) o bé "recurs" (un recurs de Hugo, p. ex. una portada).
        Ús: {{ partial "imatge.html" (dict "src" "/images/gallery/post22.jpeg" "alt" "..." "amplades" (slice 480 960)
              "proporcio" "16:10" "mida" "(min-width: 1024px) 380px, 100vw" "classe" "..." "carrega" "lazy" "prioritat" "high") }}
+       "y" (de 0 a 100) diu quina alçada de la foto no s'ha de retallar, i "amagada" la deixa amb "hidden".
        Si la imatge no existeix no escriu res (així qui la crida pot mostrar un fons alternatiu). */ -}}
 {{- $src := .src -}}
 {{- $alt := .alt | default "" -}}
@@ -35,6 +36,6 @@
       {{- $srcset = $srcset | append (printf "%s %dw" $versio.RelPermalink $versio.Width) -}}
       {{- $gran = $versio -}}
     {{- end -}}
-<img src="{{ $gran.RelPermalink }}" srcset="{{ delimit ($srcset | uniq) ", " }}" sizes="{{ .mida | default "100vw" }}" width="{{ $gran.Width }}" height="{{ $gran.Height }}" alt="{{ $alt }}" class="{{ $classe }}" loading="{{ $carrega }}" decoding="async"{{ with $prioritat }} fetchpriority="{{ . }}"{{ end }}>
+<img src="{{ $gran.RelPermalink }}" srcset="{{ delimit ($srcset | uniq) ", " }}" sizes="{{ .mida | default "100vw" }}" width="{{ $gran.Width }}" height="{{ $gran.Height }}" alt="{{ $alt }}" class="{{ $classe }}" loading="{{ $carrega }}" decoding="async"{{ with $prioritat }} fetchpriority="{{ . }}"{{ end }}{{ if ne .y nil }} style="--y: {{ .y }}%"{{ end }}{{ if .amagada }} hidden{{ end }}>
   {{- end -}}
 {{- end -}}

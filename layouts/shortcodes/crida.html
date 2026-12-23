@@ -1,17 +1,18 @@
-{{- /* Crida final de la portada per unir-se al Club */ -}}
+{{- /* Portada: crida per venir d'oient a una reunió, amb una foto gran.
+       Paràmetres: foto, alt i y (de 0 a 100, l'alçada de la foto que no s'ha de retallar) */ -}}
 {{- $club := site.Params.club -}}
-<section class="cf-crida">
-  <div class="cf-crida-contingut">
-    <div>
-      <p class="cf-etiqueta">Uneix-te al Club</p>
-      <h2>Vols formar part del Club de Física?</h2>
-      <p>Vine d'oient a una reunió i mira com treballem. No cal saber molta física.</p>
-    </div>
-    <div class="cf-crida-accions">
+<section class="crida" aria-labelledby="titol-crida">
+  {{ partial "imatge.html" (dict "src" (.Get "foto") "alt" (.Get "alt") "y" (.Get "y") "amplades" (slice 800 1400 2000) "mida" "100vw" "classe" "nozoom crida-foto") }}
+  <div class="crida-text">
+    <h2 id="titol-crida">Vine d'oient a una reunió</h2>
+    <p>Mira com treballem i decideix si és per a tu. No cal saber molta física.</p>
+    <div class="accions">
       {{- with $club.email }}
-      <a class="cf-boto cf-boto--or" href="mailto:{{ . }}">{{ partial "icona.html" "mail" }} Escriu-nos</a>
+      <a class="boto boto-gran principal" href="mailto:{{ . }}">{{ partial "icona.html" "mail" }}Escriu-nos</a>
       {{- end }}
-      <a class="cf-boto cf-boto--fantasma" href="{{ "contacte/" | relURL }}">Contacte</a>
+      {{- with $club.instagram }}
+      <a class="boto boto-gran segon" href="https://www.instagram.com/{{ . }}/" target="_blank" rel="noopener noreferrer">{{ partial "icona.html" "instagram" }}Instagram</a>
+      {{- end }}
     </div>
   </div>
 </section>

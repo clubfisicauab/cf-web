@@ -7,7 +7,6 @@ tipus: ""                        # Quin tipus de projecte és: "Joc de taula", "
 estat: "En curs"                 # "En curs", "Prototip", "Acabat"...
 equip: ""                        # Qui hi ha treballat (si ho deixes buit, surt "Club de Física UAB")
 tags: []                         # Temes, com als paperillos: ["Relativitat", "Experiment"]
-destacat: false                  # true perquè surti a la portada de la web (si cap ho és, surt el més recent)
 
 # Xifres curtes que surten a la capçalera, p. ex.:
 #   - valor: "10"

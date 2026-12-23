@@ -1,0 +1,7 @@
+Fonts de la web, baixades de Google Fonts (subconjunt llatí). Totes tenen la SIL Open Font License 1.1:
+https://openfontlicense.org
+
+piazzolla-600.woff2              Piazzolla · Copyright 2018 The Piazzolla Project Authors (github.com/huertatipografica/piazzolla)
+schibsted-grotesk.woff2          Schibsted Grotesk · Copyright 2023 The Schibsted Grotesk Project Authors (github.com/schibsted/schibsted-grotesk)
+big-shoulders-display-800.woff2  Big Shoulders · Copyright 2019 The Big Shoulders Project Authors (github.com/xotypeco/big_shoulders)
+ibm-plex-mono-400.woff2          IBM Plex Mono · Copyright 2017 IBM Corp. (github.com/IBM/plex)

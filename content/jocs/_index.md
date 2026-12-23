@@ -12,5 +12,5 @@ jocs:
     autor: "David Galán"
     url: "/jocs/planctometre/"
     crida: "Juga la partida d'avui"   # text del botó de la franja de la portada
-    banner: "/jocs/planctometre/js/banner.js"   # la baixada que surt a la franja de la portada
+    dibuixos: "/jocs/planctometre/js/"   # carpeta amb escena.js i escala.js, per a la baixada que surt a la franja de la portada
 ---

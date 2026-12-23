@@ -1,26 +1,56 @@
 /* =====================================================================
    CLUB DE FÍSICA UAB · Estils propis per sobre del tema Blowfish
    ---------------------------------------------------------------------
-    0. Variables              8. Seccions de la portada
+    0. Variables i fonts      8. Seccions
     1. Base                   9. Targetes
     2. Capçalera fixa        10. Llistats i laterals
     3. Peu de pàgina         11. Posts
     4. Capçaleres de pàgina  12. Agenda
     5. Contingut (prose)     13. Paperillos
     6. Botons i enllaços     14. Contacte
-    7. Portada (hero)        15. Accessibilitat i moviment
+    7. Portada: portada.css  15. Accessibilitat i moviment
    ===================================================================== */
 
 /* ---------------------------------------------------------------------
    0. Variables
    --------------------------------------------------------------------- */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("/fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+/* Només hi ha un gruix: el navegador no n'ha de fer cap de més gruixut */
+@font-face {
+  font-family: "Piazzolla";
+  src: url("/fonts/piazzolla-600.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Les dues de la franja del Planctometre */
+@font-face {
+  font-family: "Big Shoulders Display";
+  src: url("/fonts/big-shoulders-display-800.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   --cf-blau-nit: #0b1538;
   --cf-blau-nit-2: #1a2a66;
   --cf-blau-peu: #070d24;
   --cf-blau: #1e3a8a;
-  --cf-or: #eab308;
-  --cf-or-hover: #facc15;
+  --cf-or: #d8aa3a;
+  --cf-or-hover: #e6bd55;
   --cf-or-fosc: #a16207;
   --cf-or-suau: #fef6d8;
   --cf-tinta: #111827;
@@ -28,6 +58,10 @@
   --cf-suau: #6b7280;
   --cf-linia: #e5e7eb;
   --cf-fons-suau: #f5f6fa;
+
+  /* Lletra del text i dels títols (els fitxers són a static/fonts/) */
+  --cf-lletra-text: "Schibsted Grotesk", system-ui, sans-serif;
+  --cf-lletra-titols: "Piazzolla", Georgia, serif;
 
   --cf-radi: 16px;
   --cf-ombra: 0 1px 2px rgba(11, 21, 56, 0.05), 0 12px 32px -20px rgba(11, 21, 56, 0.35);
@@ -40,7 +74,7 @@
   --cf-capcalera-h: calc(var(--cf-barra-h) + var(--cf-menu-h));
 
   /* Òrbites (inspirades en el logo) per als fons foscos */
-  --cf-orbites: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none' stroke='%23ffffff' stroke-opacity='0.13' stroke-width='1.5'%3E%3Cellipse cx='200' cy='200' rx='190' ry='72' transform='rotate(-30 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='72' transform='rotate(30 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='72' transform='rotate(90 200 200)'/%3E%3Ccircle cx='200' cy='200' r='10' fill='%23eab308' fill-opacity='0.85' stroke='none'/%3E%3C/svg%3E");
+  --cf-orbites: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' fill='none' stroke='%23ffffff' stroke-opacity='0.13' stroke-width='1.5'%3E%3Cellipse cx='200' cy='200' rx='190' ry='72' transform='rotate(-30 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='72' transform='rotate(30 200 200)'/%3E%3Cellipse cx='200' cy='200' rx='190' ry='72' transform='rotate(90 200 200)'/%3E%3Ccircle cx='200' cy='200' r='10' fill='%23d8aa3a' fill-opacity='0.85' stroke='none'/%3E%3C/svg%3E");
 }
 
 @media (max-width: 767px) {
@@ -66,6 +100,28 @@ body {
   padding-left: var(--cf-marge) !important;
   padding-right: var(--cf-marge) !important;
   overflow-x: clip;
+}
+
+body {
+  font-family: var(--cf-lletra-text);
+}
+
+h1,
+h2,
+h3,
+.cf-capcalera .main-menu > a.truncate,
+.cf-peu-nom {
+  font-family: var(--cf-lletra-titols);
+  word-spacing: 0.06em; /* els espais de la Piazzolla són estrets */
+}
+
+/* Els títols petits en majúscules van amb la lletra del text */
+.cf-peu-titol,
+.cf-caixa-titol,
+.cf-contacte-titol,
+.cf-resum-cientific h2 {
+  font-family: var(--cf-lletra-text);
+  word-spacing: normal;
 }
 
 /* Enllaç "Ves al contingut": invisible fins que s'hi arriba amb el teclat */
@@ -136,7 +192,7 @@ body {
 
 .barra-superior-contingut {
   height: 100%;
-  max-width: var(--cf-contenidor);
+  max-width: calc(var(--cf-contenidor) + 2 * var(--cf-marge));
   margin: 0 auto;
   padding: 0 var(--cf-marge);
   display: flex;
@@ -185,7 +241,7 @@ body {
 
 .cf-capcalera .main-menu {
   height: var(--cf-menu-h);
-  max-width: var(--cf-contenidor);
+  max-width: calc(var(--cf-contenidor) + 2 * var(--cf-marge));
   margin: 0 auto;
   padding: 0 var(--cf-marge) !important;
   gap: 0.9rem !important;
@@ -327,7 +383,7 @@ body {
 
 @media (min-width: 768px) {
   .cf-peu-contingut {
-    grid-template-columns: 1.6fr 1fr 1fr;
+    grid-template-columns: minmax(0, 1.6fr) 1fr minmax(14rem, 1fr);
   }
 }
 
@@ -449,7 +505,7 @@ body {
   padding: clamp(2.75rem, 7vw, 4.5rem) var(--cf-marge);
   background-color: var(--cf-blau-nit);
   background-image: var(--cf-orbites),
-    radial-gradient(circle at 85% 30%, rgba(234, 179, 8, 0.16), transparent 38%),
+    radial-gradient(circle at 85% 30%, rgba(216, 170, 58, 0.16), transparent 38%),
     linear-gradient(135deg, var(--cf-blau-nit) 0%, var(--cf-blau-nit-2) 100%);
   background-repeat: no-repeat;
   background-position: right max(-60px, calc(50% - 720px)) center, 0 0, 0 0;
@@ -647,7 +703,7 @@ body {
 .cf-boto--or {
   background: var(--cf-or);
   color: var(--cf-blau-nit) !important;
-  box-shadow: 0 10px 24px -12px rgba(234, 179, 8, 0.9);
+  box-shadow: 0 10px 24px -12px rgba(216, 170, 58, 0.9);
 }
 
 .cf-boto--or:hover {
@@ -720,187 +776,7 @@ body {
 }
 
 /* ---------------------------------------------------------------------
-   7. Portada: hero amb carrusel
-   --------------------------------------------------------------------- */
-.cf-hero {
-  position: relative;
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  height: clamp(460px, 80vh, 760px);
-  height: clamp(460px, calc(100svh - var(--cf-capcalera-h)), 760px);
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--cf-blau-nit);
-  color: #fff;
-}
-
-.cf-hero-diapositives {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-}
-
-.cf-hero-diapositiva {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100% !important;
-  margin: 0;
-  object-fit: cover;
-  opacity: 0;
-  transform: scale(1.05);
-  transition: opacity 1.2s ease, transform 8s ease-out;
-}
-
-.cf-hero-diapositiva.activa {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.cf-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(90deg, rgba(11, 21, 56, 0.92) 0%, rgba(11, 21, 56, 0.72) 38%, rgba(11, 21, 56, 0.18) 75%, rgba(11, 21, 56, 0.05) 100%),
-    linear-gradient(0deg, rgba(11, 21, 56, 0.7) 0%, rgba(11, 21, 56, 0) 35%);
-}
-
-.cf-hero-contingut {
-  height: 100%;
-  max-width: var(--cf-contenidor);
-  margin: 0 auto;
-  padding: 0 var(--cf-marge) 3rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.cf-hero .cf-etiqueta {
-  color: var(--cf-or);
-}
-
-.cf-hero-titol {
-  margin: 0;
-  font-size: clamp(2.7rem, 7vw, 5rem);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: #fff;
-}
-
-.cf-hero-titol span {
-  color: var(--cf-or);
-}
-
-.cf-hero-text {
-  max-width: 36rem;
-  margin: 1.25rem 0 0;
-  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.cf-hero-accions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 2rem;
-}
-
-.cf-hero-controls {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 1.5rem;
-  z-index: 3;
-  max-width: var(--cf-contenidor);
-  margin: 0 auto;
-  padding: 0 var(--cf-marge);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.cf-hero-punts {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.cf-hero-punt {
-  width: 28px;
-  height: 20px;
-  padding: 8px 0;
-  border: 0;
-  border-radius: 4px;
-  background-color: rgba(255, 255, 255, 0.45);
-  background-clip: content-box;
-  cursor: pointer;
-  transition: width 0.3s, background-color 0.3s;
-}
-
-.cf-hero-punt:hover {
-  background-color: rgba(255, 255, 255, 0.8);
-}
-
-.cf-hero-punt.actiu {
-  width: 44px;
-  background-color: var(--cf-or);
-}
-
-.cf-hero-fletxes {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.cf-hero-fletxa {
-  width: 46px;
-  height: 46px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1.5px solid rgba(255, 255, 255, 0.5);
-  border-radius: 50%;
-  background: rgba(11, 21, 56, 0.35);
-  color: #fff;
-  cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
-}
-
-.cf-hero-fletxa:hover {
-  background: var(--cf-or);
-  border-color: var(--cf-or);
-  color: var(--cf-blau-nit);
-}
-
-.cf-hero-fletxa .icona {
-  width: 22px;
-  height: 22px;
-}
-
-@media (max-width: 767px) {
-  .cf-hero {
-    height: clamp(520px, calc(100svh - var(--cf-capcalera-h)), 680px);
-  }
-
-  .cf-hero::before {
-    background: linear-gradient(0deg, rgba(11, 21, 56, 0.95) 0%, rgba(11, 21, 56, 0.78) 45%, rgba(11, 21, 56, 0.25) 100%);
-  }
-
-  .cf-hero-contingut {
-    justify-content: flex-end;
-    padding-bottom: 5rem;
-  }
-
-  .cf-hero-fletxes {
-    display: none;
-  }
-}
-
-/* ---------------------------------------------------------------------
-   8. Seccions de la portada
+   8. Seccions
    --------------------------------------------------------------------- */
 .cf-seccio {
   padding-block: clamp(3.5rem, 8vw, 6rem);
@@ -964,109 +840,6 @@ body {
   font-size: 1.1rem;
   line-height: 1.7;
   color: var(--cf-text);
-}
-
-.cf-que-fem {
-  display: grid;
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-@media (min-width: 560px) {
-  .cf-que-fem {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.cf-que-fem li {
-  padding: 1.4rem;
-  border: 1px solid var(--cf-linia);
-  border-radius: var(--cf-radi);
-  background: #fff;
-  box-shadow: var(--cf-ombra);
-}
-
-.cf-que-fem-icona {
-  width: 46px;
-  height: 46px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 0.9rem;
-  border-radius: 12px;
-  background: var(--cf-or-suau);
-  /* Hi va el número de l'apartat (01, 02…), no cap emoji */
-  font-size: 0.95rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: var(--cf-or-fosc);
-}
-
-.cf-que-fem h3 {
-  margin: 0 0 0.35rem;
-  font-size: 1.08rem;
-  font-weight: 800;
-  color: var(--cf-tinta);
-}
-
-.cf-que-fem p {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: var(--cf-suau);
-}
-
-.cf-crida {
-  max-width: var(--cf-contenidor);
-  margin: 0 auto clamp(3.5rem, 8vw, 5.5rem);
-  padding: clamp(2rem, 5vw, 3.5rem);
-  border-radius: 24px;
-  background-color: var(--cf-blau-nit);
-  background-image: var(--cf-orbites), linear-gradient(135deg, var(--cf-blau-nit) 0%, var(--cf-blau-nit-2) 100%);
-  background-repeat: no-repeat;
-  background-position: right -90px center, 0 0;
-  background-size: 340px 340px, auto;
-  color: #fff;
-}
-
-.cf-crida-contingut {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.75rem 3rem;
-}
-
-.cf-crida-contingut > div:first-child {
-  max-width: 40rem;
-}
-
-.cf-crida .cf-etiqueta {
-  color: var(--cf-or);
-}
-
-.cf-crida h2 {
-  margin: 0 0 0.6rem;
-  font-size: clamp(1.7rem, 3.5vw, 2.4rem);
-  font-weight: 900;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: #fff;
-}
-
-.cf-crida p:not(.cf-etiqueta) {
-  margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.cf-crida-accions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
 }
 
 /* ---------------------------------------------------------------------
@@ -3409,88 +3182,6 @@ a.cf-paginacio-fletxa:hover {
   }
 }
 
-/* Portada: projecte destacat */
-.cf-destacat {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  padding: clamp(3.5rem, 8vw, 5.5rem) var(--cf-marge);
-  background-color: var(--cf-blau-nit);
-  background-image: var(--cf-orbites),
-    radial-gradient(circle at 80% 20%, rgba(234, 179, 8, 0.14), transparent 40%),
-    linear-gradient(135deg, var(--cf-blau-nit) 0%, var(--cf-blau-nit-2) 100%);
-  background-repeat: no-repeat;
-  background-position: left -290px center, 0 0, 0 0;
-  background-size: 420px 420px, auto, auto;
-  color: #fff;
-}
-
-.cf-destacat-contingut {
-  max-width: var(--cf-contenidor);
-  margin: 0 auto;
-  display: grid;
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: center;
-}
-
-@media (min-width: 960px) {
-  .cf-destacat-contingut--imatge {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  }
-}
-
-.cf-destacat .cf-etiqueta {
-  color: var(--cf-or);
-}
-
-.cf-destacat-titol {
-  margin: 0;
-  font-size: clamp(2.2rem, 5vw, 3.4rem);
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  color: #fff;
-}
-
-.cf-destacat-desc {
-  max-width: 34rem;
-  margin: 1rem 0 0;
-  font-size: clamp(1.02rem, 1.5vw, 1.15rem);
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.cf-destacat-accions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 2rem;
-}
-
-.cf-destacat-imatge {
-  display: block;
-  overflow: hidden;
-  border-radius: 20px;
-  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.1);
-  transition: transform 0.3s ease;
-}
-
-.cf-destacat-imatge:hover {
-  transform: translateY(-4px);
-}
-
-.cf-destacat-imatge img {
-  width: 100%;
-  height: auto;
-  margin: 0;
-  display: block;
-}
-
-@media (max-width: 959px) {
-  .cf-destacat-imatge {
-    order: -1;
-  }
-}
-
 /* ---------------------------------------------------------------------
    28. Pàgina 404
    --------------------------------------------------------------------- */
@@ -3503,7 +3194,7 @@ a.cf-paginacio-fletxa:hover {
   background-color: var(--cf-blau-nit);
   /* Estrelles + resplendor daurada darrere l'àtom */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' fill='%23ffffff'%3E%3Ccircle cx='18' cy='30' r='1.2' fill-opacity='.7'/%3E%3Ccircle cx='92' cy='14' r='.8' fill-opacity='.5'/%3E%3Ccircle cx='160' cy='52' r='1.4' fill-opacity='.6'/%3E%3Ccircle cx='236' cy='22' r='.9' fill-opacity='.45'/%3E%3Ccircle cx='54' cy='104' r='.9' fill-opacity='.4'/%3E%3Ccircle cx='128' cy='122' r='1.1' fill-opacity='.55'/%3E%3Ccircle cx='210' cy='140' r='.8' fill-opacity='.5'/%3E%3Ccircle cx='30' cy='186' r='1.3' fill-opacity='.5'/%3E%3Ccircle cx='104' cy='214' r='.8' fill-opacity='.45'/%3E%3Ccircle cx='182' cy='236' r='1.2' fill-opacity='.65'/%3E%3Ccircle cx='246' cy='196' r='.9' fill-opacity='.4'/%3E%3C/svg%3E"),
-    radial-gradient(circle at 76% 50%, rgba(234, 179, 8, 0.2), transparent 42%),
+    radial-gradient(circle at 76% 50%, rgba(216, 170, 58, 0.2), transparent 42%),
     linear-gradient(135deg, var(--cf-blau-nit) 0%, var(--cf-blau-nit-2) 100%);
   background-size: 260px 260px, auto, auto;
   color: #fff;
@@ -3726,88 +3417,4 @@ a.cf-paginacio-fletxa:hover {
     animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-
-  .cf-hero-diapositiva {
-    transform: none !important;
-  }
-}
-
-/* ---------------------------------------------------------------------
-   Franja del joc a la portada (shortcode joc_destacat)
-   Com la del projecte destacat, però a la dreta hi ha la baixada del joc
-   (un canvas que dibuixa static/jocs/planctometre/js/banner.js) amb el regle.
-   --------------------------------------------------------------------- */
-.cf-joc-finestra {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  background: #0b1538;
-  color: #fff;
-  text-decoration: none !important;
-}
-
-.cf-joc-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.cf-joc-lectura {
-  position: absolute;
-  left: 1rem;
-  top: 0.85rem; /* a dalt: les etiquetes dels dibuixos mai no hi arriben */
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  padding: 0.3rem 0.7rem;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(6, 10, 26, 0.75);
-  font-family: ui-monospace, "IBM Plex Mono", monospace;
-  font-size: 0.85rem;
-}
-
-.cf-joc-lectura small {
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.cf-joc-lectura b {
-  color: var(--cf-or);
-  font-weight: 600;
-}
-
-/* El regle de la dreta: d'1 m (a dalt) a 10⁻³⁵ m (a baix), amb el marcador groc que baixa. */
-.cf-joc-regle {
-  position: absolute;
-  top: 0.85rem;
-  bottom: 0.85rem;
-  right: 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: space-between;
-  width: 3.4rem;
-  font-family: ui-monospace, "IBM Plex Mono", monospace;
-  font-size: 0.62rem;
-  color: rgba(255, 255, 255, 0.6);
-  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.35) 0 1px, transparent 1px 10px) right 0 top 1.1rem / 10px calc(100% - 2.2rem) no-repeat;
-}
-
-.cf-joc-regle i {
-  position: absolute;
-  right: -3px;
-  top: calc(1.1rem + var(--p, 0) * (100% - 2.2rem));
-  width: 16px;
-  height: 3px;
-  margin-top: -1px;
-  background: var(--cf-or);
-  box-shadow: 0 0 10px rgba(234, 179, 8, 0.8);
-}
-
-.cf-joc-extrem {
-  padding-right: 16px;
-  white-space: nowrap;
 }

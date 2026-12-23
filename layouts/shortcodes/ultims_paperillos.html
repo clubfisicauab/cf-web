@@ -1,20 +1,24 @@
-{{- /* Portada: els 3 últims paperillos */ -}}
-{{- $paperillos := (where site.RegularPages "Section" "paperillos").ByDate.Reverse -}}
+{{- /* Portada: els 3 últims paperillos, amb les portades apilades (la del més nou, a dalt de tot) */ -}}
+{{- $paperillos := first 3 (where site.RegularPages "Section" "paperillos").ByDate.Reverse -}}
 {{- with $paperillos }}
-<section class="cf-seccio">
-  <div class="cf-contenidor">
-    <div class="cf-seccio-cap cf-seccio-cap--fila">
-      <div>
-        <p class="cf-etiqueta">Paperillos</p>
-        <h2 class="cf-seccio-titol">Recerca feta pels membres</h2>
-        <p class="cf-seccio-subtitol">Articles, assajos i treballs de recerca escrits pels membres del Club.</p>
-      </div>
-      <a class="cf-boto cf-boto--contorn" href="{{ "paperillos/" | relURL }}">Veure tots els paperillos {{ partial "icona.html" "arrow-right" }}</a>
-    </div>
-    <div class="cf-graella-posts cf-graella-posts--3">
-      {{- range first 3 . }}
-      {{ partial "targeta-paperillo.html" . }}
+<section class="paperillos" aria-labelledby="titol-paperillos">
+  <div class="ample paperillos-dins">
+    <div class="pila" aria-hidden="true">
+      {{- range collections.Reverse . }}
+        {{- with .Resources.GetMatch "portada.*" }}
+      {{ partial "imatge.html" (dict "recurs" . "amplades" (slice 400 700) "mida" "(min-width: 1021px) 290px, 240px" "classe" "nozoom") }}
+        {{- end }}
       {{- end }}
+    </div>
+    <div>
+      <h2 id="titol-paperillos">Paperillos</h2>
+      <p class="entrada">Articles, assajos i treballs de recerca escrits pels membres del Club.</p>
+      <ul class="llista">
+        {{- range . }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><span>{{ .Params.author | default site.Title }}, {{ .Date.Year }}</span></li>
+        {{- end }}
+      </ul>
+      <a class="enllac" href="{{ "paperillos/" | relURL }}">Tots els paperillos</a>
     </div>
   </div>
 </section>
