@@ -7,7 +7,7 @@ image: "/images/gallery/post28-1.jpg"
 categories: ["Club de Física", "Nit de la Recerca", "Fira"]
 cursos: ["2026-27"]
 author: "David Galan"
-tags: ["clubdefisica", "nit-de-la-recerca", "muons", "muon-sidequest", "cambra-de-boira", "relativitat"]
+tags: ["clubdefisica", "nit-de-la-recerca", "muons", "muon-sidequest", "cambra-de-boira", "Relativitat"]
 draft: false
 ---
 

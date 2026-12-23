@@ -7,7 +7,7 @@ image: "/images/gallery/post16.jpeg"
 categories: ["Club de Física","Nit de la Recerca","Fira"]
 cursos: ["2025-26"]
 author: "David Galan"
-tags: ["clubdefisica","fira","taller"]
+tags: ["clubdefisica","Fira","taller"]
 draft: false
 ---
 
