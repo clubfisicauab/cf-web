@@ -12,8 +12,16 @@
   <div class="cf-projectes">
     {{- range . }}
     <article class="cf-projecte-targeta">
-      <div class="cf-projecte-targeta-imatge cf-targeta-imatge--buida">
+      {{- $imatge := "" }}
+      {{- with .imatge }}
+      {{- $imatge = partial "imatge.html" (dict "src" . "alt" "" "classe" "nozoom" "amplades" (slice 560 960) "proporcio" "16:10" "mida" "(min-width: 1024px) 560px, (min-width: 768px) 50vw, 100vw") }}
+      {{- end }}
+      <div class="cf-projecte-targeta-imatge{{ if not $imatge }} cf-targeta-imatge--buida{{ end }}">
+        {{- with $imatge }}
+        {{ . }}
+        {{- else }}
         {{ partial "icona.html" "atom" }}
+        {{- end }}
       </div>
       <div class="cf-projecte-targeta-cos">
         {{- with .tipus }}

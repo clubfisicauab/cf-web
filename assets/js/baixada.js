@@ -99,7 +99,9 @@ function mesura() {
 }
 
 function escriu(element, text) {
-  if (element.textContent !== text) element.textContent = text;
+  if (element.textContent === text) return false;
+  element.textContent = text;
+  return true;
 }
 
 function pinta(ara) {
@@ -125,7 +127,8 @@ function pinta(ara) {
   dibuixaEscena(ctx, w, h, punts, quiet ? 0 : ara / 1000, centre, limit, esquerra, baix);
   pou.style.setProperty("--p", (punts - DALT) / (BAIX - DALT));
   escriu(mida, potencia(Math.round(-punts / 20)));
-  escriu(frase, rellotge > SEGONS_BAIXANT + 0.6 ? "I cap amunt un altre cop." : textDe(punts));
+  const nova = escriu(frase, rellotge > SEGONS_BAIXANT + 0.6 ? "I cap amunt un altre cop." : textDe(punts));
+  if (nova && !quiet) frase.animate({ opacity: [0, 1] }, { duration: 400, easing: "ease-out" });
   for (const [p, b] of botons) b.classList.toggle("ara", Math.abs(p - punts) < 10);
 
   if (esVeu && (!quiet || salt)) demana(false);
@@ -142,7 +145,9 @@ new IntersectionObserver(([e]) => {
   esVeu = e.isIntersecting;
   if (esVeu) demana();
 }).observe(seccio);
+// En canviar la mida el llenç queda en blanc: es torna a dibuixar de seguida, perquè no faci pampallugues
 new ResizeObserver(() => {
   mesura();
-  demana();
+  cancelAnimationFrame(fotograma);
+  pinta(performance.now());
 }).observe(seccio);

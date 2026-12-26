@@ -49,10 +49,10 @@ document.addEventListener("DOMContentLoaded", function () {
   if (document.readyState === "complete") carrega(1);
   else window.addEventListener("load", () => carrega(1));
 
-  // No passa sola si la pestanya no es veu o si s'hi navega amb el teclat
+  // No passa sola si el carrusel o la pestanya no es veuen, o si s'hi navega amb el teclat
   if (!movimentReduit) {
     setInterval(() => {
-      if (document.hidden || carrusel.querySelector(":focus-visible")) return;
+      if (document.hidden || carrusel.getBoundingClientRect().bottom <= 0 || carrusel.querySelector(":focus-visible")) return;
       if (++compte >= SEGONS) mostra(demanada + 1);
     }, 1000);
   }

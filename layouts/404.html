@@ -26,16 +26,11 @@
     </div>
 
     <div class="cf-404-figura" aria-hidden="true">
-      <span class="cf-404-xifra">4</span>
+      <span>4</span>
       <svg class="cf-404-atom" viewBox="0 0 200 200" fill="none" focusable="false">
         <defs>
-          <radialGradient id="cf-404-brillantor">
-            <stop offset="0" stop-color="#d8aa3a" stop-opacity="0.55" />
-            <stop offset="1" stop-color="#d8aa3a" stop-opacity="0" />
-          </radialGradient>
           <path id="cf-404-orbita" d="M8 100a92 34 0 1 0 184 0a92 34 0 1 0-184 0" />
         </defs>
-        <circle cx="100" cy="100" r="48" fill="url(#cf-404-brillantor)" />
         <g class="cf-404-orbites">
           {{- range $i, $orbita := slice (dict "angle" -30 "durada" "3.4s") (dict "angle" 30 "durada" "4.2s") (dict "angle" 90 "durada" "3.8s") }}
           <g transform="rotate({{ $orbita.angle }} 100 100)">
@@ -48,7 +43,7 @@
         </g>
         <circle cx="100" cy="100" r="14" class="cf-404-nucli" />
       </svg>
-      <span class="cf-404-xifra">4</span>
+      <span>4</span>
     </div>
   </div>
 </section>

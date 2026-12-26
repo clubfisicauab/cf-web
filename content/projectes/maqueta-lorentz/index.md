@@ -75,7 +75,7 @@ Això és el que hi ha gravat a la base: un feix d'hipèrboles dins del con de l
 ## Què has d'imprimir
 
 {{< passos >}}
-1. **La base** (`base-lorentz.stl`): una sola peça de 112 × 112 × 9,4 mm al 100 %. Nosaltres la vam imprimir al **134 %** —uns 15 cm de costat— perquè fos més fàcil de manipular i els forats no quedessin massa justos.
+1. **La base** (`base-lorentz.stl`): una sola peça de 112 × 112 × 9,4 mm al 100 %. Nosaltres la vam imprimir al **134 %** (uns 15 cm de costat) perquè fos més fàcil de manipular i els forats no quedessin massa justos.
 2. **19 juntes amb pin** (`junta-amb-pin.stl`) i **2 juntes sense pin** (`junta-sense-pin.stl`): peces de 10 × 10 mm que s'enfilen a les guies.
 3. **Les guies**: spaghetti cru, sí, literalment. Aguanta molta tensió i es doblega sense trencar-se, que és justament el que necessitem. Els forats es tapen amb silicona calenta.
 {{< /passos >}}

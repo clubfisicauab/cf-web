@@ -52,20 +52,22 @@
   --cf-or: #d8aa3a;
   --cf-or-hover: #e6bd55;
   --cf-or-fosc: #a16207;
-  --cf-or-suau: #fef6d8;
-  --cf-tinta: #111827;
-  --cf-text: #374151;
-  --cf-suau: #6b7280;
-  --cf-linia: #e5e7eb;
-  --cf-fons-suau: #f5f6fa;
+  --cf-tinta: #0f1836;
+  --cf-text: #434b66;
+  --cf-suau: #5c6480;
+  --cf-linia: #dde1ea;
+  --cf-fons-suau: #f3f5fa;
 
   /* Lletra del text i dels títols (els fitxers són a static/fonts/) */
   --cf-lletra-text: "Schibsted Grotesk", system-ui, sans-serif;
   --cf-lletra-titols: "Piazzolla", Georgia, serif;
 
-  --cf-radi: 16px;
-  --cf-ombra: 0 1px 2px rgba(11, 21, 56, 0.05), 0 12px 32px -20px rgba(11, 21, 56, 0.35);
-  --cf-ombra-hover: 0 2px 6px rgba(11, 21, 56, 0.08), 0 28px 50px -24px rgba(11, 21, 56, 0.5);
+  --cf-radi: 8px;
+  --cf-radi-petit: 6px; /* botons, etiquetes i tot el que va dins d'una targeta */
+  --cf-ombra: 0 12px 32px -12px rgba(11, 21, 56, 0.35); /* només per al que flota: menús, cercador, avisos */
+
+  --cf-temps: 0.15s;
+  --cf-corba: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   --cf-contenidor: 1200px;
   --cf-marge: clamp(1.25rem, 4vw, 2rem);
@@ -163,11 +165,9 @@ h3,
 .cf-etiqueta {
   display: inline-block;
   margin: 0 0 0.65rem;
-  font-size: 0.78rem;
-  font-weight: 800;
+  font-size: 0.95rem;
+  font-weight: 600;
   line-height: 1.3;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--cf-or-fosc);
 }
 
@@ -181,7 +181,7 @@ h3,
   right: 0;
   z-index: 60;
   background: #fff;
-  box-shadow: 0 1px 0 var(--cf-linia), 0 10px 24px -20px rgba(11, 21, 56, 0.45);
+  box-shadow: 0 1px 0 var(--cf-linia);
 }
 
 #barra-superior {
@@ -215,7 +215,7 @@ h3,
   color: rgba(255, 255, 255, 0.82);
   font-size: 0.85rem;
   text-decoration: none;
-  transition: color 0.2s;
+  transition: color var(--cf-temps);
 }
 
 .xarxes-esquerra .icona {
@@ -256,7 +256,7 @@ h3,
 
 .cf-capcalera .main-menu > a.truncate {
   font-size: 1.3rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--cf-blau-nit);
 }
@@ -274,7 +274,7 @@ h3,
 .cf-capcalera .main-menu nav.flex > a span {
   font-size: 1rem;
   font-weight: 600;
-  transition: color 0.2s;
+  transition: color var(--cf-temps);
 }
 
 /* Cap apartat del menú en dues línies */
@@ -293,7 +293,7 @@ h3,
   background: var(--cf-or);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.2s ease;
+  transition: transform var(--cf-temps) var(--cf-corba);
 }
 
 .cf-capcalera .main-menu nav.flex > a:hover span,
@@ -404,7 +404,7 @@ h3,
 .cf-peu-nom {
   display: block;
   font-size: 1.2rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
   color: #fff;
 }
@@ -425,10 +425,8 @@ h3,
 
 .cf-peu-titol {
   margin: 0 0 1rem;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--cf-or);
 }
 
@@ -445,7 +443,7 @@ h3,
 .cf-peu a {
   color: rgba(255, 255, 255, 0.8);
   text-decoration: none;
-  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+  transition: color var(--cf-temps), background-color var(--cf-temps), border-color var(--cf-temps);
 }
 
 .cf-peu a:hover {
@@ -504,19 +502,17 @@ h3,
   margin-bottom: clamp(2.5rem, 6vw, 4rem);
   padding: clamp(2.75rem, 7vw, 4.5rem) var(--cf-marge);
   background-color: var(--cf-blau-nit);
-  background-image: var(--cf-orbites),
-    radial-gradient(circle at 85% 30%, rgba(216, 170, 58, 0.16), transparent 38%),
-    linear-gradient(135deg, var(--cf-blau-nit) 0%, var(--cf-blau-nit-2) 100%);
+  background-image: var(--cf-orbites);
   background-repeat: no-repeat;
-  background-position: right max(-60px, calc(50% - 720px)) center, 0 0, 0 0;
-  background-size: 380px 380px, auto, auto;
+  background-position: right max(-60px, calc(50% - 720px)) center;
+  background-size: 380px 380px;
   color: #fff;
 }
 
 @media (max-width: 767px) {
   .cf-capcalera-pagina {
-    background-position: right -110px top -70px, 0 0, 0 0;
-    background-size: 280px 280px, auto, auto;
+    background-position: right -110px top -70px;
+    background-size: 280px 280px;
   }
 }
 
@@ -537,7 +533,7 @@ h3,
   max-width: 24ch;
   margin: 0;
   font-size: clamp(2rem, 5vw, 3.3rem);
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: #fff;
@@ -582,7 +578,7 @@ h3,
   font-weight: 600;
   color: rgba(255, 255, 255, 0.75);
   text-decoration: none;
-  transition: color 0.2s;
+  transition: color var(--cf-temps);
 }
 
 .cf-tornar:hover {
@@ -604,7 +600,7 @@ h3,
 .cf-prose h2,
 .cf-prose h3,
 .cf-prose h4 {
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--cf-tinta);
 }
@@ -620,7 +616,7 @@ h3,
   text-decoration-color: var(--cf-or);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
-  transition: color 0.2s;
+  transition: color var(--cf-temps);
 }
 
 .cf-prose a:not(:where(.not-prose a)):hover {
@@ -637,10 +633,8 @@ h3,
 }
 
 .cf-prose blockquote {
-  padding: 1rem 1.25rem;
-  border-left: 4px solid var(--cf-or);
-  border-radius: 0 12px 12px 0;
-  background: var(--cf-or-suau);
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 2px solid var(--cf-or);
   font-style: normal;
   font-weight: 400;
   color: var(--cf-text);
@@ -657,7 +651,7 @@ h3,
 }
 
 .cf-prose img {
-  border-radius: 14px;
+  border-radius: var(--cf-radi);
 }
 
 .cf-prose figcaption {
@@ -678,17 +672,18 @@ h3,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  padding: 0.8rem 1.4rem;
-  border: 2px solid transparent;
-  border-radius: 999px;
-  font-size: 0.98rem;
-  font-weight: 700;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--cf-radi-petit);
+  font-size: 1rem;
+  font-weight: 600;
   line-height: 1.2;
   text-decoration: none !important;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  transition: background-color var(--cf-temps), color var(--cf-temps), border-color var(--cf-temps);
 }
 
 .cf-boto .icona {
@@ -696,14 +691,9 @@ h3,
   height: 1.1em;
 }
 
-.cf-boto:hover {
-  transform: translateY(-2px);
-}
-
 .cf-boto--or {
   background: var(--cf-or);
   color: var(--cf-blau-nit) !important;
-  box-shadow: 0 10px 24px -12px rgba(216, 170, 58, 0.9);
 }
 
 .cf-boto--or:hover {
@@ -728,7 +718,6 @@ h3,
 
 .cf-boto--fosc:hover {
   background: var(--cf-blau-nit-2);
-  box-shadow: var(--cf-ombra-hover);
 }
 
 .cf-boto--contorn {
@@ -746,21 +735,21 @@ h3,
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--cf-blau-nit);
   text-decoration: none;
 }
 
 .cf-enllac-fletxa .icona,
 .cf-enllac-fletxa span {
-  transition: transform 0.2s;
+  transition: transform var(--cf-temps) var(--cf-corba);
 }
 
 .cf-enllac-fletxa:hover .icona,
 .cf-enllac-fletxa:hover span,
 .cf-targeta:hover .cf-enllac-fletxa .icona,
 .cf-paperillo:hover .cf-enllac-fletxa .icona {
-  transform: translateX(4px);
+  transform: translateX(3px);
 }
 
 .cf-boto-text {
@@ -768,7 +757,7 @@ h3,
   border: 0;
   background: none;
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--cf-blau);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -794,52 +783,13 @@ h3,
   margin: 0 0 clamp(2rem, 4vw, 3rem);
 }
 
-.cf-seccio-cap--fila {
-  max-width: none;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.25rem 2rem;
-}
-
-.cf-seccio-cap--fila > div {
-  max-width: 44rem;
-}
-
 .cf-seccio-titol {
   margin: 0;
   font-size: clamp(1.8rem, 3.6vw, 2.6rem);
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.02em;
   color: var(--cf-tinta);
-}
-
-.cf-seccio-subtitol {
-  margin: 0.75rem 0 0;
-  font-size: 1.08rem;
-  line-height: 1.6;
-  color: var(--cf-suau);
-}
-
-.cf-intro {
-  display: grid;
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: center;
-}
-
-@media (min-width: 960px) {
-  .cf-intro {
-    grid-template-columns: 1fr 1.15fr;
-  }
-}
-
-.cf-intro-text > p:not(.cf-etiqueta) {
-  margin: 1.1rem 0 1.5rem;
-  font-size: 1.1rem;
-  line-height: 1.7;
-  color: var(--cf-text);
 }
 
 /* ---------------------------------------------------------------------
@@ -865,14 +815,11 @@ h3,
   border: 1px solid var(--cf-linia);
   border-radius: var(--cf-radi);
   background: #fff;
-  box-shadow: var(--cf-ombra);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s;
+  transition: border-color var(--cf-temps);
 }
 
 .cf-targeta:hover {
-  transform: translateY(-4px);
-  border-color: #d1d5db;
-  box-shadow: var(--cf-ombra-hover);
+  border-color: var(--cf-blau-nit);
 }
 
 .cf-targeta:has(a:focus-visible) {
@@ -891,18 +838,13 @@ h3,
   height: 100%;
   margin: 0;
   object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.cf-targeta:hover .cf-targeta-imatge img {
-  transform: scale(1.04);
 }
 
 .cf-targeta-imatge--buida {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--cf-blau-nit), var(--cf-blau-nit-2));
+  background: var(--cf-blau-nit);
   color: rgba(255, 255, 255, 0.45);
 }
 
@@ -922,17 +864,15 @@ h3,
 .cf-calendari-categoria,
 .cf-event-categoria {
   margin: 0 0 0.45rem;
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 500;
   color: var(--cf-or-fosc);
 }
 
 .cf-targeta-titol {
   margin: 0 0 0.6rem;
   font-size: 1.22rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.01em;
   color: var(--cf-tinta);
@@ -945,6 +885,14 @@ h3,
 
 .cf-targeta-titol a:focus-visible {
   outline: none;
+}
+
+/* El mateix subratllat que els títols de la portada */
+:is(.cf-targeta:hover .cf-targeta-titol a, .cf-projecte-targeta:hover .cf-projecte-targeta-titol a, .cf-event:hover .cf-event-titol, .cf-paperillo:hover .cf-paperillo-titol, .cf-recurs:hover .cf-recurs-titol, .cf-post-nav a:hover .cf-post-nav-titol, .cf-calendari-info a:hover) {
+  text-decoration: underline;
+  text-decoration-color: var(--cf-or);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 /* Tota la targeta és clicable */
@@ -999,16 +947,15 @@ h3,
   left: 1rem;
   z-index: 2;
   padding: 0.35rem 0.7rem;
-  border-radius: 8px;
+  border-radius: var(--cf-radi-petit);
   background: var(--cf-or);
-  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.45);
   font-size: 0.82rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--cf-blau-nit);
 }
 
 .cf-targeta-data--passat {
-  background: #e5e7eb;
+  background: var(--cf-fons-suau);
   color: var(--cf-text);
 }
 
@@ -1048,10 +995,8 @@ h3,
 
 .cf-caixa-titol {
   margin: 0 0 1rem;
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 600;
   color: var(--cf-tinta);
 }
 
@@ -1070,11 +1015,11 @@ h3,
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.5rem 0.65rem;
-  border-radius: 8px;
+  border-radius: var(--cf-radi-petit);
   font-size: 0.95rem;
   color: var(--cf-text);
   text-decoration: none;
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color var(--cf-temps), color var(--cf-temps);
 }
 
 .cf-llista-categories a:hover,
@@ -1084,14 +1029,11 @@ h3,
 }
 
 .cf-comptador {
-  min-width: 1.9rem;
-  padding: 0.1rem 0.45rem;
-  border: 1px solid var(--cf-linia);
-  border-radius: 999px;
-  background: #fff;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-align: center;
+  min-width: 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
   color: var(--cf-suau);
 }
 
@@ -1109,7 +1051,7 @@ h3,
   align-items: center;
   padding: 0.3rem 0.75rem;
   border: 1px solid var(--cf-linia);
-  border-radius: 999px;
+  border-radius: var(--cf-radi-petit);
   background: #fff;
   font-family: inherit;
   font-size: 0.82rem;
@@ -1117,7 +1059,7 @@ h3,
   line-height: 1.3;
   color: var(--cf-text);
   text-decoration: none;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: background-color var(--cf-temps), border-color var(--cf-temps), color var(--cf-temps);
 }
 
 a.cf-xip:hover,
@@ -1164,20 +1106,22 @@ button.cf-xip[aria-pressed="true"] {
   color: var(--cf-text);
 }
 
-.cf-bloc + .cf-bloc {
+.cf-bloc + .cf-bloc,
+.cf-buit + .cf-bloc,
+[data-properes-buit] + .cf-bloc {
   margin-top: clamp(3rem, 6vw, 4.5rem);
 }
 
 .cf-bloc-titol {
   margin: 0 0 1.5rem;
   font-size: 1.5rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--cf-tinta);
 }
 
 .cf-buit {
   padding: clamp(2rem, 5vw, 3rem) 1.5rem;
-  border: 1.5px dashed #d1d5db;
+  border: 1px solid var(--cf-linia);
   border-radius: var(--cf-radi);
   background: #fff;
   text-align: center;
@@ -1185,15 +1129,11 @@ button.cf-xip[aria-pressed="true"] {
 }
 
 .cf-buit-icona {
-  width: 60px;
-  height: 60px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 1rem;
-  border-radius: 50%;
-  background: var(--cf-or-suau);
-  color: var(--cf-or-fosc);
+  color: var(--cf-blau-nit);
 }
 
 .cf-buit-icona .icona {
@@ -1210,7 +1150,7 @@ button.cf-xip[aria-pressed="true"] {
 .cf-buit .cf-buit-titol {
   margin-bottom: 0.5rem;
   font-size: 1.25rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--cf-tinta);
 }
 
@@ -1258,25 +1198,21 @@ button.cf-xip[aria-pressed="true"] {
   border-radius: var(--cf-radi);
   background: #fff;
   text-decoration: none;
-  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  transition: border-color var(--cf-temps);
 }
 
 .cf-post-nav a:hover {
-  transform: translateY(-2px);
-  border-color: var(--cf-or);
-  box-shadow: var(--cf-ombra);
+  border-color: var(--cf-blau-nit);
 }
 
 .cf-post-nav-etiqueta {
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.88rem;
+  font-weight: 500;
   color: var(--cf-suau);
 }
 
 .cf-post-nav-titol {
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.35;
   color: var(--cf-tinta);
 }
@@ -1301,16 +1237,13 @@ button.cf-xip[aria-pressed="true"] {
   border: 1px solid var(--cf-linia);
   border-radius: var(--cf-radi);
   background: #fff;
-  box-shadow: var(--cf-ombra);
   color: inherit;
   text-decoration: none;
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  transition: border-color var(--cf-temps);
 }
 
 .cf-event:hover {
-  transform: translateY(-3px);
-  border-color: var(--cf-or);
-  box-shadow: var(--cf-ombra-hover);
+  border-color: var(--cf-blau-nit);
 }
 
 .cf-event-data {
@@ -1321,24 +1254,22 @@ button.cf-xip[aria-pressed="true"] {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
+  border-radius: var(--cf-radi);
   background: var(--cf-blau-nit);
   line-height: 1;
   color: #fff;
 }
 
 .cf-event-mes {
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 600;
   color: var(--cf-or);
 }
 
 .cf-event-dia {
   margin-top: 0.3rem;
   font-size: 1.75rem;
-  font-weight: 900;
+  font-weight: 600;
 }
 
 .cf-event-info {
@@ -1351,7 +1282,7 @@ button.cf-xip[aria-pressed="true"] {
 
 .cf-event-titol {
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--cf-tinta);
 }
 
@@ -1419,16 +1350,13 @@ button.cf-xip[aria-pressed="true"] {
   border-left: 4px solid var(--cf-blau-nit);
   border-radius: var(--cf-radi);
   background: #fff;
-  box-shadow: var(--cf-ombra);
   color: inherit;
   text-decoration: none;
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  transition: border-color var(--cf-temps);
 }
 
 .cf-paperillo:hover {
-  transform: translateY(-3px);
   border-left-color: var(--cf-or);
-  box-shadow: var(--cf-ombra-hover);
 }
 
 .cf-paperillo-cap {
@@ -1443,10 +1371,10 @@ button.cf-xip[aria-pressed="true"] {
   display: inline-flex;
   align-items: center;
   padding: 0.25rem 0.6rem;
-  border-radius: 6px;
-  background: #e5e7eb;
+  border-radius: var(--cf-radi-petit);
+  background: var(--cf-fons-suau);
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--cf-tinta);
 }
 
@@ -1458,7 +1386,7 @@ button.cf-xip[aria-pressed="true"] {
 .cf-paperillo-titol {
   margin: 0 0 0.5rem;
   font-size: clamp(1.3rem, 2.4vw, 1.6rem);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.01em;
   color: var(--cf-tinta);
@@ -1477,7 +1405,7 @@ button.cf-xip[aria-pressed="true"] {
   gap: 0.4rem;
   margin: 0 0 1.1rem;
   font-size: 0.92rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--cf-blau-nit);
 }
 
@@ -1498,10 +1426,10 @@ button.cf-xip[aria-pressed="true"] {
 .cf-etiqueta-petita {
   padding: 0.15rem 0.6rem;
   border: 1px solid var(--cf-linia);
-  border-radius: 999px;
+  border-radius: var(--cf-radi-petit);
   background: var(--cf-fons-suau);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--cf-suau);
 }
 
@@ -1529,11 +1457,9 @@ button.cf-xip[aria-pressed="true"] {
 
 .cf-resum-cientific h2 {
   margin: 0 0 0.75rem;
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--cf-or-fosc);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cf-tinta);
 }
 
 .cf-resum-cientific .cf-prose {
@@ -1599,7 +1525,7 @@ button.cf-xip[aria-pressed="true"] {
   gap: 0.6rem;
   margin: 0 0 0.5rem;
   font-size: 1.6rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--cf-tinta);
 }
 
@@ -1617,7 +1543,6 @@ button.cf-xip[aria-pressed="true"] {
   border: 1px solid var(--cf-linia);
   border-radius: var(--cf-radi);
   background: #fff;
-  box-shadow: var(--cf-ombra);
 }
 
 /* ---------------------------------------------------------------------
@@ -1625,7 +1550,7 @@ button.cf-xip[aria-pressed="true"] {
    --------------------------------------------------------------------- */
 .cf-contacte {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1rem;
   margin: 2rem 0 2.5rem;
 }
@@ -1638,27 +1563,20 @@ button.cf-xip[aria-pressed="true"] {
   border: 1px solid var(--cf-linia);
   border-radius: var(--cf-radi);
   background: #fff;
-  box-shadow: var(--cf-ombra);
   text-decoration: none;
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  transition: border-color var(--cf-temps);
 }
 
 .cf-contacte a:hover {
-  transform: translateY(-3px);
-  border-color: var(--cf-or);
-  box-shadow: var(--cf-ombra-hover);
+  border-color: var(--cf-blau-nit);
 }
 
 .cf-contacte-icona {
-  width: 44px;
-  height: 44px;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  margin-bottom: 0.6rem;
-  border-radius: 12px;
-  background: var(--cf-blau-nit);
-  color: #fff;
+  justify-content: flex-start;
+  margin-bottom: 0.4rem;
+  color: var(--cf-blau-nit);
 }
 
 .cf-contacte-icona .icona {
@@ -1667,16 +1585,14 @@ button.cf-xip[aria-pressed="true"] {
 }
 
 .cf-contacte-titol {
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.88rem;
+  font-weight: 500;
   color: var(--cf-suau);
 }
 
 .cf-contacte-valor {
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--cf-tinta);
   overflow-wrap: anywhere;
 }
@@ -1713,7 +1629,7 @@ button.cf-xip[aria-pressed="true"] {
   background: var(--cf-or);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.2s ease;
+  transition: transform var(--cf-temps) var(--cf-corba);
 }
 
 .cf-capcalera .main-menu nav.flex > .nested-menu:hover > div > a::after,
@@ -1725,24 +1641,32 @@ button.cf-xip[aria-pressed="true"] {
   left: -0.9rem;
   min-width: 240px;
   padding-top: 0.6rem;
+  transition: visibility var(--cf-temps), opacity var(--cf-temps);
 }
 
 .cf-capcalera .menuhide > div {
   margin-top: 0 !important;
   padding: 0.45rem !important;
   border: 1px solid var(--cf-linia);
-  border-radius: 14px !important;
+  border-radius: var(--cf-radi) !important;
   background: #fff !important;
-  box-shadow: var(--cf-ombra-hover) !important;
+  box-shadow: var(--cf-ombra) !important;
   backdrop-filter: none !important;
+  transform: translateY(-6px);
+  transition: transform var(--cf-temps) var(--cf-corba);
+}
+
+.cf-capcalera .nested-menu:hover .menuhide > div,
+.cf-capcalera .nested-menu:focus-within .menuhide > div {
+  transform: none;
 }
 
 .cf-capcalera .menuhide a {
   margin: 0 !important;
   padding: 0.55rem 0.75rem;
-  border-radius: 8px;
+  border-radius: var(--cf-radi-petit);
   color: var(--cf-tinta);
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color var(--cf-temps), color var(--cf-temps);
 }
 
 .cf-capcalera .menuhide a span {
@@ -1766,13 +1690,12 @@ button.cf-xip[aria-pressed="true"] {
   border: 1px solid var(--cf-linia);
   border-radius: 50%;
   color: var(--cf-blau-nit);
-  transition: border-color 0.2s, background-color 0.2s;
+  transition: border-color var(--cf-temps), background-color var(--cf-temps);
 }
 
 .cf-capcalera #search-button:hover,
 .cf-capcalera #search-button-mobile:hover {
-  border-color: var(--cf-or);
-  background: var(--cf-or-suau);
+  border-color: var(--cf-blau-nit);
 }
 
 #search-wrapper {
@@ -1782,7 +1705,7 @@ button.cf-xip[aria-pressed="true"] {
 #search-modal {
   overflow: hidden;
   border: 0 !important;
-  border-radius: 18px !important;
+  border-radius: var(--cf-radi) !important;
   background: #fff !important;
   box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.55) !important;
 }
@@ -1803,7 +1726,7 @@ button.cf-xip[aria-pressed="true"] {
 
 #search-results a {
   border: 1px solid transparent;
-  border-radius: 12px !important;
+  border-radius: var(--cf-radi) !important;
   padding: 0.8rem 1rem !important;
   background: var(--cf-fons-suau) !important;
 }
@@ -1836,9 +1759,10 @@ button.cf-xip[aria-pressed="true"] {
   margin: 0 auto;
   padding: 1.2rem 1.4rem;
   border: 1px solid var(--cf-linia);
-  border-radius: 18px;
+  border-radius: var(--cf-radi);
   background: #fff;
-  box-shadow: 0 24px 60px -20px rgba(11, 21, 56, 0.5);
+  box-shadow: var(--cf-ombra);
+  animation: cf-puja 0.4s var(--cf-corba) 0.8s backwards;
 }
 
 .cf-galetes-contingut {
@@ -1855,7 +1779,7 @@ button.cf-xip[aria-pressed="true"] {
 .cf-galetes-titol {
   margin: 0 0 0.3rem;
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--cf-tinta);
 }
 
@@ -1882,7 +1806,7 @@ button.cf-xip[aria-pressed="true"] {
 
 .cf-galetes-accions .cf-boto {
   min-width: 110px;
-  padding: 0.65rem 1.3rem;
+  padding: 0 1.25rem;
 }
 
 @media (max-width: 559px) {
@@ -1919,7 +1843,7 @@ button.cf-xip[aria-pressed="true"] {
   font: inherit;
   color: rgba(255, 255, 255, 0.8);
   cursor: pointer;
-  transition: color 0.2s;
+  transition: color var(--cf-temps);
 }
 
 .cf-peu-boto:hover {
@@ -1967,7 +1891,7 @@ button.cf-xip[aria-pressed="true"] {
   align-items: center;
   gap: 0.4rem;
   min-width: 8rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--cf-blau-nit);
   text-decoration: none;
 }
@@ -1996,11 +1920,11 @@ a.cf-paginacio-fletxa:hover {
   align-items: center;
   justify-content: center;
   border: 1px solid var(--cf-linia);
-  border-radius: 999px;
-  font-weight: 700;
+  border-radius: var(--cf-radi-petit);
+  font-weight: 600;
   color: var(--cf-text);
   text-decoration: none;
-  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+  transition: border-color var(--cf-temps), background-color var(--cf-temps), color var(--cf-temps);
 }
 
 .cf-paginacio-numeros a:hover {
@@ -2015,8 +1939,8 @@ a.cf-paginacio-fletxa:hover {
 }
 
 .cf-caixa--segueix {
-  background: var(--cf-or-suau);
-  border-color: #f3e3a4;
+  background: var(--cf-fons-suau);
+  border-color: var(--cf-linia);
 }
 
 .cf-caixa--segueix p {
@@ -2033,8 +1957,9 @@ a.cf-paginacio-fletxa:hover {
 }
 
 .cf-segueix-accions .cf-boto {
-  padding: 0.55rem 1rem;
-  font-size: 0.88rem;
+  padding: 0 1rem;
+  font-size: 0.95rem;
+  min-height: 44px;
 }
 
 /* ---------------------------------------------------------------------
@@ -2057,9 +1982,9 @@ a.cf-paginacio-fletxa:hover {
   gap: 1.25rem 2rem;
   margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
   padding: clamp(1.25rem, 3vw, 1.75rem);
-  border: 1px solid #f3e3a4;
+  border: 1px solid var(--cf-linia);
   border-radius: var(--cf-radi);
-  background: var(--cf-or-suau);
+  background: var(--cf-fons-suau);
 }
 
 .cf-subscripcio > div:first-child {
@@ -2072,7 +1997,7 @@ a.cf-paginacio-fletxa:hover {
   gap: 0.5rem;
   margin: 0 0 0.35rem;
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--cf-tinta);
 }
 
@@ -2095,8 +2020,9 @@ a.cf-paginacio-fletxa:hover {
 }
 
 .cf-subscripcio-accions .cf-boto {
-  padding: 0.6rem 1.1rem;
-  font-size: 0.9rem;
+  padding: 0 1rem;
+  font-size: 0.95rem;
+  min-height: 44px;
 }
 
 .cf-accions-activitat {
@@ -2119,15 +2045,14 @@ a.cf-paginacio-fletxa:hover {
   border: 1px solid var(--cf-linia);
   border-radius: var(--cf-radi);
   background: #fff;
-  box-shadow: var(--cf-ombra);
 }
 
 .cf-calendari-mes-titol {
   margin: 0 0 0.9rem;
   padding-bottom: 0.7rem;
-  border-bottom: 2px solid var(--cf-or);
+  border-bottom: 1px solid var(--cf-linia);
   font-size: 1.1rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--cf-tinta);
 }
 
@@ -2148,7 +2073,7 @@ a.cf-paginacio-fletxa:hover {
 }
 
 .cf-calendari-item + .cf-calendari-item {
-  border-top: 1px dashed var(--cf-linia);
+  border-top: 1px solid var(--cf-linia);
 }
 
 .cf-calendari-dia {
@@ -2161,15 +2086,14 @@ a.cf-paginacio-fletxa:hover {
 }
 
 .cf-calendari-dia span {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 500;
   color: var(--cf-suau);
 }
 
 .cf-calendari-dia strong {
   font-size: 1.5rem;
-  font-weight: 900;
+  font-weight: 600;
   color: var(--cf-blau-nit);
 }
 
@@ -2184,11 +2108,10 @@ a.cf-paginacio-fletxa:hover {
 .cf-calendari-categoria,
 .cf-event-categoria {
   margin: 0;
-  font-size: 0.68rem;
 }
 
 .cf-calendari-info a {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--cf-tinta);
   text-decoration: none;
 }
@@ -2214,11 +2137,11 @@ a.cf-paginacio-fletxa:hover {
 .cf-calendari-estat {
   flex: none;
   padding: 0.15rem 0.55rem;
-  border-radius: 999px;
-  background: #e5e7eb;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--cf-text);
+  border-radius: var(--cf-radi-petit);
+  background: var(--cf-fons-suau);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--cf-suau);
 }
 
 .cf-calendari-item--passat .cf-calendari-dia strong,
@@ -2238,9 +2161,9 @@ a.cf-paginacio-fletxa:hover {
   gap: 0.75rem;
   margin-top: 2.5rem;
   padding: 1rem 1.25rem;
-  border: 1px solid #f3e3a4;
+  border: 1px solid var(--cf-linia);
   border-radius: var(--cf-radi);
-  background: var(--cf-or-suau);
+  background: var(--cf-fons-suau);
 }
 
 .cf-post-activitat .icona {
@@ -2256,7 +2179,7 @@ a.cf-paginacio-fletxa:hover {
 }
 
 .cf-post-activitat a {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--cf-blau);
 }
 
@@ -2266,14 +2189,13 @@ a.cf-paginacio-fletxa:hover {
 .cf-pregunta {
   margin: 0 0 0.75rem;
   border: 1px solid var(--cf-linia);
-  border-radius: 14px;
+  border-radius: var(--cf-radi);
   background: #fff;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color var(--cf-temps);
 }
 
 .cf-pregunta[open] {
-  border-color: var(--cf-or);
-  box-shadow: var(--cf-ombra);
+  border-color: var(--cf-blau-nit);
 }
 
 .cf-pregunta summary {
@@ -2283,7 +2205,7 @@ a.cf-paginacio-fletxa:hover {
   gap: 1rem;
   padding: 1rem 1.25rem;
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--cf-tinta);
   list-style: none;
   cursor: pointer;
@@ -2298,8 +2220,6 @@ a.cf-paginacio-fletxa:hover {
   flex: none;
   width: 28px;
   height: 28px;
-  border-radius: 50%;
-  background: var(--cf-or-suau);
 }
 
 .cf-pregunta-signe::before,
@@ -2313,7 +2233,7 @@ a.cf-paginacio-fletxa:hover {
   margin: -1px 0 0 -6px;
   border-radius: 2px;
   background: var(--cf-or-fosc);
-  transition: transform 0.2s;
+  transition: transform var(--cf-temps) var(--cf-corba);
 }
 
 .cf-pregunta-signe::after {
@@ -2322,6 +2242,11 @@ a.cf-paginacio-fletxa:hover {
 
 .cf-pregunta[open] .cf-pregunta-signe::after {
   transform: rotate(0deg);
+}
+
+.cf-pregunta[open] .cf-pregunta-resposta,
+.cf-cita[open] .cf-cita-cos {
+  animation: cf-baixa 0.25s var(--cf-corba);
 }
 
 .cf-pregunta-resposta {
@@ -2365,7 +2290,7 @@ a.cf-paginacio-fletxa:hover {
 }
 
 .cf-paperillo-portada {
-  border-radius: 8px;
+  border-radius: var(--cf-radi-petit);
   box-shadow: 0 8px 20px -14px rgba(11, 21, 56, 0.5);
 }
 
@@ -2407,13 +2332,8 @@ a.cf-paginacio-fletxa:hover {
 .cf-paper-portada {
   max-width: 260px;
   margin: 0 auto;
-  border-radius: 12px;
-  box-shadow: var(--cf-ombra-hover);
-  transition: transform 0.2s;
-}
-
-.cf-paper-portada:hover {
-  transform: translateY(-3px) rotate(-0.5deg);
+  border-radius: var(--cf-radi);
+  box-shadow: var(--cf-ombra);
 }
 
 .cf-paper-cap-cos .cf-resum-cientific {
@@ -2423,7 +2343,7 @@ a.cf-paginacio-fletxa:hover {
 .cf-cita {
   margin-top: 1.25rem;
   border: 1px solid var(--cf-linia);
-  border-radius: 14px;
+  border-radius: var(--cf-radi);
   background: #fff;
 }
 
@@ -2432,7 +2352,7 @@ a.cf-paginacio-fletxa:hover {
   align-items: center;
   gap: 0.5rem;
   padding: 0.85rem 1.1rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--cf-blau-nit);
   cursor: pointer;
 }
@@ -2447,10 +2367,8 @@ a.cf-paginacio-fletxa:hover {
 
 .cf-cita-etiqueta {
   margin: 0.75rem 0 0.35rem;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.88rem;
+  font-weight: 500;
   color: var(--cf-suau);
 }
 
@@ -2463,7 +2381,7 @@ a.cf-paginacio-fletxa:hover {
   margin: 0;
   padding: 0.85rem 5.5rem 0.85rem 1rem;
   overflow-x: auto;
-  border-radius: 10px;
+  border-radius: var(--cf-radi-petit);
   background: var(--cf-fons-suau);
   font-size: 0.88rem;
   line-height: 1.55;
@@ -2484,11 +2402,11 @@ a.cf-paginacio-fletxa:hover {
   gap: 0.3rem;
   padding: 0.3rem 0.6rem;
   border: 1px solid var(--cf-linia);
-  border-radius: 8px;
+  border-radius: var(--cf-radi-petit);
   background: #fff;
   font: inherit;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--cf-blau-nit);
   cursor: pointer;
 }
@@ -2502,14 +2420,6 @@ a.cf-paginacio-fletxa:hover {
   .cf-visor-pdf {
     display: none;
   }
-}
-
-/* ---------------------------------------------------------------------
-   24. Portada: últims paperillos
-   --------------------------------------------------------------------- */
-.cf-targeta--paperillo .cf-targeta-imatge {
-  border-bottom: 1px solid var(--cf-linia);
-  background: #fff;
 }
 
 /* ---------------------------------------------------------------------
@@ -2528,12 +2438,6 @@ a.cf-paginacio-fletxa:hover {
   font-size: 0.88rem;
 }
 
-.cf-filtre-cursos .cf-comptador {
-  min-width: 1.5rem;
-  padding: 0 0.35rem;
-  font-size: 0.7rem;
-}
-
 .cf-filtre-cursos .cf-xip[aria-current="page"] {
   border-color: var(--cf-blau-nit);
   background: var(--cf-blau-nit);
@@ -2541,9 +2445,7 @@ a.cf-paginacio-fletxa:hover {
 }
 
 .cf-filtre-cursos .cf-xip[aria-current="page"] .cf-comptador {
-  border-color: transparent;
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
+  color: rgba(255, 255, 255, 0.75);
 }
 
 /* ---------------------------------------------------------------------
@@ -2564,23 +2466,18 @@ a.cf-paginacio-fletxa:hover {
   border: 1px solid var(--cf-linia);
   border-radius: var(--cf-radi);
   background: #fff;
-  box-shadow: var(--cf-ombra);
   color: inherit;
   text-decoration: none;
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  transition: border-color var(--cf-temps);
 }
 
 .cf-recurs:hover {
-  transform: translateY(-3px);
-  border-color: var(--cf-or);
-  box-shadow: var(--cf-ombra-hover);
+  border-color: var(--cf-blau-nit);
 }
 
 .cf-recurs-tipus {
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 500;
   color: var(--cf-or-fosc);
 }
 
@@ -2588,7 +2485,7 @@ a.cf-paginacio-fletxa:hover {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.3;
   color: var(--cf-tinta);
 }
@@ -2636,7 +2533,7 @@ a.cf-paginacio-fletxa:hover {
   gap: 0.35rem;
   padding: 0.3rem 0.8rem;
   border: 1px solid var(--cf-linia);
-  border-radius: 999px;
+  border-radius: var(--cf-radi-petit);
   background: var(--cf-fons-suau);
   font-size: 0.85rem;
   line-height: 1.3;
@@ -2645,7 +2542,7 @@ a.cf-paginacio-fletxa:hover {
 
 .cf-dades b {
   font-size: 1rem;
-  font-weight: 900;
+  font-weight: 600;
   color: var(--cf-blau-nit);
 }
 
@@ -2684,14 +2581,11 @@ a.cf-paginacio-fletxa:hover {
   border: 1px solid var(--cf-linia);
   border-radius: var(--cf-radi);
   background: #fff;
-  box-shadow: var(--cf-ombra);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s;
+  transition: border-color var(--cf-temps);
 }
 
 .cf-projecte-targeta:hover {
-  transform: translateY(-4px);
-  border-color: #d1d5db;
-  box-shadow: var(--cf-ombra-hover);
+  border-color: var(--cf-blau-nit);
 }
 
 .cf-projecte-targeta:has(a:focus-visible) {
@@ -2710,11 +2604,6 @@ a.cf-paginacio-fletxa:hover {
   height: 100%;
   margin: 0;
   object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.cf-projecte-targeta:hover .cf-projecte-targeta-imatge img {
-  transform: scale(1.03);
 }
 
 @media (min-width: 768px) {
@@ -2744,7 +2633,7 @@ a.cf-paginacio-fletxa:hover {
 .cf-projecte-targeta-titol {
   margin: 0 0 0.6rem;
   font-size: clamp(1.5rem, 2.6vw, 2rem);
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--cf-tinta);
@@ -2786,9 +2675,9 @@ a.cf-paginacio-fletxa:hover {
   gap: 1.25rem 2rem;
   margin-top: clamp(2.5rem, 5vw, 3.5rem);
   padding: clamp(1.25rem, 3vw, 1.75rem);
-  border: 1px solid #f3e3a4;
+  border: 1px solid var(--cf-linia);
   border-radius: var(--cf-radi);
-  background: var(--cf-or-suau);
+  background: var(--cf-fons-suau);
 }
 
 .cf-proposa > div:first-child {
@@ -2798,7 +2687,7 @@ a.cf-paginacio-fletxa:hover {
 .cf-proposa-titol {
   margin: 0 0 0.35rem;
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--cf-tinta);
 }
 
@@ -2816,13 +2705,14 @@ a.cf-paginacio-fletxa:hover {
 }
 
 .cf-proposa-accions .cf-boto {
-  padding: 0.6rem 1.1rem;
-  font-size: 0.9rem;
+  padding: 0 1rem;
+  font-size: 0.95rem;
+  min-height: 44px;
 }
 
 /* Pàgina d'un projecte: capçalera amb imatge (les òrbites passen a l'esquerra, mig amagades) */
 .cf-capcalera-projecte {
-  background-position: left -260px center, 0 0, 0 0;
+  background-position: left -260px center;
 }
 
 .cf-capcalera-projecte .cf-tornar {
@@ -2847,7 +2737,7 @@ a.cf-paginacio-fletxa:hover {
   height: auto;
   margin: 0;
   display: block;
-  border-radius: 18px;
+  border-radius: var(--cf-radi);
   box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
@@ -2869,15 +2759,13 @@ a.cf-paginacio-fletxa:hover {
   gap: 0.4rem;
   padding: 1.1rem 1.2rem;
   border: 1px solid var(--cf-linia);
-  border-top: 3px solid var(--cf-or);
-  border-radius: 14px;
+  border-radius: var(--cf-radi);
   background: #fff;
-  box-shadow: var(--cf-ombra);
 }
 
 .cf-xifra-valor {
   font-size: 1.75rem;
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--cf-blau-nit);
@@ -2904,7 +2792,7 @@ a.cf-paginacio-fletxa:hover {
   position: relative;
   padding: 1rem 1.25rem 1rem 4rem;
   border: 1px solid var(--cf-linia);
-  border-radius: 14px;
+  border-radius: var(--cf-radi);
   background: var(--cf-fons-suau);
   font-size: 1.05rem;
   line-height: 1.55;
@@ -2922,7 +2810,7 @@ a.cf-paginacio-fletxa:hover {
   place-items: center;
   border-radius: 50%;
   background: var(--cf-blau-nit);
-  font-weight: 900;
+  font-weight: 600;
   color: var(--cf-or);
 }
 
@@ -2949,7 +2837,6 @@ a.cf-paginacio-fletxa:hover {
   border-top: 4px solid var(--c);
   border-radius: var(--cf-radi);
   background: #fff;
-  box-shadow: var(--cf-ombra);
 }
 
 .cf-fitxa-imatge {
@@ -2971,7 +2858,7 @@ a.cf-paginacio-fletxa:hover {
 .cf-fitxa-titol {
   margin: 0 0 0.35rem;
   font-size: 1.2rem;
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1.2;
   color: var(--cf-tinta);
 }
@@ -2979,7 +2866,7 @@ a.cf-paginacio-fletxa:hover {
 .cf-fitxa-nota {
   margin: 0 0 1rem;
   font-size: 0.88rem;
-  font-style: italic;
+  font-style: normal;
   line-height: 1.5;
   color: var(--cf-suau);
 }
@@ -2987,17 +2874,14 @@ a.cf-paginacio-fletxa:hover {
 .cf-fitxa-caixa {
   margin-top: auto;
   padding: 0.75rem 0.9rem;
-  border-left: 4px solid var(--c);
-  border-radius: 10px;
+  border-radius: var(--cf-radi-petit);
   background: color-mix(in srgb, var(--c) 9%, #fff);
 }
 
 .cf-fitxa-etiqueta {
   margin: 0 0 0.25rem;
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.88rem;
+  font-weight: 600;
   color: color-mix(in srgb, var(--c) 70%, #000);
 }
 
@@ -3039,29 +2923,23 @@ a.cf-paginacio-fletxa:hover {
   gap: 1rem;
   padding: 1rem 1.25rem;
   border: 1px solid var(--cf-linia);
-  border-radius: 14px;
+  border-radius: var(--cf-radi);
   background: #fff;
   color: inherit;
   text-decoration: none;
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  transition: border-color var(--cf-temps);
 }
 
 .cf-baixada:hover {
-  transform: translateY(-2px);
-  border-color: var(--cf-or);
-  box-shadow: var(--cf-ombra);
+  border-color: var(--cf-blau-nit);
 }
 
 .cf-baixada-icona {
   flex: none;
-  width: 44px;
-  height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
-  background: var(--cf-blau-nit);
-  color: #fff;
+  color: var(--cf-blau-nit);
 }
 
 .cf-baixada-icona .icona {
@@ -3078,7 +2956,7 @@ a.cf-paginacio-fletxa:hover {
 }
 
 .cf-baixada-titol {
-  font-weight: 800;
+  font-weight: 600;
   color: var(--cf-tinta);
 }
 
@@ -3091,10 +2969,10 @@ a.cf-paginacio-fletxa:hover {
 .cf-baixada-mida {
   flex: none;
   padding: 0.2rem 0.6rem;
-  border-radius: 999px;
+  border-radius: var(--cf-radi-petit);
   background: var(--cf-fons-suau);
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--cf-suau);
   white-space: nowrap;
 }
@@ -3102,7 +2980,7 @@ a.cf-paginacio-fletxa:hover {
 @media (max-width: 559px) {
   .cf-baixada {
     display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-columns: 24px minmax(0, 1fr);
     align-items: start;
   }
 
@@ -3123,7 +3001,6 @@ a.cf-paginacio-fletxa:hover {
   gap: 1.25rem;
   padding: 1.25rem 1.5rem;
   border: 1px solid var(--cf-linia);
-  border-left: 4px solid var(--cf-or);
   border-radius: var(--cf-radi);
   background: var(--cf-fons-suau);
 }
@@ -3142,10 +3019,10 @@ a.cf-paginacio-fletxa:hover {
 
 .cf-llicencia-codi {
   padding: 0.3rem 0.6rem;
-  border-radius: 999px;
+  border-radius: var(--cf-radi-petit);
   background: var(--cf-blau-nit);
   font-size: 0.78rem;
-  font-weight: 800;
+  font-weight: 600;
   color: #fff;
 }
 
@@ -3192,11 +3069,6 @@ a.cf-paginacio-fletxa:hover {
   padding: clamp(3rem, 8vw, 5.5rem) var(--cf-marge);
   overflow: hidden;
   background-color: var(--cf-blau-nit);
-  /* Estrelles + resplendor daurada darrere l'àtom */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' fill='%23ffffff'%3E%3Ccircle cx='18' cy='30' r='1.2' fill-opacity='.7'/%3E%3Ccircle cx='92' cy='14' r='.8' fill-opacity='.5'/%3E%3Ccircle cx='160' cy='52' r='1.4' fill-opacity='.6'/%3E%3Ccircle cx='236' cy='22' r='.9' fill-opacity='.45'/%3E%3Ccircle cx='54' cy='104' r='.9' fill-opacity='.4'/%3E%3Ccircle cx='128' cy='122' r='1.1' fill-opacity='.55'/%3E%3Ccircle cx='210' cy='140' r='.8' fill-opacity='.5'/%3E%3Ccircle cx='30' cy='186' r='1.3' fill-opacity='.5'/%3E%3Ccircle cx='104' cy='214' r='.8' fill-opacity='.45'/%3E%3Ccircle cx='182' cy='236' r='1.2' fill-opacity='.65'/%3E%3Ccircle cx='246' cy='196' r='.9' fill-opacity='.4'/%3E%3C/svg%3E"),
-    radial-gradient(circle at 76% 50%, rgba(216, 170, 58, 0.2), transparent 42%),
-    linear-gradient(135deg, var(--cf-blau-nit) 0%, var(--cf-blau-nit-2) 100%);
-  background-size: 260px 260px, auto, auto;
   color: #fff;
 }
 
@@ -3228,7 +3100,7 @@ a.cf-paginacio-fletxa:hover {
   max-width: 18ch;
   margin: 0;
   font-size: clamp(2rem, 5vw, 3.3rem);
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: #fff;
@@ -3254,15 +3126,11 @@ a.cf-paginacio-fletxa:hover {
   align-items: center;
   justify-content: center;
   font-size: clamp(6rem, 22vw, 12rem);
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.04em;
   color: #fff;
   user-select: none;
-}
-
-.cf-404-xifra {
-  text-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
 }
 
 .cf-404-atom {
@@ -3326,29 +3194,22 @@ a.cf-paginacio-fletxa:hover {
   border: 1px solid var(--cf-linia);
   border-radius: var(--cf-radi);
   background: #fff;
-  box-shadow: var(--cf-ombra);
   font-size: 0.9rem;
   line-height: 1.45;
   color: var(--cf-suau);
   text-decoration: none;
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  transition: border-color var(--cf-temps);
 }
 
 .cf-404-apartat:hover {
-  transform: translateY(-3px);
-  border-color: var(--cf-or);
-  box-shadow: var(--cf-ombra-hover);
+  border-color: var(--cf-blau-nit);
 }
 
 .cf-404-apartat-icona {
   flex: none;
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 12px;
-  background: var(--cf-or-suau);
-  color: var(--cf-or-fosc);
+  color: var(--cf-blau-nit);
 }
 
 .cf-404-apartat-icona .icona {
@@ -3366,7 +3227,7 @@ a.cf-paginacio-fletxa:hover {
 
 .cf-404-apartat-text strong {
   font-size: 1.02rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--cf-tinta);
 }
 
@@ -3374,11 +3235,11 @@ a.cf-paginacio-fletxa:hover {
   flex: none;
   display: inline-flex;
   color: var(--cf-suau);
-  transition: transform 0.2s, color 0.2s;
+  transition: transform var(--cf-temps) var(--cf-corba), color var(--cf-temps);
 }
 
 .cf-404-apartat:hover .cf-404-apartat-fletxa {
-  transform: translateX(4px);
+  transform: translateX(3px);
   color: var(--cf-or-fosc);
 }
 
@@ -3389,7 +3250,7 @@ a.cf-paginacio-fletxa:hover {
 }
 
 .cf-404-avis a {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--cf-blau);
   text-underline-offset: 3px;
 }
@@ -3407,6 +3268,21 @@ a.cf-paginacio-fletxa:hover {
   outline: 3px solid var(--cf-or);
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+/* Coses que apareixen: el text d'un desplegable baixa una mica i l'avís de galetes puja. */
+@keyframes cf-baixa {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes cf-puja {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
