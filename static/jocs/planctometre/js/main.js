@@ -74,58 +74,96 @@ const ctx = canvas.getContext('2d');
 let puntsVisibles = PUNTS_ESPAI;
 let animacio = null; // { des, fins, t0, durada, enAcabar }
 let centreX = null;
+let baixantSol = false; // la baixada d'abans de la primera pregunta: sense text a sobre del dibuix
 
+// La mida es pren del llenç mateix: innerWidth pot enganyar al mòbil mentre es carrega la lletra del títol.
+let amplada = innerWidth;
+let alcada = innerHeight;
 function mesuraCanvas() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.round(innerWidth * dpr);
-  canvas.height = Math.round(innerHeight * dpr);
+  amplada = canvas.clientWidth || innerWidth;
+  alcada = canvas.clientHeight || innerHeight;
+  canvas.width = Math.round(amplada * dpr);
+  canvas.height = Math.round(alcada * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  darrerP = null;
+  calDibuixar = true;
 }
 
 const ampleRegle = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--regle-w')) || 0;
 
 // On ha d'anar el centre del zoom: a la dreta de la columna de text si hi ha lloc.
 function centreObjectiu() {
-  const util = innerWidth - ampleRegle();
-  if (innerWidth > 1080) return Math.max(util * 0.66, 680 + (util - 680) / 2);
+  const util = amplada - ampleRegle();
+  if (amplada > 1080 && !baixantSol) return Math.max(util * 0.66, 680 + (util - 680) / 2);
   return util / 2;
 }
 
+const fitesRegle = []; // { el, punts }
+
+// Els punts i la mida de la barra pugen i baixen amb el dibuix.
 function posaProfunditat(p) {
   const q = Math.max(REGLE_DALT, Math.min(MAX_PUNTS, p));
-  $('#marcador').style.top = pct(q);
-  for (const el of document.querySelectorAll('.fita-regle')) {
-    const f = Number(el.dataset.punts);
-    el.classList.toggle('passada', q >= f);
-    el.classList.toggle('tapada', Math.abs(q - f) < 12);
+  const aProp = (15 / (alcada - 118)) * (MAX_PUNTS - REGLE_DALT); // els noms a menys de 15 px els taparia el marcador
+  $('#marcador').style.setProperty('--p', (q - REGLE_DALT) / (MAX_PUNTS - REGLE_DALT));
+  for (const { el, punts } of fitesRegle) {
+    el.classList.toggle('passada', q >= punts);
+    el.classList.toggle('tapada', Math.abs(q - punts) < aProp);
   }
   $('#b-mida').textContent = formataMida(p);
+  $('#b-punts').textContent = Math.max(0, Math.round(p));
 }
 
+// Velocitat constant, amb una arrencada i una frenada suaus que duren la fracció ARRENCADA del camí.
+// És el mateix moviment que la baixada de la portada de la web: cada objecte es veu la mateixa estona.
+const ARRENCADA = 0.3;
+function cami(x) {
+  const v = 1 / (1 - ARRENCADA);
+  if (x < ARRENCADA) return (v * x * x) / (2 * ARRENCADA);
+  if (x > 1 - ARRENCADA) return 1 - (v * (1 - x) ** 2) / (2 * ARRENCADA);
+  return v * (x - ARRENCADA / 2);
+}
+
+const FOTOGRAMA_QUIET = 1000 / 30; // quan no es baixa, amb 30 imatges per segon n'hi ha prou
 let darrerP = null;
+let darrerDibuix = 0;
+let calDibuixar = true;
 function bucle(ara) {
+  requestAnimationFrame(bucle);
+  const objectiu = centreObjectiu();
+  if (centreX === null || movimentReduit) centreX = objectiu;
+  const seguit = animacio || Math.abs(objectiu - centreX) > 0.5;
+  if (!seguit && !calDibuixar && (movimentReduit || ara - darrerDibuix < FOTOGRAMA_QUIET - 2)) return;
+  calDibuixar = false;
+  const dt = Math.min(100, ara - darrerDibuix);
   if (animacio) {
     const { des, fins, t0, durada } = animacio;
-    const t = Math.min(1, (ara - t0) / durada);
-    const s = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
-    puntsVisibles = des + (fins - des) * s;
+    const t = Math.max(0, Math.min(1, (ara - t0) / durada));
+    puntsVisibles = des + (fins - des) * cami(t);
     if (t >= 1) {
       const fi = animacio.enAcabar;
       animacio = null;
       if (fi) fi();
     }
   }
-  const objectiu = centreObjectiu();
-  centreX = centreX === null ? objectiu : centreX + (objectiu - centreX) * 0.08;
-  dibuixaEscena(ctx, innerWidth, innerHeight, puntsVisibles, movimentReduit ? 0 : ara / 1000, { x: centreX, y: innerHeight * 0.52 }, innerWidth - ampleRegle() - 16);
+  centreX += (objectiu - centreX) * (1 - Math.exp(-dt / 260));
+  dibuixa(ara);
+}
+
+function dibuixa(ara) {
+  darrerDibuix = ara;
+  // Fins on poden arribar les etiquetes. Amb la pantalla estreta el text tapa el dibuix, i no se'n posa cap.
+  const limit = amplada - ampleRegle() - 16;
+  const baix = alcada - 92;
+  const args = baixantSol ? [8, baix] : amplada > 1080 ? [Math.min(96, amplada * 0.06) + 624, baix] : [Infinity, -100];
+  dibuixaEscena(ctx, amplada, alcada, puntsVisibles, movimentReduit ? 0 : ara / 1000, { x: centreX, y: alcada * 0.52 }, limit, ...args);
   if (puntsVisibles !== darrerP) {
     darrerP = puntsVisibles;
     posaProfunditat(puntsVisibles);
-    const b = barraEscala(puntsVisibles, innerWidth, innerHeight);
+    const b = barraEscala(puntsVisibles, amplada, alcada);
     $('#barreta').style.width = `${b.px}px`;
     $('#barra-text').textContent = b.text;
   }
-  requestAnimationFrame(bucle);
 }
 
 // Baixa (o puja) fins a «fins» punts. Torna una promesa que es resol en acabar.
@@ -137,6 +175,7 @@ function baixa(fins, durada) {
     if (!d || fins === puntsVisibles) {
       animacio = null;
       puntsVisibles = fins;
+      calDibuixar = true;
       resol();
       return;
     }
@@ -148,6 +187,7 @@ function baixa(fins, durada) {
 function saltaAnimacio() {
   if (!animacio) return;
   puntsVisibles = animacio.fins;
+  calDibuixar = true;
   const fi = animacio.enAcabar;
   animacio = null;
   if (fi) fi();
@@ -174,9 +214,9 @@ function construeixRegle() {
   for (const fita of [...FITES_ESPAI, ...FITES.filter((f) => f.regle !== false)]) {
     const el = document.createElement('span');
     el.className = 'fita-regle';
-    el.dataset.punts = fita.punts;
     el.textContent = fita.etiqueta;
     el.style.top = pct(fita.punts);
+    fitesRegle.push({ el, punts: fita.punts });
     frag.append(el);
   }
   pista.append(frag);
@@ -257,7 +297,6 @@ function pintaPortada() {
   amaga('#ronda', '#resum', '#arxiu', '#b-ronda-c');
   document.body.classList.remove('en-resum');
   $('#portada').hidden = false;
-  $('#b-punts').textContent = '0';
   const boto = $('#p-comenca');
   const estat = $('#p-estat');
   const etqRellotge = $('#p-relax-etq');
@@ -345,7 +384,6 @@ function actualitzaBarra() {
   const n = partida.fitxes.length;
   const jugades = rondaActual(partida);
   $('#b-ronda').textContent = `${resolta ? jugades : Math.min(jugades + 1, n)}/${n}`;
-  $('#b-punts').textContent = puntsTotals(partida);
 }
 
 function avis(text, tipus = '') {
@@ -364,7 +402,7 @@ function sacseja() {
 function pintaRellotge(queda) {
   const q = Math.max(0, queda);
   $('#r-segons').textContent = `${Math.ceil(q)} s`;
-  $('#r-pista').style.width = `${(q / TEMPS) * 100}%`;
+  $('#r-pista').style.transform = `scaleX(${q / TEMPS})`;
   $('#r-rellotge').classList.toggle('urgent', q <= 5);
 }
 
@@ -440,11 +478,15 @@ async function iniciaPartida() {
     saltaAnimacio();
   };
   $('#salta').hidden = false;
+  baixantSol = true;
+  document.body.classList.add('baixant');
   document.addEventListener('keydown', salta);
   document.addEventListener('pointerdown', salta);
   await baixa(fins, 9000 + fins * 20);
   document.removeEventListener('keydown', salta);
   document.removeEventListener('pointerdown', salta);
+  baixantSol = false;
+  document.body.classList.remove('baixant');
   $('#salta').hidden = true;
   if (token !== tokenRonda) return;
   $('#ronda').hidden = false;
@@ -544,7 +586,7 @@ function resol(resposta, motiu = '') {
   $('#rv-frase').textContent = n.frase;
   const fitaNova = fitaPassada(despres);
   const novaFita = fitaNova && fitaNova !== fitaPassada(abans);
-  $('#rv-fita').textContent = `${novaFita ? `${fitaNova.frase} ` : ''}Ara ets a ${formataMida(despres)}.`;
+  $('#rv-fita').textContent = `${novaFita ? `${fitaNova.frase} ` : ''}Ara ets a ${formataMida(despres).replaceAll(' ', '\u00a0')}.`;
   $('#rv-seguent').textContent = acabada(partida) ? 'Mira el resultat' : 'Baixa';
   rv.hidden = false;
   $('#rv-seguent').focus();
@@ -633,9 +675,9 @@ function svgRondes(jugades) {
     .map(([v, s]) => `<line x1="${m.e}" x2="${W - m.d}" y1="${y(v)}" y2="${y(v)}" stroke="var(--linia)"/><text x="${m.e - 8}" y="${y(v) + 4}" fill="var(--suau)" font-size="11" text-anchor="end">${s}</text>`)
     .join('');
   const tiges = jugades
-    .map((j, i) => `<line x1="${x(i)}" x2="${x(i)}" y1="${y(0)}" y2="${y(j.punts)}" stroke="var(--n${j.punts})" stroke-width="3"/>`
-      + `<rect x="${x(i) - 5}" y="${y(j.punts) - 5}" width="10" height="10" fill="var(--n${j.punts})"/>`
-      + `<text x="${x(i)}" y="${y(j.punts) - 10}" fill="var(--tinta)" font-size="12" font-weight="600" text-anchor="middle">${j.punts}</text>`
+    .map((j, i) => `<g class="tija" style="--i:${i}"><rect class="pal" x="${x(i) - 1.5}" y="${y(j.punts)}" width="3" height="${y(0) - y(j.punts)}" fill="var(--n${j.punts})"/>`
+      + `<g class="cap"><rect x="${x(i) - 5}" y="${y(j.punts) - 5}" width="10" height="10" fill="var(--n${j.punts})"/>`
+      + `<text x="${x(i)}" y="${y(j.punts) - 10}" fill="var(--tinta)" font-size="12" font-weight="600" text-anchor="middle">${j.punts}</text></g></g>`
       + `<text x="${x(i)}" y="${H - 6}" fill="var(--suau)" font-size="11" text-anchor="middle">${i + 1}</text>`)
     .join('');
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Punts de cada pregunta">
@@ -684,7 +726,7 @@ function htmlRonda(j, i, estad = null) {
     .map((g) => `<div class="grup n${g.punts}"><h4>${esc(etiquetaNivell(g.punts))} · ${g.punts}</h4><p>${g.respostes.map(marca).join(' · ')}</p></div>`)
     .join('');
   return `<details class="n${j.punts}">
-    <summary><span class="num">${String(i + 1).padStart(2, '0')}</span><span class="cos"><span class="enun">${esc(f.enunciat)}</span><span class="teva">${teva}</span></span><span class="pts">${j.punts}</span></summary>
+    <summary><span class="num">${i + 1}</span><span class="cos"><span class="enun">${esc(f.enunciat)}</span><span class="teva">${teva}</span></span><span class="pts">${j.punts}</span></summary>
     <div class="detall">
       <div class="diaria"><p class="etq">La resposta del dia · 100</p><p class="nom">${marca(f.diaria)}</p><p class="fet">${ambCursiva(f.diaria.fet)}</p></div>
       ${grups}
@@ -717,7 +759,6 @@ function mostraResum() {
   $('#s-mida').textContent = formataMida(total);
   $('#s-banda').textContent = banda(total).titol;
   $('#s-total').textContent = total;
-  $('#b-punts').textContent = total;
   $('#s-grafic').innerHTML = svgRondes(partida.jugades);
   $('#s-text').textContent = textResultat({ etiqueta: etiquetaPartida(), punts });
   $('#s-copia').textContent = 'Copia el resultat';
@@ -806,11 +847,17 @@ $('#s-arxiu').addEventListener('click', () => {
   tornaAInici();
   pintaArxiu();
 });
-window.addEventListener('resize', mesuraCanvas);
+// En canviar la mida el llenç queda en blanc: es torna a dibuixar de seguida, perquè no faci pampallugues.
+new ResizeObserver(() => {
+  mesuraCanvas();
+  centreX ??= centreObjectiu();
+  dibuixa(performance.now());
+}).observe(canvas);
 
 construeixRegle();
 mesuraCanvas();
 requestAnimationFrame(bucle);
+document.fonts?.ready.then(() => { calDibuixar = true; }); // les etiquetes, amb la lletra bona
 inicia().catch((e) => {
   console.error(e);
   const boto = $('#p-comenca');

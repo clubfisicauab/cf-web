@@ -962,9 +962,13 @@ const CAPES = [
     mida: 1e-25,
     rang: [372, 628],
     dibuixa(ctx, P, t) {
-      const a = generador(Math.floor(t * 2));
-      ctx.fillStyle = `rgba(${TINTA},0.35)`;
-      for (let k = 0; k < 40; k++) ctx.fillRect((a() - 0.5) * P * 2, (a() - 0.5) * P * 2, 1, 1);
+      // Cada punt s'encén i s'apaga a poc a poc, i torna a sortir en un altre lloc.
+      for (let k = 0; k < 40; k++) {
+        const vida = t * 0.45 + k * 0.618;
+        const a = generador(k * 7919 + Math.floor(vida));
+        ctx.fillStyle = `rgba(${TINTA},${0.5 * Math.sin((vida % 1) * Math.PI)})`;
+        ctx.fillRect((a() - 0.5) * P * 2, (a() - 0.5) * P * 2, 1.2, 1.2);
+      }
     },
   },
   {
@@ -1048,9 +1052,10 @@ function colorFons(p) {
   return TRAM_FONS[TRAM_FONS.length - 1][1];
 }
 
-// Dibuixa el fons sencer. Torna la capa principal (la que s'etiqueta) per si es vol mostrar a fora.
+// Dibuixa el fons sencer, amb les etiquetes de les capes que es veuen bé.
 // centre: on va el centre del zoom (per defecte, el de la pantalla).
 // limit, limitEsquerra i limitBaix: fins on pot arribar l'etiqueta (per no tapar el regle ni el text).
+// Amb limitBaix negatiu no se'n posa cap.
 export function dibuixaEscena(ctx, w, h, p, t, centre = { x: w / 2, y: h / 2 }, limit = w, limitEsquerra = 8, limitBaix = h - 70) {
   const [r, g, b] = colorFons(p);
   ctx.fillStyle = `rgb(${r},${g},${b})`;
@@ -1067,13 +1072,17 @@ export function dibuixaEscena(ctx, w, h, p, t, centre = { x: w / 2, y: h / 2 }, 
     }
   }
 
-  let principal = null;
+  const etiquetes = [];
+  let davant = 0; // com es veu encara l'etiqueta de les capes més grans
   ctx.save();
   ctx.translate(cx, cy);
   for (const { capa, P, alfa } of capesVisibles(p, w, h)) {
     ctx.globalAlpha = alfa;
     capa.dibuixa(ctx, P, t);
-    if (P / W > 0.12 && P / W < 1.4 && (!principal || alfa > principal.alfa)) principal = { capa, P, alfa };
+    const propi = alfa * suau(0.12, 0.22, P / W) * (1 - suau(0.95, 1.4, P / W));
+    const pes = propi * (1 - suau(0, 0.5, davant)); // la nova no surt fins que l'anterior ja gairebé no es veu
+    if (pes >= 0.01) etiquetes.push({ capa, P, pes });
+    davant = Math.max(davant, propi);
   }
   ctx.globalAlpha = 1;
   ctx.restore();
@@ -1088,48 +1097,71 @@ export function dibuixaEscena(ctx, w, h, p, t, centre = { x: w / 2, y: h / 2 }, 
   }
   ctx.stroke();
 
-  // Etiqueta de la capa principal, amb línia de crida.
-  if (principal) {
-    const { capa, P, alfa } = principal;
-    const titol = capa.etiqueta === '' ? capa.nom.toUpperCase() : `${capa.nom.toUpperCase()} · ${capa.etiqueta ?? formataLongitud(capa.mida)}`;
-    ctx.font = '600 12px "IBM Plex Mono", ui-monospace, monospace';
-    const ample = Math.max(ctx.measureText(titol).width, capa.nota ? ctx.measureText(capa.nota).width : 0);
-    const d = Math.min(P * 0.36, W * 0.36);
-    ctx.globalAlpha = alfa;
-    ctx.strokeStyle = `rgba(${TINTA},0.6)`;
-    ctx.textBaseline = 'middle';
-    // A la dreta i amunt; si no hi cap, a l'esquerra; si tampoc, centrada a sota.
-    const dreta = cx + d + 54 + ample <= limit;
-    const esquerra = cx - d - 54 - ample >= limitEsquerra;
-    let xt;
-    let yt;
-    if (dreta || esquerra) {
-      const s = dreta ? 1 : -1;
-      const x0 = cx + s * d;
-      const y0 = cy - d;
-      const x1 = x0 + s * 34;
-      yt = Math.max(70, y0 - 34);
-      ctx.beginPath();
-      ctx.moveTo(x0, y0);
-      ctx.lineTo(x1, yt);
-      ctx.lineTo(x1 + s * 14, yt);
-      ctx.stroke();
-      ctx.textAlign = dreta ? 'left' : 'right';
-      xt = x1 + s * 20;
-    } else {
-      ctx.textAlign = 'center';
-      xt = Math.min(Math.max(cx, 8 + ample / 2), limit - ample / 2);
-      yt = Math.min(cy + Math.min(P * 0.62, W * 0.5) + 18, limitBaix);
-    }
-    ctx.fillStyle = `rgba(${TINTA},0.9)`;
-    ctx.fillText(titol, xt, yt);
-    if (capa.nota) {
-      ctx.fillStyle = `rgba(${TINTA},0.6)`;
-      ctx.font = '400 12px "IBM Plex Mono", ui-monospace, monospace';
-      ctx.fillText(capa.nota, xt, yt + 17);
-    }
-    ctx.textAlign = 'left';
-    ctx.globalAlpha = 1;
+  if (limitBaix <= 0) return;
+  ctx.lineJoin = 'round';
+  for (const e of etiquetes) dibuixaEtiqueta(ctx, e, `rgb(${r},${g},${b})`, W, cx, cy, limit, limitEsquerra, limitBaix);
+}
+
+// Parteix un text en línies que no passin de «max» píxels.
+function enLinies(ctx, text, max) {
+  const linies = [];
+  for (const mot of text.split(' ')) {
+    const junt = linies.length ? `${linies.at(-1)} ${mot}` : mot;
+    if (linies.length && ctx.measureText(junt).width <= max) linies[linies.length - 1] = junt;
+    else linies.push(mot);
   }
-  return principal ? principal.capa.nom : null;
+  return linies;
+}
+
+// Etiqueta d'una capa, amb línia de crida: a la dreta i amunt; si no hi cap, a l'esquerra; si tampoc, centrada a sota.
+// El costat es tria per l'espai que hi ha, i no pel zoom, perquè no canviï de lloc mentre es baixa.
+// Les lletres porten una vora del color del fons, que tapa les línies del dibuix.
+function dibuixaEtiqueta(ctx, { capa, P, pes }, fons, W, cx, cy, limit, limitEsquerra, limitBaix) {
+  const titol = capa.etiqueta === '' ? capa.nom : `${capa.nom} · ${capa.etiqueta ?? formataLongitud(capa.mida)}`;
+  ctx.font = '600 13px "IBM Plex Mono", ui-monospace, monospace';
+  const ampleTitol = ctx.measureText(titol).width;
+  ctx.font = '400 12px "IBM Plex Mono", ui-monospace, monospace';
+  const notes = capa.nota ? enLinies(ctx, capa.nota, limit - 16) : [];
+  const ample = Math.max(ampleTitol, ...notes.map((l) => ctx.measureText(l).width));
+  const espaiDreta = limit - cx - 54 - ample;
+  const espaiEsquerra = cx - limitEsquerra - 54 - ample;
+  const minim = W * 0.1;
+  ctx.globalAlpha = pes;
+  ctx.textBaseline = 'middle';
+  let xt;
+  let yt;
+  if (espaiDreta >= minim || espaiEsquerra >= minim) {
+    const s = espaiDreta >= minim ? 1 : -1;
+    const d = Math.min(P * 0.36, W * 0.36);
+    const x0 = cx + s * Math.min(d, s > 0 ? espaiDreta : espaiEsquerra);
+    const y0 = cy - d;
+    const x1 = x0 + s * 34;
+    yt = Math.max(70, y0 - 34);
+    ctx.strokeStyle = `rgba(${TINTA},0.6)`;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x0, y0);
+    ctx.lineTo(x1, yt);
+    ctx.lineTo(x1 + s * 14, yt);
+    ctx.stroke();
+    ctx.textAlign = s > 0 ? 'left' : 'right';
+    xt = x1 + s * 20;
+  } else {
+    ctx.textAlign = 'center';
+    xt = Math.min(Math.max(cx, 8 + ample / 2), limit - ample / 2);
+    yt = Math.min(cy + Math.min(P * 0.62, W * 0.5) + 18, limitBaix);
+  }
+  ctx.strokeStyle = fons;
+  ctx.lineWidth = 6;
+  ctx.fillStyle = `rgba(${TINTA},0.65)`;
+  notes.forEach((linia, k) => {
+    ctx.strokeText(linia, xt, yt + 18 + k * 16);
+    ctx.fillText(linia, xt, yt + 18 + k * 16);
+  });
+  ctx.font = '600 13px "IBM Plex Mono", ui-monospace, monospace';
+  ctx.strokeText(titol, xt, yt);
+  ctx.fillStyle = `rgba(${TINTA},0.95)`;
+  ctx.fillText(titol, xt, yt);
+  ctx.textAlign = 'left';
+  ctx.globalAlpha = 1;
 }

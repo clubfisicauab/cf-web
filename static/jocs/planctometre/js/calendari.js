@@ -3,7 +3,8 @@
 
 export const ZONA = 'Europe/Madrid';
 export const RONDES_PER_DIA = 7;
-export const FINESTRA_REPETICIO = 90; // dies abans que una pregunta pugui tornar a sortir
+export const FINESTRA_REPETICIO = 14; // dies abans que una pregunta pugui tornar a sortir
+export const NOVES_PER_DIA = 3; // de les que no han sortit mai; les altres quatre són repetides
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const DIA_MS = 86400000;
@@ -90,9 +91,24 @@ export function comprovaCalendari(cal, idsExistents, finestra = FINESTRA_REPETIC
   return { errors, avisos };
 }
 
-// Proposa preguntes per a n dies nous a continuació de l'últim: primer les que no han sortit mai,
-// després les que fa més temps que van sortir.
-export function proposaDies(cal, idsExistents, n, finestra = FINESTRA_REPETICIO) {
+// Un número que sembla a l'atzar però sempre és el mateix per al mateix text (FNV-1a de 32 bits).
+function sorteig(text) {
+  let h = 0x811c9dc5;
+  for (const c of text) h = Math.imul(h ^ c.codePointAt(0), 0x01000193);
+  h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d);
+  return (h ^ (h >>> 13)) >>> 0;
+}
+
+const barreja = (ids, d) => ids.map((id) => [sorteig(`${d} ${id}`), id]).sort(([a], [b]) => a - b).map(([, id]) => id);
+
+// «nom-bohr» i «nom-dirac» són de la mateixa família: s'assemblen massa per sortir el mateix dia.
+const familia = (id) => id.split('-')[0];
+
+// Proposa preguntes per a n dies nous a continuació de l'últim. Cada dia hi ha NOVES_PER_DIA fitxes que no
+// han sortit mai i la resta surten, barrejades, de les que fa més temps que no es juguen. El dia comença per la
+// pregunta amb més facilitat (la funció rep un id). Si no hi ha prou fitxes, primer afluixa aquestes regles
+// i al final repeteix abans d'hora i avisa.
+export function proposaDies(cal, idsExistents, n, facilitat = () => 0) {
   const dates = Object.keys(cal.dies).sort();
   let d = dates.length ? sumaDies(dates[dates.length - 1], 1) : cal.inici;
   const darrerUs = new Map();
@@ -100,22 +116,33 @@ export function proposaDies(cal, idsExistents, n, finestra = FINESTRA_REPETICIO)
   const nous = {};
   const avisos = [];
   for (let k = 0; k < n; k++) {
-    const ordenats = [...idsExistents].sort((a, b) => {
-      const ua = darrerUs.get(a) ?? '';
-      const ub = darrerUs.get(b) ?? '';
-      return ua === ub ? a.localeCompare(b) : ua.localeCompare(ub);
-    });
-    const tria = ordenats.slice(0, RONDES_PER_DIA);
-    if (tria.length < RONDES_PER_DIA) {
-      avisos.push(`no hi ha prou fitxes: en calen ${RONDES_PER_DIA} i n'hi ha ${tria.length}`);
+    if (idsExistents.length < RONDES_PER_DIA) {
+      avisos.push(`no hi ha prou fitxes: en calen ${RONDES_PER_DIA} i n'hi ha ${idsExistents.length}`);
       break;
     }
-    for (const id of tria) {
+    const noves = barreja(idsExistents.filter((id) => !darrerUs.has(id)), d);
+    const velles = barreja(idsExistents.filter((id) => darrerUs.has(id)), d)
+      .sort((a, b) => darrerUs.get(a).localeCompare(darrerUs.get(b)));
+    const descansades = velles.filter((id) => diesEntre(darrerUs.get(id), d) >= FINESTRA_REPETICIO);
+    const tria = [];
+    const parents = (id) => tria.some((t) => familia(t) === familia(id));
+    // Les que l'última vegada van sortir el mateix dia: com a molt dues, perquè els grups de set no tornin.
+    const jaJuntes = (id) => darrerUs.has(id) && tria.filter((t) => darrerUs.get(t) === darrerUs.get(id)).length >= 2;
+    const afegeix = (ids, fins, evita = () => false) => {
+      for (const id of ids) if (tria.length < fins && !tria.includes(id) && !evita(id)) tria.push(id);
+    };
+    afegeix(noves, NOVES_PER_DIA, parents);
+    afegeix(barreja(descansades.slice(0, 4 * RONDES_PER_DIA), d), RONDES_PER_DIA, (id) => parents(id) || jaJuntes(id));
+    afegeix([...descansades, ...noves], RONDES_PER_DIA, parents);
+    afegeix([...descansades, ...noves, ...velles], RONDES_PER_DIA);
+
+    const [primera, ...resta] = barreja(tria, d).sort((a, b) => facilitat(b) - facilitat(a));
+    nous[d] = [primera, ...barreja(resta, d)];
+    for (const id of nous[d]) {
       const abans = darrerUs.get(id);
-      if (abans && diesEntre(abans, d) < finestra) avisos.push(`${d}: «${id}» es repeteix al cap de ${diesEntre(abans, d)} dies`);
+      if (abans && diesEntre(abans, d) < FINESTRA_REPETICIO) avisos.push(`${d}: «${id}» es repeteix al cap de ${diesEntre(abans, d)} dies`);
       darrerUs.set(id, d);
     }
-    nous[d] = tria;
     d = sumaDies(d, 1);
   }
   return { nous, avisos };
