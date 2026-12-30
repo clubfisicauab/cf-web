@@ -10,7 +10,7 @@ description: "Com tracta el Club de Física UAB les dades personals i quines gal
 En aquesta pàgina t'expliquem de manera clara quines dades es tracten quan visites la web del Club de Física de la UAB, quines galetes fem servir i com pots decidir-hi.
 {{< /lead >}}
 
-*Darrera actualització: 11 de desembre de 2026.*
+*Darrera actualització: 30 de desembre de 2026.*
 
 ### Qui és responsable de les dades?
 
@@ -33,6 +33,7 @@ Les galetes són petits fitxers que una web desa al teu navegador. Aquesta web n
 | `cf-galetes` (emmagatzematge local) | Aquesta web | Recordar si has acceptat o rebutjat les galetes d'analítica. És necessària i no conté dades personals. | 12 mesos |
 | `planckton.registre.v1` (emmagatzematge local) | Aquesta web | Guardar les teves partides i estadístiques del Planctometre. No surt del teu navegador. | Fins que l'esborris |
 | `planckton.id` (emmagatzematge local) | Aquesta web | Un identificador a l'atzar perquè el teu resultat de cada dia del Planctometre es compti una sola vegada. Si l'esborres, se'n crea un de nou. | Fins que l'esborris |
+| `planckton.llengua` (emmagatzematge local) | Aquesta web | Recordar si jugues al Planctometre en català o en castellà. No surt del teu navegador. | Fins que l'esborris |
 | `_ga` | Google Analytics | Distingir visitants de manera anònima per comptar-ne el nombre. | 2 anys |
 | `_ga_<identificador>` | Google Analytics | Mantenir l'estat de la sessió per comptar les pàgines vistes. | 2 anys |
 
