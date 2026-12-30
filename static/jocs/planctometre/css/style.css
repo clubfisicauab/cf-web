@@ -153,6 +153,13 @@ h1, h2, h3, p { margin: 0; }
   font: 900 clamp(2.8rem, 14vw, 6.5rem)/0.8 var(--display);
   text-transform: uppercase; letter-spacing: -0.005em; margin-left: -0.04em;
 }
+.llengua { float: right; display: flex; gap: 0.2rem; }
+.llengua button {
+  background: none; border: 0; border-bottom: 2px solid transparent; padding: 0.1rem 0.5rem 0.2rem; cursor: pointer;
+  font: 500 0.9rem/1.3 var(--mono); color: var(--suau); transition: color var(--rapid);
+}
+.llengua button:hover { color: var(--tinta); }
+.llengua button[aria-pressed="true"] { color: var(--tinta); border-color: var(--groc); }
 .titol-seccio { font: 800 clamp(3rem, 9vw, 5rem)/0.85 var(--display); }
 .lema { font-size: 1.18rem; line-height: 1.45; max-width: 31em; margin: 1.1rem 0 1.8rem; }
 

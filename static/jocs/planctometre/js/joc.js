@@ -1,5 +1,7 @@
 // Planctometre: nivells de raresa i regles de la partida. Pur (sense DOM).
 
+import { tr } from './llengua.js';
+
 export const RONDES = 7;
 export const TEMPS_PER_DEFECTE = 25;
 
@@ -18,7 +20,7 @@ export const NIVELLS = {
 
 export const etiquetaNivell = (punts) => {
   const n = NIVELLS[punts] ?? NIVELLS[0];
-  return n.sigma ? `${n.nom} · ${n.sigma}` : n.nom;
+  return n.sigma ? `${tr(n.nom)} · ${n.sigma}` : tr(n.nom);
 };
 
 export function novaPartida(fitxes) {

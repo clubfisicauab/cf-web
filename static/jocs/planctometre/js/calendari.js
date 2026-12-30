@@ -1,6 +1,8 @@
 // Planctometre: dates, número del dia i comprovació del calendari. Pur (sense DOM).
 // Totes les dates són cadenes «AAAA-MM-DD» a l'hora de Barcelona.
 
+import { llengua, tr } from './llengua.js';
+
 export const ZONA = 'Europe/Madrid';
 export const RONDES_PER_DIA = 7;
 export const FINESTRA_REPETICIO = 14; // dies abans que una pregunta pugui tornar a sortir
@@ -46,12 +48,12 @@ export function formataCompte(segons) {
   const h = Math.floor(segons / 3600);
   const m = Math.floor((segons % 3600) / 60);
   if (h) return `${h} h ${m} min`;
-  return m ? `${m} min` : 'menys d\'un minut';
+  return m ? `${m} min` : tr('menys d\'un minut');
 }
 
 // «dijous, 10 de desembre»
 export function dataLlarga(d) {
-  return new Intl.DateTimeFormat('ca', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
+  return new Intl.DateTimeFormat(llengua(), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
     .format(new Date(`${d}T12:00:00Z`));
 }
 

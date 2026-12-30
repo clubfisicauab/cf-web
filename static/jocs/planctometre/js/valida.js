@@ -154,7 +154,7 @@ function suggereix(k, respostes) {
 
 function busca(k, index) {
   const { respostes, generiques, noValen } = index;
-  if (noValen.has(k)) return { tipus: 'novalen', missatge: noValen.get(k) };
+  if (noValen.has(k)) return { tipus: 'novalen', missatge: noValen.get(k).missatge, es: noValen.get(k).es };
   if (generiques.has(k)) return { tipus: 'generica' };
   if (respostes.has(k)) return { tipus: 'encert', resposta: respostes.get(k) };
   return null;

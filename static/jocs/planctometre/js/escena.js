@@ -7,6 +7,7 @@
 // La portada és a PUNTS_ESPAI, amb la Terra sencera.
 
 import { PUNTS_PER_ORDRE, superindex } from './escala.js';
+import { tr } from './llengua.js';
 
 export const PUNTS_ESPAI = -529;
 const VISTA = 5.5;
@@ -40,9 +41,9 @@ const UA = 1.496e11;
 export function formataLongitud(m) {
   if (m >= 0.05 * ANY_LLUM) {
     const a = m / ANY_LLUM;
-    if (a >= 1e9) return `${arrodoneix(a / 1e9)} mil milions d'anys llum`;
-    if (a >= 1e6) return `${arrodoneix(a / 1e6)} milions d'anys llum`;
-    return a < 1.5 ? `${arrodoneix(a)} any llum` : `${arrodoneix(a)} anys llum`;
+    if (a >= 1e9) return tr('{n} mil milions d\'anys llum', { n: arrodoneix(a / 1e9) });
+    if (a >= 1e6) return tr('{n} milions d\'anys llum', { n: arrodoneix(a / 1e6) });
+    return a < 1.5 ? tr('{n} any llum', { n: arrodoneix(a) }) : tr('{n} anys llum', { n: arrodoneix(a) });
   }
   if (m >= 1e11) return `${arrodoneix(m / UA)} UA`;
   for (const [f, u] of PREFIXOS) {
@@ -616,7 +617,7 @@ const CAPES = [
         ctx.rotate(-Math.PI / 2);
         ctx.textAlign = 'center';
         ctx.textBaseline = 'bottom';
-        ctx.fillText('alçada', 0, 0);
+        ctx.fillText(tr('alçada'), 0, 0);
         ctx.restore();
         ctx.textBaseline = 'middle';
         // envergadura
@@ -624,7 +625,7 @@ const CAPES = [
         linia([[-0.5, 0.6], [-0.5, 0.66]]);
         linia([[0.5, 0.6], [0.5, 0.66]]);
         ctx.textAlign = 'center';
-        ctx.fillText('envergadura ≈ alçada', 0, 0.68 * h);
+        ctx.fillText(tr('envergadura ≈ alçada'), 0, 0.68 * h);
         // angle entre les dues postures del braç
         ctx.beginPath();
         ctx.arc(0.115 * h, -0.325 * h, 0.13 * h, -0.435, -0.03);
@@ -1117,11 +1118,11 @@ function enLinies(ctx, text, max) {
 // El costat es tria per l'espai que hi ha, i no pel zoom, perquè no canviï de lloc mentre es baixa.
 // Les lletres porten una vora del color del fons, que tapa les línies del dibuix.
 function dibuixaEtiqueta(ctx, { capa, P, pes }, fons, W, cx, cy, limit, limitEsquerra, limitBaix) {
-  const titol = capa.etiqueta === '' ? capa.nom : `${capa.nom} · ${capa.etiqueta ?? formataLongitud(capa.mida)}`;
+  const titol = capa.etiqueta === '' ? tr(capa.nom) : `${tr(capa.nom)} · ${capa.etiqueta ? tr(capa.etiqueta) : formataLongitud(capa.mida)}`;
   ctx.font = '600 13px "IBM Plex Mono", ui-monospace, monospace';
   const ampleTitol = ctx.measureText(titol).width;
   ctx.font = '400 12px "IBM Plex Mono", ui-monospace, monospace';
-  const notes = capa.nota ? enLinies(ctx, capa.nota, limit - 16) : [];
+  const notes = capa.nota ? enLinies(ctx, tr(capa.nota), limit - 16) : [];
   const ample = Math.max(ampleTitol, ...notes.map((l) => ctx.measureText(l).width));
   const espaiDreta = limit - cx - 54 - ample;
   const espaiEsquerra = cx - limitEsquerra - 54 - ample;

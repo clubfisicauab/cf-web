@@ -17,6 +17,7 @@ import { llegeixRegistre, desaRegistre, estadistiques, totalDe, FRANGES, frangeD
 import { descodifica } from './codifica.js';
 import { dibuixaEscena, barraEscala, PUNTS_ESPAI } from './escena.js';
 import { URL_SERVIDOR } from './config.js';
+import { llengua, posaLlengua, triaLlengua, desaLlengua, tr, enunciatDe, fetDe, nomDe } from './llengua.js';
 import { crearServidor, identificador, normalitza, agrega, percentil, densitat, percentatgeResposta, simulaJugadors } from './servidor.js';
 
 const $ = (s) => document.querySelector(s);
@@ -36,6 +37,7 @@ const magatzem = (() => {
     return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)) };
   }
 })();
+posaLlengua(triaLlengua(params, magatzem));
 let registre = llegeixRegistre(magatzem);
 const desa = () => desaRegistre(magatzem, registre);
 
@@ -65,7 +67,7 @@ const ambCursiva = (s) => esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>');
 const REGLE_DALT = -540;
 const pct = (p) => `${((p - REGLE_DALT) / (MAX_PUNTS - REGLE_DALT)) * 100}%`;
 const alt = (dp) => `${(dp / (MAX_PUNTS - REGLE_DALT)) * 100}%`;
-const decimal = (x) => x.toLocaleString('ca', { maximumFractionDigits: 2 });
+const decimal = (x) => x.toLocaleString(llengua(), { maximumFractionDigits: 2 });
 
 // ---------- Fons ----------
 
@@ -214,7 +216,7 @@ function construeixRegle() {
   for (const fita of [...FITES_ESPAI, ...FITES.filter((f) => f.regle !== false)]) {
     const el = document.createElement('span');
     el.className = 'fita-regle';
-    el.textContent = fita.etiqueta;
+    el.textContent = tr(fita.etiqueta);
     el.style.top = pct(fita.punts);
     fitesRegle.push({ el, punts: fita.punts });
     frag.append(el);
@@ -248,7 +250,8 @@ async function llegeixFitxaMd(id) {
   try {
     const r = await fetch(`preguntes/${encodeURIComponent(id)}.md`, { cache: 'no-cache' });
     if (!r.ok) throw new Error(`no trobo preguntes/${id}.md`);
-    return llegeixFitxa(await r.text(), id);
+    const es = llengua() === 'es' ? await fetch(`preguntes/es/${encodeURIComponent(id)}.md`, { cache: 'no-cache' }) : null;
+    return llegeixFitxa(await r.text(), id, es?.ok ? await es.text() : '');
   } catch (e) {
     return { id, errors: [e.message] };
   }
@@ -259,7 +262,7 @@ async function fitxesDelDia(d) {
     const r = await fetch(`dies/${d}.txt`);
     if (!r.ok) throw new Error(`no trobo les preguntes del ${d}`);
     const dia = JSON.parse(descodifica(await r.text(), d));
-    return dia.fitxes.map((f) => llegeixFitxa(f.text, f.id));
+    return dia.fitxes.map((f) => llegeixFitxa(f.text, f.id, f.es));
   }
   return Promise.all(font.dies[d].map(llegeixFitxaMd));
 }
@@ -282,9 +285,9 @@ const diesPassats = () => (font ? font.dates.filter((d) => d < AVUI).reverse() :
 
 function textPropera() {
   if (!font) return '';
-  if (font.dates.includes(sumaDies(AVUI, 1))) return `La propera, d'aquí a ${formataCompte(segonsFinsDema())}.`;
+  if (font.dates.includes(sumaDies(AVUI, 1))) return tr('La propera, d\'aquí a {temps}.', { temps: formataCompte(segonsFinsDema()) });
   const seguent = font.dates.find((d) => d > AVUI);
-  return seguent ? `La propera serà el ${dataLlarga(seguent)}.` : '';
+  return seguent ? tr('La propera serà el {dia}.', { dia: dataLlarga(seguent) }) : '';
 }
 
 // ---------- Portada i arxiu ----------
@@ -305,37 +308,37 @@ function pintaPortada() {
   boto.disabled = !fitxes.length;
 
   if (mode === 'prova') {
-    $('#p-dia').textContent = 'Partida de prova';
-    boto.textContent = fitxes.length ? 'Comença la baixada' : 'No hi ha cap pregunta jugable';
+    $('#p-dia').textContent = tr('Partida de prova');
+    boto.textContent = fitxes.length ? tr('Comença la baixada') : tr('No hi ha cap pregunta jugable');
   } else if (mode === 'dia') {
     $('#p-dia').textContent = `#${numeroDelDia(font.inici, AVUI)} · ${dataLlarga(AVUI)}`;
     const p = registre.partides[AVUI];
     if (p && p.acabada) {
-      boto.textContent = 'Mira el resultat d\'avui';
+      boto.textContent = tr('Mira el resultat d\'avui');
       etqRellotge.hidden = true;
-      estat.textContent = `Avui ja has baixat fins a ${formataMida(totalDe(p))} (${totalDe(p)} punts). ${textPropera()}`.trim();
+      estat.textContent = `${tr('Avui ja has baixat fins a {mida} ({punts} punts).', { mida: formataMida(totalDe(p)), punts: totalDe(p) })} ${textPropera()}`.trim();
       estat.hidden = false;
     } else if (p) {
-      boto.textContent = 'Continua la baixada';
+      boto.textContent = tr('Continua la baixada');
       etqRellotge.hidden = true;
-      estat.textContent = `Avui ja has respost ${p.punts.length} de les ${fitxes.length} preguntes. Pots continuar on ho havies deixat.`;
+      estat.textContent = tr('Avui ja has respost {n} de les {total} preguntes. Pots continuar on ho havies deixat.', { n: p.punts.length, total: fitxes.length });
       estat.hidden = false;
     } else {
-      boto.textContent = 'Comença la baixada';
+      boto.textContent = tr('Comença la baixada');
     }
   } else {
     $('#p-dia').textContent = dataLlarga(AVUI);
     boto.disabled = true;
-    boto.textContent = 'Avui no hi ha partida';
+    boto.textContent = tr('Avui no hi ha partida');
     etqRellotge.hidden = true;
-    const passats = diesPassats().length ? 'Mentrestant, pots jugar els dies passats.' : '';
-    estat.textContent = `Avui no hi ha Planctometre. ${textPropera()} ${passats}`.replace(/\s+/g, ' ').trim();
+    const passats = diesPassats().length ? tr('Mentrestant, pots jugar els dies passats.') : '';
+    estat.textContent = `${tr('Avui no hi ha Planctometre.')} ${textPropera()} ${passats}`.replace(/\s+/g, ' ').trim();
     estat.hidden = false;
   }
 
   $('#p-arxiu').hidden = !diesPassats().length;
   const s = font ? estadistiques(registre, font.dates, AVUI) : { jugades: 0 };
-  $('#p-stats').textContent = s.jugades ? `Ratxa ${s.ratxa} · millor ${s.millor} · mitjana ${s.mitjana}` : '';
+  $('#p-stats').textContent = s.jugades ? tr('Ratxa {ratxa} · millor {millor} · mitjana {mitjana}', s) : '';
 }
 
 function pintaArxiu() {
@@ -344,7 +347,7 @@ function pintaArxiu() {
   $('#a-dies').innerHTML = diesPassats()
     .map((d) => {
       const p = registre.partides[d];
-      const estat = p && p.acabada ? `${totalDe(p)} punts` : p ? 'a mitges' : 'per jugar';
+      const estat = p && p.acabada ? tr('{n} punts', { n: totalDe(p) }) : p ? tr('a mitges') : tr('per jugar');
       return `<li><button type="button" data-data="${esc(d)}"><span class="num">#${numeroDelDia(font.inici, d)}</span><span>${esc(dataLlarga(d))}</span><span class="estat${p && p.acabada ? ' fet' : ''}">${estat}</span></button></li>`;
     })
     .join('');
@@ -491,7 +494,7 @@ async function iniciaPartida() {
   if (token !== tokenRonda) return;
   $('#ronda').hidden = false;
   comencaRonda();
-  if (represa) avis('La pregunta que havies deixat a mitges compta com a 0.', 'alerta');
+  if (represa) avis(tr('La pregunta que havies deixat a mitges compta com a 0.'), 'alerta');
 }
 
 function comencaRonda() {
@@ -503,8 +506,8 @@ function comencaRonda() {
     desada.enCurs = i;
     desa();
   }
-  $('#r-num').textContent = `Pregunta ${i + 1} de ${partida.fitxes.length}`;
-  $('#r-enunciat').textContent = f.enunciat;
+  $('#r-num').textContent = tr('Pregunta {i} de {n}', { i: i + 1, n: partida.fitxes.length });
+  $('#r-enunciat').textContent = enunciatDe(f);
   $('#r-form').hidden = false;
   $('.ronda-peu').hidden = false;
   $('#r-revelacio').hidden = true;
@@ -542,15 +545,15 @@ function envia(ev) {
     return;
   }
   if (r.tipus === 'suggeriment') {
-    input.value = r.resposta.nom;
-    avis(`Vols dir «${r.resposta.nom}»? Torna a enviar per confirmar-ho o corregeix-ho.`, 'suggeriment');
+    input.value = nomDe(r.resposta);
+    avis(tr('Vols dir «{nom}»? Torna a enviar per confirmar-ho o corregeix-ho.', { nom: nomDe(r.resposta) }), 'suggeriment');
     input.focus();
     return;
   }
   sacseja();
-  if (r.tipus === 'novalen') avis(r.missatge, 'alerta');
-  else if (r.tipus === 'generica') avis('Massa general. Quin, concretament?', 'alerta');
-  else avis(`«${text}» no és a la llista. Prova'n una altra.`, 'alerta');
+  if (r.tipus === 'novalen') avis((llengua() === 'es' && r.es) || r.missatge, 'alerta');
+  else if (r.tipus === 'generica') avis(tr('Massa general. Quin, concretament?'), 'alerta');
+  else avis(tr('«{text}» no és a la llista. Prova\'n una altra.', { text }), 'alerta');
   input.select();
 }
 
@@ -577,17 +580,17 @@ function resol(resposta, motiu = '') {
   const n = NIVELLS[punts];
   const rv = $('#r-revelacio');
   rv.style.setProperty('--c', `var(--n${punts})`);
-  $('#rv-nivell').textContent = n.nom;
+  $('#rv-nivell').textContent = tr(n.nom);
   $('#rv-sigma').textContent = n.sigma;
-  $('#rv-dita').textContent = resposta ? `«${resposta.nom}»` : (motiu === 'temps' ? 'S\'ha acabat el temps.' : 'Has passat.');
+  $('#rv-dita').textContent = resposta ? `«${nomDe(resposta)}»` : (motiu === 'temps' ? tr('S\'ha acabat el temps.') : tr('Has passat.'));
   $('#rv-guany').textContent = punts
-    ? `+${punts} punts · baixes ${decimal(punts / PUNTS_PER_ORDRE)} ordres de magnitud`
-    : '0 punts · et quedes on eres';
-  $('#rv-frase').textContent = n.frase;
+    ? tr('+{punts} punts · baixes {ordres} ordres de magnitud', { punts, ordres: decimal(punts / PUNTS_PER_ORDRE) })
+    : tr('0 punts · et quedes on eres');
+  $('#rv-frase').textContent = tr(n.frase);
   const fitaNova = fitaPassada(despres);
   const novaFita = fitaNova && fitaNova !== fitaPassada(abans);
-  $('#rv-fita').textContent = `${novaFita ? `${fitaNova.frase} ` : ''}Ara ets a ${formataMida(despres).replaceAll(' ', '\u00a0')}.`;
-  $('#rv-seguent').textContent = acabada(partida) ? 'Mira el resultat' : 'Baixa';
+  $('#rv-fita').textContent = `${novaFita ? `${tr(fitaNova.frase)} ` : ''}${tr('Ara ets a {mida}.', { mida: formataMida(despres).replaceAll(' ', '\u00a0') })}`;
+  $('#rv-seguent').textContent = acabada(partida) ? tr('Mira el resultat') : tr('Baixa');
   rv.hidden = false;
   $('#rv-seguent').focus();
   actualitzaBarra();
@@ -648,7 +651,7 @@ function svgDistribucio(estad, total) {
   const t = Math.min(MAX_PUNTS, total);
   const alcada = corba.reduce((millor, p) => (Math.abs(p.x - t) < Math.abs(millor.x - t) ? p : millor), corba[0]).y;
   const xt = x(t);
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Corba de punts dels jugadors, amb la teva posició">
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${tr('Corba de punts dels jugadors, amb la teva posició')}">
     <defs>
       <clipPath id="dist-sota"><rect x="0" y="0" width="${xt}" height="${H}"/></clipPath>
       <clipPath id="dist-sobre"><rect x="${xt}" y="0" width="${W - xt}" height="${H}"/></clipPath>
@@ -680,7 +683,7 @@ function svgRondes(jugades) {
       + `<text x="${x(i)}" y="${y(j.punts) - 10}" fill="var(--tinta)" font-size="12" font-weight="600" text-anchor="middle">${j.punts}</text></g></g>`
       + `<text x="${x(i)}" y="${H - 6}" fill="var(--suau)" font-size="11" text-anchor="middle">${i + 1}</text>`)
     .join('');
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Punts de cada pregunta">
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${tr('Punts de cada pregunta')}">
     ${guies}
     <line x1="${m.e}" x2="${W - m.d}" y1="${y(0)}" y2="${y(0)}" stroke="var(--linia-forta)"/>
     ${tiges}
@@ -694,14 +697,15 @@ async function mostraDistribucio() {
   if (!estad || !partida) return;
   const total = puntsTotals(partida);
   const pc = percentil(estad, total);
-  const dia = dataPartida === AVUI ? 'd\'avui' : 'd\'aquell dia';
-  const titol = `<h3 class="titol-grafica">Els jugadors ${dia}</h3>`;
+  const esAvui = dataPartida === AVUI;
+  const titol = `<h3 class="titol-grafica">${esAvui ? tr('Els jugadors d\'avui') : tr('Els jugadors d\'aquell dia')}</h3>`;
+  const valors = { pc: `<b>${Math.round(pc * 100)} %</b>`, n: estad.jugadors };
   if (estad.jugadors < 3) {
-    caixa.innerHTML = `${titol}<p class="lectura">Encara hi ha jugat molt poca gent (${estad.jugadors}).</p>`;
+    caixa.innerHTML = `${titol}<p class="lectura">${tr('Encara hi ha jugat molt poca gent ({n}).', { n: estad.jugadors })}</p>`;
   } else {
     caixa.innerHTML = `${titol}${svgDistribucio(estad, total)}
-      <p class="lectura">Has baixat més avall que el <b>${Math.round(pc * 100)} %</b> dels ${estad.jugadors} jugadors ${dia}.</p>
-      ${demo ? '<p class="nota">Els altres jugadors són inventats (mode de demostració).</p>' : ''}`;
+      <p class="lectura">${esAvui ? tr('Has baixat més avall que el {pc} dels {n} jugadors d\'avui.', valors) : tr('Has baixat més avall que el {pc} dels {n} jugadors d\'aquell dia.', valors)}</p>
+      ${demo ? `<p class="nota">${tr('Els altres jugadors són inventats (mode de demostració).')}</p>` : ''}`;
   }
   caixa.hidden = false;
   $('#s-rondes').innerHTML = partida.jugades.map((j, i) => htmlRonda(j, i, estad)).join('');
@@ -710,25 +714,25 @@ async function mostraDistribucio() {
 // ---------- Resum ----------
 
 function etiquetaPartida() {
-  let e = mode === 'prova' ? etiquetaProva : `#${desada.numero}${desada.arxiu ? ' (arxiu)' : ''}`;
-  if (senseRellotge) e += ', sense rellotge';
+  let e = mode === 'prova' ? tr(etiquetaProva) : `#${desada.numero}${desada.arxiu ? ` ${tr('(arxiu)')}` : ''}`;
+  if (senseRellotge) e += `, ${tr('sense rellotge')}`;
   return e;
 }
 
 function htmlRonda(j, i, estad = null) {
   const f = j.fitxa;
-  const marca = (r) => (j.resposta === r ? `<mark>${esc(r.nom)}</mark>` : esc(r.nom));
+  const marca = (r) => (j.resposta === r ? `<mark>${esc(nomDe(r))}</mark>` : esc(nomDe(r)));
   const quants = estad && j.resposta ? percentatgeResposta(estad, i, j.resposta.nom) : null;
   const teva = j.resposta
-    ? `Has dit «${esc(j.resposta.nom)}»${quants !== null ? ` · ho ha dit el ${quants} % de la gent` : ''}`
-    : 'Sense resposta';
+    ? `${tr('Has dit «{nom}»', { nom: esc(nomDe(j.resposta)) })}${quants !== null ? ` · ${tr('ho ha dit el {pc} % de la gent', { pc: quants })}` : ''}`
+    : tr('Sense resposta');
   const grups = perNivells(f)
     .map((g) => `<div class="grup n${g.punts}"><h4>${esc(etiquetaNivell(g.punts))} · ${g.punts}</h4><p>${g.respostes.map(marca).join(' · ')}</p></div>`)
     .join('');
   return `<details class="n${j.punts}">
-    <summary><span class="num">${i + 1}</span><span class="cos"><span class="enun">${esc(f.enunciat)}</span><span class="teva">${teva}</span></span><span class="pts">${j.punts}</span></summary>
+    <summary><span class="num">${i + 1}</span><span class="cos"><span class="enun">${esc(enunciatDe(f))}</span><span class="teva">${teva}</span></span><span class="pts">${j.punts}</span></summary>
     <div class="detall">
-      <div class="diaria"><p class="etq">La resposta del dia · 100</p><p class="nom">${marca(f.diaria)}</p><p class="fet">${ambCursiva(f.diaria.fet)}</p></div>
+      <div class="diaria"><p class="etq">${tr('La resposta del dia')} · 100</p><p class="nom">${marca(f.diaria)}</p><p class="fet">${ambCursiva(fetDe(f))}</p></div>
       ${grups}
     </div>
   </details>`;
@@ -736,16 +740,16 @@ function htmlRonda(j, i, estad = null) {
 
 function htmlStats(s, frangeTeva) {
   const max = Math.max(1, ...s.histograma);
-  const xifres = [['Partides', s.jugades], ['Ratxa', s.ratxa], ['Millor ratxa', s.millorRatxa], ['Mitjana', s.mitjana], ['Millor', s.millor]]
+  const xifres = [[tr('Partides'), s.jugades], [tr('Ratxa'), s.ratxa], [tr('Millor ratxa'), s.millorRatxa], [tr('Mitjana'), s.mitjana], [tr('Millor'), s.millor]]
     .map(([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`)
     .join('');
   const files = FRANGES
     .map((nom, i) => `<div class="fila${i === frangeTeva ? ' teva' : ''}"><span>${nom}</span><span class="barra-h" style="--w:${(s.histograma[i] / max) * 100}%"></span><span>${s.histograma[i]}</span></div>`)
     .join('');
-  return `<h3 class="seccio-titol">Les teves partides</h3>
+  return `<h3 class="seccio-titol">${tr('Les teves partides')}</h3>
     <dl class="xifres">${xifres}</dl>
     <div class="histograma">${files}</div>
-    <p class="nota">Només compten les partides jugades el seu dia. Es guarden en aquest navegador.</p>`;
+    <p class="nota">${tr('Només compten les partides jugades el seu dia. Es guarden en aquest navegador.')}</p>`;
 }
 
 function mostraResum() {
@@ -754,15 +758,15 @@ function mostraResum() {
   $('#resum').hidden = false;
   const punts = partida.jugades.map((j) => j.punts);
   const total = puntsTotals(partida);
-  if (mode === 'prova') $('#s-eyebrow').textContent = `Partida de prova${senseRellotge ? ' · sense rellotge' : ''}`;
-  else $('#s-eyebrow').textContent = `Planctometre #${desada.numero} · ${dataLlarga(dataPartida)}${desada.arxiu ? ' · arxiu' : ''}`;
+  if (mode === 'prova') $('#s-eyebrow').textContent = `${tr('Partida de prova')}${senseRellotge ? ` · ${tr('sense rellotge')}` : ''}`;
+  else $('#s-eyebrow').textContent = `Planctometre #${desada.numero} · ${dataLlarga(dataPartida)}${desada.arxiu ? ` · ${tr('arxiu')}` : ''}`;
   $('#s-mida').textContent = formataMida(total);
-  $('#s-banda').textContent = banda(total).titol;
+  $('#s-banda').textContent = tr(banda(total).titol);
   $('#s-total').textContent = total;
   $('#s-grafic').innerHTML = svgRondes(partida.jugades);
   $('#s-text').textContent = textResultat({ etiqueta: etiquetaPartida(), punts });
-  $('#s-copia').textContent = 'Copia el resultat';
-  $('#s-torna').textContent = mode === 'prova' ? 'Torna a jugar' : 'Torna a l\'inici';
+  $('#s-copia').textContent = tr('Copia el resultat');
+  $('#s-torna').textContent = mode === 'prova' ? tr('Torna a jugar') : tr('Torna a l\'inici');
   $('#s-arxiu').hidden = mode === 'prova' || !diesPassats().length;
 
   const propera = mode === 'dia' ? textPropera() : '';
@@ -788,7 +792,7 @@ async function copia() {
   const boto = $('#s-copia');
   try {
     await navigator.clipboard.writeText(text);
-    boto.textContent = 'Copiat';
+    boto.textContent = tr('Copiat');
   } catch {
     // Sense permís per copiar: ensenyem el text i el deixem seleccionat.
     $('#s-text').hidden = false;
@@ -797,7 +801,7 @@ async function copia() {
     rang.selectNodeContents($('#s-text'));
     sel.removeAllRanges();
     sel.addRange(rang);
-    boto.textContent = 'Selecciona-ho i copia-ho';
+    boto.textContent = tr('Selecciona-ho i copia-ho');
   }
 }
 
@@ -830,6 +834,41 @@ async function inicia() {
   pintaPortada();
 }
 
+// Els textos fixos de la pàgina: es busquen al diccionari tal com estan escrits a index.html.
+function tradueixPagina() {
+  if (llengua() === 'ca') return;
+  document.documentElement.lang = llengua();
+  const textos = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (textos.nextNode()) {
+    const node = textos.currentNode;
+    const net = node.data.trim();
+    if (net) node.data = node.data.replace(net, () => tr(net));
+  }
+  for (const atribut of ['placeholder', 'aria-label']) {
+    for (const el of document.querySelectorAll(`[${atribut}]`)) el.setAttribute(atribut, tr(el.getAttribute(atribut)));
+  }
+  const descripcio = $('meta[name="description"]');
+  descripcio.content = tr(descripcio.content);
+}
+
+// Canviar de llengua torna a carregar la pàgina; per això el botó només és a la portada, on no hi ha cap pregunta a mitges.
+function construeixBotoLlengua() {
+  for (const b of document.querySelectorAll('#p-llengua button')) {
+    b.setAttribute('aria-pressed', String(b.lang === llengua()));
+    b.addEventListener('click', () => {
+      if (b.lang === llengua()) return;
+      desaLlengua(magatzem, b.lang);
+      const adreca = new URL(location.href);
+      adreca.searchParams.delete('lang');
+      if (magatzem !== window.localStorage) adreca.searchParams.set('lang', b.lang);
+      if (adreca.href === location.href) location.reload();
+      else location.replace(adreca);
+    });
+  }
+}
+
+tradueixPagina();
+construeixBotoLlengua();
 $('#p-temps').textContent = TEMPS;
 $('#p-comenca').addEventListener('click', iniciaPartida);
 $('#p-arxiu').addEventListener('click', pintaArxiu);
@@ -862,7 +901,7 @@ inicia().catch((e) => {
   console.error(e);
   const boto = $('#p-comenca');
   boto.disabled = true;
-  boto.textContent = 'No s\'han pogut carregar les preguntes';
+  boto.textContent = tr('No s\'han pogut carregar les preguntes');
   const caixa = $('#p-errors');
   caixa.innerHTML = `<b>No s'han pogut carregar les preguntes</b> (${esc(e.message)}). El joc s'ha d'obrir des d'un servidor, no amb doble clic. Ho explica el README.`;
   caixa.hidden = false;

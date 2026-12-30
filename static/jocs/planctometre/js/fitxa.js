@@ -18,7 +18,8 @@ function llista(valor) {
   return valor.split(',').map((x) => x.trim()).filter(Boolean);
 }
 
-export function llegeixFitxa(text, id = '') {
+// textEs: la traducció (preguntes/es/<id>.md), si n'hi ha.
+export function llegeixFitxa(text, id = '', textEs = '') {
   const f = {
     id,
     enunciat: '',
@@ -90,8 +91,50 @@ export function llegeixFitxa(text, id = '') {
   if (!f.diaria) f.errors.push('falta la resposta del dia (## 100)');
   else if (!f.diaria.fet) f.errors.push('la resposta del dia no té «Sabies que…» (línia amb >)');
   Object.assign(f, ampliaPrefixos(f.prefixos));
+  if (textEs) afegeixCastella(f, textEs);
   indexa(f);
   return f;
+}
+
+// La traducció al castellà. Les respostes i els «No valen» s'aparellen pel text català; el que no hi surt
+// es veu igual en les dues llengües. El nom castellà passa a ser un àlies més: el que el joc ensenya, també val.
+//   # Di …
+//   > Sabías que…
+//   ## Respostes
+//   nom català → nombre castellano
+//   ## No valen
+//   primer text → mensaje
+function afegeixCastella(f, text) {
+  f.es = { enunciat: '', fet: '' };
+  let seccioEs = null;
+  text.replace(/\r/g, '').split('\n').forEach((brut, i) => {
+    const l = brut.trim();
+    const on = `es, línia ${i + 1}`;
+    if (!l || l.startsWith('%')) return;
+    if (l.startsWith('# ')) { f.es.enunciat = l.slice(2).trim(); return; }
+    if (l.startsWith('>')) { f.es.fet = `${f.es.fet} ${l.replace(/^>\s?/, '')}`.trim(); return; }
+    if (l.startsWith('## ')) {
+      seccioEs = suau(l.slice(3));
+      if (!['respostes', 'no valen'].includes(seccioEs)) f.errors.push(`${on}: no conec la secció «${l.slice(3)}» (han de ser Respostes o No valen)`);
+      return;
+    }
+    const tall = l.indexOf(' → ');
+    if (tall < 0 || !seccioEs) { f.errors.push(`${on}: no entenc «${l}» (ha de ser català → castellà)`); return; }
+    const ca = l.slice(0, tall).trim();
+    const es = l.slice(tall + 3).trim();
+    if (seccioEs === 'respostes') {
+      const r = f.respostes.find((x) => x.nom === ca);
+      if (!r) f.errors.push(`${on}: la fitxa no té cap resposta «${ca}»`);
+      else { r.es = es; r.alies.push(es); }
+    } else {
+      const nv = f.noValen.find((x) => x.textos[0] === ca);
+      if (!nv) f.errors.push(`${on}: la fitxa no té cap «${ca}» a No valen`);
+      else nv.es = es;
+    }
+  });
+  if (!f.es.enunciat) f.errors.push('es: falta l\'enunciat (# Di …)');
+  if (!f.es.fet) f.errors.push('es: falta el «Sabías que…» (>)');
+  for (const nv of f.noValen) if (!nv.es) f.errors.push(`es: falta el missatge de «${nv.textos[0]}» (No valen)`);
 }
 
 // Taules per comprovar respostes de pressa, i avís de claus repetides.
@@ -126,7 +169,7 @@ function indexa(f) {
     for (const t of nv.textos) {
       const k = clau(t, f.prefixos, f.sufixos);
       // Dins d'una mateixa línia es pot repetir la clau (Júpiter, Jupiter): el missatge és el mateix.
-      if (apunta(k, `«${nv.textos[0]}» de No valen`, t)) noValen.set(k, nv.missatge);
+      if (apunta(k, `«${nv.textos[0]}» de No valen`, t)) noValen.set(k, nv);
     }
   }
   f.index = { respostes, generiques, noValen };
